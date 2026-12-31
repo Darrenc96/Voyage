@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Great Voyage</title>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
@@ -18,27 +19,36 @@ main{max-width:680px;margin:auto;padding:30px 22px 60px}
 h1{font-size:clamp(42px,10vw,65px);line-height:1.02;letter-spacing:-3px;margin:20px 0}
 h1 span{color:#d4ad6b}
 p{color:#b6c4ce;line-height:1.7}
-.hidden{display:none!important}
-button{border:0;background:#d4ad6b;color:#071b2b;padding:17px;width:100%;border-radius:6px;font-weight:bold;letter-spacing:1.5px;font-size:12px;cursor:pointer}
-button:disabled{opacity:.35}
-.secondary{background:transparent;color:#d4ad6b;border:1px solid #486174;margin-top:12px}
-.note{text-align:center;font-size:9px;letter-spacing:1.5px;color:#8da2af;margin-top:17px}
-.auth-card{background:#102e42;border:1px solid #315065;border-radius:10px;padding:20px;margin-bottom:30px}
-.auth-card h2{font-size:20px;margin-top:0}
-.auth-message{font-size:13px;overflow-wrap:anywhere}
-.account-name{color:#d4ad6b;font-weight:bold}
-.auth-switch{font-size:12px;color:#d4ad6b;text-decoration:underline;cursor:pointer;margin-top:15px;display:inline-block}
-label{font-size:11px;color:#b6c4ce;letter-spacing:1px}
-input{width:100%;background:#102e42;border:1px solid #486174;border-radius:6px;padding:17px;color:white;font-size:16px;margin:10px 0 18px;outline:none}
-input:focus{border-color:#d4ad6b}
 .destination{margin:28px 0;background:#102e42;border:1px solid #315065;border-radius:12px;overflow:hidden}
 .destination-art{height:170px;background:linear-gradient(145deg,#12617a,#0c344c 55%,#071b2b);display:flex;align-items:center;justify-content:center;font-size:65px}
 .destination-info{padding:19px}
 .destination-info small{color:#d4ad6b;letter-spacing:2px}
 .destination-info h2{margin:8px 0;font-size:27px}
 .fact{border-left:2px solid #d4ad6b;padding-left:13px;margin-top:15px;font-size:13px;color:#c3d0d7}
+button{border:0;background:#d4ad6b;color:#071b2b;padding:17px;width:100%;border-radius:6px;font-weight:bold;letter-spacing:1.5px;font-size:12px;cursor:pointer}
+button:disabled{opacity:.35}
+.secondary{background:transparent;color:#d4ad6b;border:1px solid #486174;margin-top:12px}
+.note{text-align:center;font-size:9px;letter-spacing:1.5px;color:#8da2af;margin-top:17px}
+.hidden{display:none!important}
+.progress{display:flex;gap:7px;margin:25px 0}
+.dot{height:4px;flex:1;background:#294052;border-radius:5px}
+.dot.done{background:#d4ad6b}
+.question{font-size:25px;line-height:1.3;margin:25px 0}
+.counter{color:#d4ad6b;font-size:10px;letter-spacing:2px}
+input{width:100%;background:#102e42;border:1px solid #486174;border-radius:6px;padding:17px;color:white;font-size:16px;margin:10px 0 18px;outline:none}
+input:focus{border-color:#d4ad6b}
+label{font-size:11px;color:#b6c4ce;letter-spacing:1px}
+.result{padding:20px;background:#102e42;border:1px solid #315065;border-radius:9px;margin:15px 0}
+.result strong{color:#d4ad6b}
+.answer{color:#fff;font-size:17px;margin-top:7px;overflow-wrap:anywhere}
+footer{text-align:center;color:#718795;font-size:10px;padding:20px}
+.auth-card{background:#102e42;border:1px solid #315065;border-radius:10px;padding:20px;margin-bottom:30px}
+.auth-card h2{font-size:20px;margin-top:0}
+.auth-message{font-size:13px;overflow-wrap:anywhere}
+.account-name{color:#d4ad6b;font-weight:bold}
+.auth-switch{font-size:12px;color:#d4ad6b;text-decoration:underline;cursor:pointer;margin-top:15px;display:inline-block}
 
-/* Expedition island route */
+/* HOME VOYAGE ROUTE */
 .route-card{background:#102e42;border:1px solid #315065;border-radius:12px;padding:20px;margin:25px 0}
 .route-heading{font-size:10px;color:#d4ad6b;letter-spacing:2px}
 .route{height:125px;position:relative;margin-top:15px;display:flex;justify-content:space-between;align-items:center}
@@ -47,173 +57,152 @@ input:focus{border-color:#d4ad6b}
 .route-stop span{display:block;font-size:9px;color:#b6c4ce;margin-top:12px;letter-spacing:.5px}
 .route-stop.final span{color:#d4ad6b;font-weight:bold}
 .route-boat{position:absolute;z-index:3;top:17px;left:0;font-size:28px;animation:routeSail 5s ease-in-out infinite alternate}
-@keyframes routeSail{
-  from{left:2%}
-  to{left:83%}
-}
+@keyframes routeSail{from{left:2%}to{left:83%}}
 
-/* Game */
-.progress{display:flex;gap:7px;margin:25px 0}
-.dot{height:4px;flex:1;background:#294052;border-radius:5px}
-.dot.done{background:#d4ad6b}
-.counter{color:#d4ad6b;font-size:10px;letter-spacing:2px}
-.question{font-size:25px;line-height:1.3;margin:25px 0}
-.timer-area{margin:25px 0}
-.timer-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px}
-.timer-label{font-size:10px;color:#b6c4ce;letter-spacing:1.5px}
-.timer-number{font-size:22px;color:#d4ad6b;font-weight:bold;font-variant-numeric:tabular-nums}
-.timer-track{height:6px;background:#294052;border-radius:10px;overflow:hidden}
-.timer-fill{height:100%;width:100%;background:#d4ad6b;transition:width 1s linear}
-.timer-fill.low{background:#d66b5d}
-.question-instruction{font-size:13px}
-.sailing-scene{display:none;height:190px;margin:30px 0;background:linear-gradient(#12617a,#0c344c 65%,#071b2b);border:1px solid #315065;border-radius:12px;overflow:hidden;position:relative;align-items:center}
-.sailing-scene.active{display:flex}
-.sailing-label{position:absolute;top:15px;width:100%;text-align:center;color:#d4ad6b;font-size:10px;letter-spacing:2px}
-.sailing-island{position:absolute;bottom:32px;font-size:38px}
-.island-one{left:12%}
-.island-two{left:38%;bottom:42px}
-.island-three{left:65%}
-.island-four{right:7%;bottom:37px}
-.sailing-boat{position:absolute;left:-65px;top:75px;font-size:43px;z-index:2;animation:boatAcross 2.5s ease-in-out forwards}
-.sailing-waves{position:absolute;bottom:10px;left:0;width:200%;white-space:nowrap;font-size:24px;color:#8ac6d0;animation:wavesMove 2s linear infinite}
-@keyframes boatAcross{
-  0%{left:-65px;transform:translateY(5px)}
-  50%{transform:translateY(-9px)}
-  100%{left:calc(100% - 55px);transform:translateY(-4px)}
-}
-@keyframes wavesMove{
-  from{transform:translateX(0)}
-  to{transform:translateX(-50%)}
-}
-.result{padding:20px;background:#102e42;border:1px solid #315065;border-radius:9px;margin:15px 0}
-.result strong{color:#d4ad6b}
-.answer{color:#fff;font-size:17px;margin-top:7px;overflow-wrap:anywhere}
-footer{text-align:center;color:#718795;font-size:10px;padding:20px}
-@media(prefers-reduced-motion:reduce){
-  .route-boat,.sailing-boat,.sailing-waves{animation:none}
-}
+/* QUESTION TRANSITION */
+.sailing-scene{display:none;position:relative;height:190px;background:linear-gradient(#16465d,#0b3047);border-radius:10px;overflow:hidden;margin:25px 0}
+.sailing-scene.active{display:block}
+.sailing-label{position:absolute;top:18px;width:100%;text-align:center;font-size:10px;letter-spacing:2px;color:#d4ad6b}
+.sailing-island{position:absolute;bottom:38px;font-size:38px}
+.island-one{left:4%}
+.island-two{left:29%}
+.island-three{left:57%}
+.island-four{right:4%}
+.sailing-boat{position:absolute;left:5%;top:90px;font-size:35px;animation:boatTrip 2.5s ease-in-out forwards}
+.sailing-waves{position:absolute;bottom:12px;left:0;width:100%;text-align:center;color:#9bc4ce;letter-spacing:5px}
+@keyframes boatTrip{0%{left:5%;top:90px}50%{top:72px}100%{left:82%;top:90px}}
+
+/* TIMER */
+.timer-area{background:#102e42;border:1px solid #315065;border-radius:8px;padding:15px;margin:20px 0}
+.timer-top{display:flex;justify-content:space-between;align-items:center}
+.timer-label{font-size:10px;letter-spacing:2px;color:#b6c4ce}
+.timer-number{font-size:25px;font-weight:bold;color:#d4ad6b}
+.timer-track{height:6px;background:#294052;border-radius:5px;margin-top:12px;overflow:hidden}
+.timer-fill{height:100%;width:100%;background:#d4ad6b;border-radius:5px;transition:width 1s linear}
+.timer-fill.low{background:#e46d58}
 </style>
 </head>
 
 <body>
 <header>
-  <div class="logo">THE GREAT VOYAGE</div>
-  <div class="day">DAILY EXPEDITION · 001</div>
+<div class="logo">THE GREAT VOYAGE</div>
+<div class="day">DAILY EXPEDITION · 001</div>
 </header>
 
 <main>
 
 <section class="auth-card" id="account">
-  <div id="loggedOut">
-    <h2 id="authHeading">Join the voyage</h2>
-    <p id="authDescription">Create your player account to begin your expedition.</p>
+<div id="loggedOut">
+<h2 id="authHeading">Join the voyage</h2>
+<p id="authDescription">Create your player account to begin your expedition.</p>
 
-    <div id="registerForm">
-      <label>DISPLAY NAME</label>
-      <input id="username" placeholder="Choose a username" maxlength="20">
-      <label>EMAIL ADDRESS</label>
-      <input id="registerEmail" type="email" placeholder="Your email" autocomplete="email">
-      <label>PASSWORD</label>
-      <input id="registerPassword" type="password" placeholder="At least 8 characters" minlength="8" autocomplete="new-password">
-      <button onclick="register()">CREATE ACCOUNT →</button>
-      <span class="auth-switch" onclick="switchAuth('login')">Already registered? Log in</span>
-    </div>
+<div id="registerForm">
+<label>DISPLAY NAME</label>
+<input id="username" placeholder="Choose a username" maxlength="20">
+<label>EMAIL ADDRESS</label>
+<input id="registerEmail" type="email" placeholder="Your email" autocomplete="email">
+<label>PASSWORD</label>
+<input id="registerPassword" type="password" placeholder="At least 8 characters" minlength="8" autocomplete="new-password">
+<button onclick="register()">CREATE ACCOUNT →</button>
+<span class="auth-switch" onclick="switchAuth('login')">Already registered? Log in</span>
+</div>
 
-    <div id="loginForm" class="hidden">
-      <label>EMAIL ADDRESS</label>
-      <input id="loginEmail" type="email" placeholder="Your email" autocomplete="email">
-      <label>PASSWORD</label>
-      <input id="loginPassword" type="password" placeholder="Your password" autocomplete="current-password">
-      <button onclick="login()">LOG IN →</button>
-      <span class="auth-switch" onclick="switchAuth('register')">New to Voyage? Create an account</span>
-    </div>
-    <p id="authMessage" class="auth-message"></p>
-  </div>
+<div id="loginForm" class="hidden">
+<label>EMAIL ADDRESS</label>
+<input id="loginEmail" type="email" placeholder="Your email" autocomplete="email">
+<label>PASSWORD</label>
+<input id="loginPassword" type="password" placeholder="Your password" autocomplete="current-password">
+<button onclick="login()">LOG IN →</button>
+<span class="auth-switch" onclick="switchAuth('register')">New to Voyage? Create an account</span>
+</div>
 
-  <div id="loggedIn" class="hidden">
-    <h2>Welcome aboard.</h2>
-    <p>You are signed in as <span class="account-name" id="playerName"></span></p>
-    <button class="secondary" onclick="logout()">LOG OUT</button>
-  </div>
+<p id="authMessage" class="auth-message"></p>
+</div>
+
+<div id="loggedIn" class="hidden">
+<h2>Welcome aboard.</h2>
+<p>You are signed in as <span class="account-name" id="playerName"></span></p>
+<button class="secondary" onclick="logout()">LOG OUT</button>
+</div>
 </section>
 
 <section id="welcome">
-  <div class="eyebrow">A WORLDWIDE DAILY ADVENTURE</div>
-  <h1>Five questions.<br>One world.<br><span>How rare are you?</span></h1>
-  <p>Explore extraordinary destinations. Give your own answers. Discover how unusual your thinking really is.</p>
+<div class="eyebrow">A WORLDWIDE DAILY ADVENTURE</div>
+<h1>Five questions.<br>One world.<br><span>How rare are you?</span></h1>
+<p>Explore extraordinary destinations. Give your own answers. Discover how unusual your thinking really is.</p>
 
-  <div class="route-card">
-    <div class="route-heading">TODAY'S EXPEDITION ROUTE</div>
-    <div class="route">
-      <div class="route-line"></div>
-      <div class="route-boat">⛵</div>
-      <div class="route-stop">🏝️<span>DEPARTURE</span></div>
-      <div class="route-stop">🌴<span>ISLAND 02</span></div>
-      <div class="route-stop">🌋<span>ISLAND 03</span></div>
-      <div class="route-stop final">🏝️<span>PALAU · FINAL STOP</span></div>
-    </div>
-  </div>
+<div class="route-card">
+<div class="route-heading">THE GREAT VOYAGE · TODAY'S ROUTE</div>
+<div class="route">
+<div class="route-line"></div>
+<div class="route-boat">⛵</div>
+<div class="route-stop">🏝️<span>DEPARTURE</span></div>
+<div class="route-stop">🌴<span>ISLAND 02</span></div>
+<div class="route-stop">🏝️<span>ISLAND 03</span></div>
+<div class="route-stop final">🌺<span>PALAU · TODAY</span></div>
+</div>
+</div>
 
-  <div class="destination">
-    <div class="destination-art">🌊 🏝️</div>
-    <div class="destination-info">
-      <small>TODAY'S FINAL DESTINATION</small>
-      <h2>Palau</h2>
-      <p>The islands of the Pacific Ocean</p>
-      <div class="fact">Did you know? Palau's Rock Islands are made up of hundreds of limestone islands surrounded by turquoise water.</div>
-    </div>
-  </div>
+<div class="destination">
+<div class="destination-art">🌊 🏝️</div>
+<div class="destination-info">
+<small>TODAY'S DESTINATION</small>
+<h2>Palau</h2>
+<p>The islands of the Pacific Ocean</p>
+<div class="fact">Did you know? Palau's Rock Islands are made up of hundreds of limestone islands surrounded by turquoise water.</div>
+</div>
+</div>
 
-  <button onclick="startGame()">START EXPEDITION →</button>
-  <div class="note">5 QUESTIONS · 30 SECONDS EACH · OPEN ANSWERS</div>
+<button onclick="startGame()">START EXPEDITION →</button>
+<div class="note">5 QUESTIONS · OPEN ANSWERS · NO MULTIPLE CHOICE</div>
 </section>
 
 <section id="game" class="hidden">
-  <div class="eyebrow">EXPEDITION 001 · PALAU</div>
-  <h1>Your answers.<br><span>Your instinct.</span></h1>
-  <div class="progress" id="progress"></div>
-  <div class="counter" id="counter">QUESTION 01 OF 05</div>
+<div class="eyebrow">EXPEDITION 001 · PALAU</div>
+<h1>Your answers.<br><span>Your instinct.</span></h1>
+<div class="progress" id="progress"></div>
+<div class="counter" id="counter">QUESTION 01 OF 05</div>
 
-  <div class="timer-area">
-    <div class="timer-top">
-      <span class="timer-label">TIME REMAINING</span>
-      <span class="timer-number" id="timerNumber">30</span>
-    </div>
-    <div class="timer-track">
-      <div class="timer-fill" id="timerFill"></div>
-    </div>
-  </div>
+<div class="timer-area" id="timerArea">
+<div class="timer-top">
+<span class="timer-label">TIME REMAINING</span>
+<span class="timer-number" id="timerNumber">30</span>
+</div>
+<div class="timer-track">
+<div class="timer-fill" id="timerFill"></div>
+</div>
+</div>
 
-  <div class="question" id="question"></div>
-  <p class="question-instruction" id="questionInstruction">Type the first answer that comes to mind. You have 30 seconds.</p>
-  <input id="answer" placeholder="Your answer..." autocomplete="off">
-  <button onclick="nextQuestion()" id="next">NEXT QUESTION →</button>
+<div class="question" id="question"></div>
+<p id="questionInstruction">Type the first answer that comes to mind. You have 30 seconds.</p>
+<input id="answer" placeholder="Your answer..." autocomplete="off">
+<button onclick="nextQuestion()" id="next">NEXT QUESTION →</button>
 
-  <div class="sailing-scene" id="sailingScene">
-    <div class="sailing-label">SAILING TO THE NEXT ISLAND</div>
-    <div class="sailing-island island-one">🏝️</div>
-    <div class="sailing-island island-two">🌴</div>
-    <div class="sailing-island island-three">🏝️</div>
-    <div class="sailing-island island-four">🌋</div>
-    <div class="sailing-boat">⛵</div>
-    <div class="sailing-waves">〰️ 〰️ 〰️ 〰️ 〰️ 〰️ 〰️</div>
-  </div>
+<div class="sailing-scene" id="sailingScene">
+<div class="sailing-label">SAILING TO THE NEXT ISLAND</div>
+<div class="sailing-island island-one">🏝️</div>
+<div class="sailing-island island-two">🌴</div>
+<div class="sailing-island island-three">🏝️</div>
+<div class="sailing-island island-four">🌋</div>
+<div class="sailing-boat">⛵</div>
+<div class="sailing-waves">〰️ 〰️ 〰️ 〰️ 〰️ 〰️</div>
+</div>
 </section>
 
 <section id="results" class="hidden">
-  <div class="eyebrow">EXPEDITION COMPLETE</div>
-  <h1>Your voyage<br><span>begins.</span></h1>
-  <p>Your five answers have been saved to your player account.</p>
-  <div id="answers"></div>
-  <div class="result">
-    <strong>RARITY REVEAL</strong>
-    <p>Real rarity rankings will appear once other players have submitted their answers. We won't invent statistics or pretend sample answers are real players.</p>
-  </div>
-  <div class="result">
-    <strong>YOUR DESTINATION</strong>
-    <div class="answer">Palau — today's final stop.</div>
-  </div>
-  <button onclick="location.reload()">RETURN TO EXPEDITION →</button>
+<div class="eyebrow">EXPEDITION COMPLETE</div>
+<h1>Your voyage<br><span>begins.</span></h1>
+<p>Your five answers have been saved to your player account.</p>
+<div id="answers"></div>
+<div class="result">
+<strong>RARITY REVEAL</strong>
+<p>Real rarity rankings will appear once other players have submitted their answers. We won't invent statistics or pretend sample answers are real players.</p>
+</div>
+<div class="result">
+<strong>YOUR NEXT DESTINATION</strong>
+<div class="answer">Tomorrow, the expedition continues.</div>
+</div>
+<button onclick="location.reload()">RETURN TO EXPEDITION →</button>
 </section>
 
 </main>
@@ -240,9 +229,9 @@ const questions = [
 let current = 0;
 let answers = [];
 let currentUser = null;
-let moving = false;
 let secondsLeft = 30;
 let timerInterval = null;
+let moving = false;
 
 function message(text) {
   document.getElementById("authMessage").textContent = text;
@@ -318,7 +307,8 @@ async function login() {
   const password = document.getElementById("loginPassword").value;
 
   const {error} = await supabaseClient.auth.signInWithPassword({
-    email,password
+    email,
+    password
   });
 
   if(error) {
@@ -365,25 +355,6 @@ function startGame() {
   renderQuestion();
 }
 
-function renderQuestion() {
-  document.getElementById("counter").textContent =
-    "QUESTION 0"+(current+1)+" OF 05";
-
-  document.getElementById("question").textContent = questions[current];
-  document.getElementById("answer").value = "";
-
-  document.getElementById("progress").innerHTML =
-    questions.map((q,i) =>
-      '<div class="dot '+(i<=current?"done":"")+'"></div>'
-    ).join("");
-
-  document.getElementById("next").textContent =
-    current === 4 ? "SUBMIT ANSWERS →" : "NEXT QUESTION →";
-
-  startTimer();
-  document.getElementById("answer").focus();
-}
-
 function startTimer() {
   stopTimer();
   secondsLeft = 30;
@@ -409,12 +380,28 @@ function stopTimer() {
 
 function updateTimer() {
   document.getElementById("timerNumber").textContent = secondsLeft;
-  document.getElementById("timerFill").style.width =
-    (secondsLeft / 30 * 100) + "%";
 
-  document.getElementById("timerFill").classList.toggle(
-    "low",secondsLeft <= 10
-  );
+  const fill = document.getElementById("timerFill");
+  fill.style.width = (secondsLeft / 30 * 100) + "%";
+  fill.classList.toggle("low",secondsLeft <= 10);
+}
+
+function renderQuestion() {
+  document.getElementById("counter").textContent =
+    "QUESTION 0"+(current+1)+" OF 05";
+
+  document.getElementById("question").textContent = questions[current];
+  document.getElementById("answer").value = "";
+
+  document.getElementById("progress").innerHTML =
+    questions.map((q,i) =>
+      '<div class="dot '+(i<=current?"done":"")+'"></div>'
+    ).join("");
+
+  document.getElementById("next").textContent =
+    current === 4 ? "SUBMIT ANSWERS →" : "NEXT QUESTION →";
+
+  startTimer();
 }
 
 async function nextQuestion() {
@@ -432,9 +419,9 @@ async function nextQuestion() {
 
 async function advanceQuestion(value) {
   if(moving) return;
+
   moving = true;
   stopTimer();
-
   answers[current] = value;
 
   if(current < 4) {
@@ -444,8 +431,7 @@ async function advanceQuestion(value) {
     const boat = scene.querySelector(".sailing-boat");
 
     document.getElementById("counter").classList.add("hidden");
-    document.getElementById("timer-area");
-    document.querySelector(".timer-area").classList.add("hidden");
+    document.getElementById("timerArea").classList.add("hidden");
     document.getElementById("question").classList.add("hidden");
     document.getElementById("questionInstruction").classList.add("hidden");
     document.getElementById("answer").classList.add("hidden");
@@ -459,9 +445,8 @@ async function advanceQuestion(value) {
 
     setTimeout(() => {
       scene.classList.remove("active");
-
       document.getElementById("counter").classList.remove("hidden");
-      document.querySelector(".timer-area").classList.remove("hidden");
+      document.getElementById("timerArea").classList.remove("hidden");
       document.getElementById("question").classList.remove("hidden");
       document.getElementById("questionInstruction").classList.remove("hidden");
       document.getElementById("answer").classList.remove("hidden");
@@ -511,6 +496,7 @@ async function saveAnswers() {
 
   } catch(error) {
     alert("Something went wrong: "+error.message);
+
   } finally {
     button.disabled = false;
     button.textContent = "SUBMIT ANSWERS →";
@@ -543,6 +529,5 @@ supabaseClient.auth.onAuthStateChange(() => {
 
 refreshAccount();
 </script>
-
 </body>
 </html>
