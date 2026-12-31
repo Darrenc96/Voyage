@@ -8,6 +8,47 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
+.sailing-scene {
+  display: none;
+  height: 190px;
+  margin: 35px 0;
+  background: linear-gradient(#0c344c, #071b2b);
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+  align-items: center;
+}
+
+.sailing-scene.active {
+  display: flex;
+}
+
+.sailing-boat {
+  font-size: 55px;
+  position: absolute;
+  left: -80px;
+  animation: sailAcross 2.5s ease-in-out forwards;
+}
+
+.sailing-waves {
+  position: absolute;
+  bottom: 20px;
+  width: 200%;
+  color: #4c9bb0;
+  font-size: 30px;
+  animation: wavesMove 3s linear infinite;
+}
+
+@keyframes sailAcross {
+  from { left: -80px; transform: translateY(5px); }
+  to { left: calc(100% - 65px); transform: translateY(-5px); }
+}
+
+@keyframes wavesMove {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+  
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#071b2b;color:#f5f2e9;font-family:Arial,sans-serif}
