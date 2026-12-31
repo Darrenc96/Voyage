@@ -367,11 +367,17 @@ async function loadDailyQuestions() {
   questions = data.map(item => item.question_text);
 }
 
-  
-function startGame() {
+async function startGame() {
   if(!currentUser) {
     message("Please create an account or log in before starting.");
     document.getElementById("account").scrollIntoView({behavior:"smooth"});
+    return;
+  }
+
+  try {
+    await loadDailyQuestions();
+  } catch(error) {
+    alert(error.message);
     return;
   }
 
