@@ -5,6 +5,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Voyage</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#071b2b;color:#f5f2e9;font-family:Arial,sans-serif}
@@ -24,6 +27,7 @@ p{color:#b6c4ce;line-height:1.7}
 .fact{border-left:2px solid #d4ad6b;padding-left:13px;margin-top:15px;font-size:13px;color:#c3d0d7}
 button{border:0;background:#d4ad6b;color:#071b2b;padding:17px;width:100%;border-radius:6px;font-weight:bold;letter-spacing:1.5px;font-size:12px;cursor:pointer}
 button:disabled{opacity:.35}
+.secondary{background:transparent;color:#d4ad6b;border:1px solid #486174;margin-top:12px}
 .note{text-align:center;font-size:9px;letter-spacing:1.5px;color:#8da2af;margin-top:17px}
 .hidden{display:none}
 .progress{display:flex;gap:7px;margin:25px 0}
@@ -31,25 +35,74 @@ button:disabled{opacity:.35}
 .dot.done{background:#d4ad6b}
 .question{font-size:25px;line-height:1.3;margin:25px 0}
 .counter{color:#d4ad6b;font-size:10px;letter-spacing:2px}
-input{width:100%;background:#102e42;border:1px solid #486174;border-radius:6px;padding:17px;color:white;font-size:16px;margin:15px 0 25px;outline:none}
+input{width:100%;background:#102e42;border:1px solid #486174;border-radius:6px;padding:17px;color:white;font-size:16px;margin:10px 0 18px;outline:none}
 input:focus{border-color:#d4ad6b}
-.secondary{background:transparent;color:#d4ad6b;border:1px solid #486174;margin-top:12px}
+label{font-size:11px;color:#b6c4ce;letter-spacing:1px}
 .result{padding:20px;background:#102e42;border:1px solid #315065;border-radius:9px;margin:15px 0}
 .result strong{color:#d4ad6b}
 .answer{color:#fff;font-size:17px;margin-top:7px;overflow-wrap:anywhere}
 footer{text-align:center;color:#718795;font-size:10px;padding:20px}
+.auth-card{background:#102e42;border:1px solid #315065;border-radius:10px;padding:20px;margin-bottom:30px}
+.auth-card h2{font-size:20px;margin-top:0}
+.auth-message{font-size:13px;overflow-wrap:anywhere}
+.account-name{color:#d4ad6b;font-weight:bold}
+.auth-switch{font-size:12px;color:#d4ad6b;text-decoration:underline;cursor:pointer;margin-top:15px;display:inline-block}
 </style>
 </head>
+
 <body>
 <header>
 <div class="logo">THE GREAT VOYAGE</div>
 <div class="day">DAILY EXPEDITION · 001</div>
 </header>
+
 <main>
+
+<section class="auth-card" id="account">
+<div id="loggedOut">
+<h2 id="authHeading">Join the voyage</h2>
+<p id="authDescription">Create your player account to begin your expedition.</p>
+
+<div id="registerForm">
+<label>DISPLAY NAME</label>
+<input id="username" placeholder="Choose a username" maxlength="20">
+
+<label>EMAIL ADDRESS</label>
+<input id="registerEmail" type="email" placeholder="Your email" autocomplete="email">
+
+<label>PASSWORD</label>
+<input id="registerPassword" type="password" placeholder="At least 8 characters" minlength="8" autocomplete="new-password">
+
+<button onclick="register()">CREATE ACCOUNT →</button>
+<span class="auth-switch" onclick="switchAuth('login')">Already registered? Log in</span>
+</div>
+
+<div id="loginForm" class="hidden">
+<label>EMAIL ADDRESS</label>
+<input id="loginEmail" type="email" placeholder="Your email" autocomplete="email">
+
+<label>PASSWORD</label>
+<input id="loginPassword" type="password" placeholder="Your password" autocomplete="current-password">
+
+<button onclick="login()">LOG IN →</button>
+<span class="auth-switch" onclick="switchAuth('register')">New to Voyage? Create an account</span>
+</div>
+
+<p id="authMessage" class="auth-message"></p>
+</div>
+
+<div id="loggedIn" class="hidden">
+<h2>Welcome aboard.</h2>
+<p>You are signed in as <span class="account-name" id="playerName"></span></p>
+<button class="secondary" onclick="logout()">LOG OUT</button>
+</div>
+</section>
+
 <section id="welcome">
 <div class="eyebrow">A WORLDWIDE DAILY ADVENTURE</div>
 <h1>Five questions.<br>One world.<br><span>How rare are you?</span></h1>
 <p>Explore extraordinary destinations. Give your own answers. Discover how unusual your thinking really is.</p>
+
 <div class="destination">
 <div class="destination-art">🌊 🏝️</div>
 <div class="destination-info">
@@ -59,6 +112,7 @@ footer{text-align:center;color:#718795;font-size:10px;padding:20px}
 <div class="fact">Did you know? Palau's Rock Islands are made up of hundreds of limestone islands surrounded by turquoise water.</div>
 </div>
 </div>
+
 <button onclick="startGame()">START EXPEDITION →</button>
 <div class="note">5 QUESTIONS · OPEN ANSWERS · NO MULTIPLE CHOICE</div>
 </section>
@@ -77,7 +131,7 @@ footer{text-align:center;color:#718795;font-size:10px;padding:20px}
 <section id="results" class="hidden">
 <div class="eyebrow">EXPEDITION COMPLETE</div>
 <h1>Your voyage<br><span>begins.</span></h1>
-<p>You've submitted all five answers. Here's your expedition record.</p>
+<p>Your five answers have been saved to your player account.</p>
 <div id="answers"></div>
 <div class="result">
 <strong>RARITY REVEAL</strong>
@@ -89,49 +143,243 @@ footer{text-align:center;color:#718795;font-size:10px;padding:20px}
 </div>
 <button onclick="location.reload()">RETURN TO EXPEDITION →</button>
 </section>
+
 </main>
+
 <footer>THE GREAT VOYAGE · DISCOVER SOMETHING DIFFERENT</footer>
+
 <script>
-const questions=[
+const SUPABASE_URL = "https://qdireusylzmquvhvqgwu.supabase.co";
+const SUPABASE_KEY = "sb_publishable_C2RNOpHggTZr9gIfrB9RkQ_u2KLw27g";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+const questions = [
 "Name something you would take to a deserted island.",
 "Name an animal you might see in the ocean.",
 "Name a country you'd love to visit.",
 "Name something people collect.",
 "Name a food you would never get tired of."
 ];
-let current=0;
-let answers=[];
-function show(id){
-["welcome","game","results"].forEach(x=>document.getElementById(x).classList.add("hidden"));
-document.getElementById(id).classList.remove("hidden");
+
+let current = 0;
+let answers = [];
+let currentUser = null;
+
+function message(text) {
+  document.getElementById("authMessage").textContent = text;
 }
-function startGame(){
-current=0;answers=[];
-show("game");renderQuestion();
+
+function switchAuth(mode) {
+  const register = mode === "register";
+  document.getElementById("registerForm").classList.toggle("hidden",!register);
+  document.getElementById("loginForm").classList.toggle("hidden",register);
+  document.getElementById("authHeading").textContent =
+    register ? "Join the voyage" : "Welcome back";
+  document.getElementById("authDescription").textContent =
+    register ? "Create your player account." : "Log in to continue your expedition.";
+  message("");
 }
-function renderQuestion(){
-document.getElementById("counter").textContent="QUESTION 0"+(current+1)+" OF 05";
-document.getElementById("question").textContent=questions[current];
-document.getElementById("answer").value="";
-document.getElementById("answer").focus();
-document.getElementById("next").textContent=current===4?"SUBMIT ANSWERS →":"NEXT QUESTION →";
-document.getElementById("progress").innerHTML=questions.map((q,i)=>'<div class="dot '+(i<=current?"done":"")+'"></div>').join("");
+
+async function refreshAccount() {
+  const {data,error} = await supabaseClient.auth.getUser();
+
+  if(error || !data.user) {
+    currentUser = null;
+    document.getElementById("loggedOut").classList.remove("hidden");
+    document.getElementById("loggedIn").classList.add("hidden");
+    return;
+  }
+
+  currentUser = data.user;
+
+  const {data:profile} = await supabaseClient
+    .from("profiles")
+    .select("username")
+    .eq("id",currentUser.id)
+    .maybeSingle();
+
+  document.getElementById("playerName").textContent =
+    profile?.username || currentUser.email;
+
+  document.getElementById("loggedOut").classList.add("hidden");
+  document.getElementById("loggedIn").classList.remove("hidden");
 }
-function nextQuestion(){
-const value=document.getElementById("answer").value.trim();
-if(!value){alert("Please enter an answer first.");return;}
-answers.push(value);
-if(current<4){current++;renderQuestion();}
-else showResults();
+
+async function register() {
+  const username = document.getElementById("username").value.trim();
+  const email = document.getElementById("registerEmail").value.trim();
+  const password = document.getElementById("registerPassword").value;
+
+  if(!username || !email || password.length < 8) {
+    message("Enter a username, valid email and password of at least 8 characters.");
+    return;
+  }
+
+  const {data,error} = await supabaseClient.auth.signUp({
+    email,
+    password,
+    options: {
+      data: {username}
+    }
+  });
+
+  if(error) {
+    message(error.message);
+    return;
+  }
+
+  if(data.session) {
+    await refreshAccount();
+    message("Your account is ready. Welcome aboard!");
+  } else {
+    message("Account created. Please check your email to confirm your account, then log in.");
+  }
 }
-function showResults(){
-show("results");
-document.getElementById("answers").innerHTML=answers.map((a,i)=>'<div class="result"><strong>QUESTION 0'+(i+1)+'</strong><div class="answer"></div></div>').join("");
-document.querySelectorAll("#answers .answer").forEach((el,i)=>el.textContent=answers[i]);
+
+async function login() {
+  const email = document.getElementById("loginEmail").value.trim();
+  const password = document.getElementById("loginPassword").value;
+
+  const {error} = await supabaseClient.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  if(error) {
+    message(error.message);
+    return;
+  }
+
+  await refreshAccount();
+  message("You're successfully logged in.");
 }
-document.getElementById("answer").addEventListener("keydown",e=>{
-if(e.key==="Enter")nextQuestion();
+
+async function logout() {
+  const {error} = await supabaseClient.auth.signOut();
+  if(error) {
+    message(error.message);
+    return;
+  }
+
+  await refreshAccount();
+  show("welcome");
+}
+
+function show(id) {
+  ["welcome","game","results"].forEach(x =>
+    document.getElementById(x).classList.add("hidden")
+  );
+  document.getElementById(id).classList.remove("hidden");
+}
+
+function startGame() {
+  if(!currentUser) {
+    message("Please create an account or log in before starting.");
+    document.getElementById("account").scrollIntoView({behavior:"smooth"});
+    return;
+  }
+
+  current = 0;
+  answers = [];
+  show("game");
+  renderQuestion();
+}
+
+function renderQuestion() {
+  document.getElementById("counter").textContent =
+    "QUESTION 0"+(current+1)+" OF 05";
+
+  document.getElementById("question").textContent = questions[current];
+  document.getElementById("answer").value = "";
+
+  document.getElementById("next").textContent =
+    current === 4 ? "SUBMIT ANSWERS →" : "NEXT QUESTION →";
+
+  document.getElementById("progress").innerHTML =
+    questions.map((q,i) =>
+      '<div class="dot '+(i<=current?"done":"")+'"></div>'
+    ).join("");
+}
+
+async function nextQuestion() {
+  const value = document.getElementById("answer").value.trim();
+
+  if(!value) {
+    alert("Please enter an answer first.");
+    return;
+  }
+
+  answers.push(value);
+
+  if(current < 4) {
+    current++;
+    renderQuestion();
+  } else {
+    await saveAnswers();
+  }
+}
+
+async function saveAnswers() {
+  const button = document.getElementById("next");
+  button.disabled = true;
+  button.textContent = "SAVING YOUR ANSWERS...";
+
+  const gameDate = new Intl.DateTimeFormat("en-CA",{
+    timeZone:"Europe/Dublin",
+    year:"numeric",
+    month:"2-digit",
+    day:"2-digit"
+  }).format(new Date());
+
+  const rows = answers.map((answer,index) => ({
+    user_id:currentUser.id,
+    game_date:gameDate,
+    question_number:index+1,
+    answer:answer
+  }));
+
+  const {error} = await supabaseClient
+    .from("answers")
+    .insert(rows);
+
+  button.disabled = false;
+  button.textContent = "SUBMIT ANSWERS →";
+
+  if(error) {
+    alert("We couldn't save your answers: "+error.message);
+    return;
+  }
+
+  showResults();
+}
+
+function showResults() {
+  show("results");
+
+  document.getElementById("answers").innerHTML =
+    answers.map((a,i) =>
+      '<div class="result"><strong>QUESTION 0'+
+      (i+1)+'</strong><div class="answer"></div></div>'
+    ).join("");
+
+  document.querySelectorAll("#answers .answer").forEach((el,i) => {
+    el.textContent = answers[i];
+  });
+}
+
+document.getElementById("answer").addEventListener("keydown",e => {
+  if(e.key === "Enter") nextQuestion();
 });
+
+supabaseClient.auth.onAuthStateChange(() => {
+  setTimeout(refreshAccount,0);
+});
+
+refreshAccount();
 </script>
 </body>
 </html>
