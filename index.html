@@ -6,12 +6,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Great Voyage</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#071b2b;color:#f5f2e9;font-family:Arial,sans-serif}
-header{padding:22px;border-bottom:1px solid #294052;display:flex;justify-content:space-between;align-items:center}
+header{padding:16px 20px;border-bottom:1px solid #294052;display:flex;justify-content:space-between;align-items:center;gap:12px}
 .logo{font-size:13px;font-weight:bold;letter-spacing:3px}
 .day{font-size:9px;color:#d4ad6b;letter-spacing:1px}
+.header-home{width:auto;padding:11px 16px;font-size:10px;margin:0}
 main{max-width:680px;margin:auto;padding:30px 22px 60px}
 .eyebrow{color:#d4ad6b;font-size:10px;letter-spacing:2px}
 h1{font-size:clamp(42px,10vw,65px);line-height:1.02;letter-spacing:-3px;margin:20px 0}
@@ -90,19 +92,38 @@ footer{text-align:center;color:#718795;font-size:10px;padding:20px}
 #rarityReveal button{margin-top:12px}
 .score-display{color:#d4ad6b;font-weight:bold}
 @keyframes rarityPop{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:scale(1)}}
+
+.home-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.home-actions button{margin:0}
+.leader-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:25px 0}
+.leader-tabs button{padding:13px 5px;font-size:9px;letter-spacing:.5px;background:#102e42;color:#d4ad6b;border:1px solid #486174}
+.leader-tabs button.active{background:#d4ad6b;color:#071b2b;border-color:#d4ad6b}
+.leader-row{display:flex;align-items:center;gap:13px;background:#102e42;border:1px solid #315065;border-radius:9px;padding:15px;margin:10px 0}
+.leader-rank{font-size:20px;width:35px;text-align:center;color:#d4ad6b;font-weight:bold}
+.leader-details{flex:1;min-width:0}
+.leader-name{font-weight:bold;overflow-wrap:anywhere}
+.leader-sub{font-size:10px;color:#8da2af;margin-top:5px}
+.leader-score{font-weight:bold;color:#d4ad6b;white-space:nowrap}
+.leader-empty{text-align:center;padding:35px 15px;background:#102e42;border-radius:10px;color:#b6c4ce}
+.leader-note{font-size:11px;text-align:center;color:#8da2af}
 </style>
 </head>
+
 <body>
+
 <header>
 <div class="logo">THE GREAT VOYAGE</div>
 <div class="day">DAILY EXPEDITION · 001</div>
+<button id="headerHome" class="header-home hidden" onclick="goHome()">⌂ HOME</button>
 </header>
+
 <main>
 
 <section class="auth-card" id="account">
 <div id="loggedOut">
 <h2 id="authHeading">Join the voyage</h2>
 <p id="authDescription">Create your player account to begin your expedition.</p>
+
 <div id="registerForm">
 <label>DISPLAY NAME</label>
 <input id="username" placeholder="Choose a username" maxlength="20">
@@ -113,6 +134,7 @@ footer{text-align:center;color:#718795;font-size:10px;padding:20px}
 <button onclick="register()">CREATE ACCOUNT →</button>
 <span class="auth-switch" onclick="switchAuth('login')">Already registered? Log in</span>
 </div>
+
 <div id="loginForm" class="hidden">
 <label>EMAIL ADDRESS</label>
 <input id="loginEmail" type="email" placeholder="Your email" autocomplete="email">
@@ -123,6 +145,7 @@ footer{text-align:center;color:#718795;font-size:10px;padding:20px}
 </div>
 <p id="authMessage" class="auth-message"></p>
 </div>
+
 <div id="loggedIn" class="hidden">
 <h2>Welcome aboard.</h2>
 <p>You are signed in as <span class="account-name" id="playerName"></span></p>
@@ -134,16 +157,19 @@ footer{text-align:center;color:#718795;font-size:10px;padding:20px}
 <div class="eyebrow">A WORLDWIDE DAILY ADVENTURE</div>
 <h1>Five questions.<br>One world.<br><span>How rare are you?</span></h1>
 <p>Explore extraordinary destinations. Give your own answers. Discover how unusual your thinking really is.</p>
+
 <div class="route-card">
 <div class="route-heading">THE GREAT VOYAGE · TODAY'S ROUTE</div>
 <div class="route">
-<div class="route-line"></div><div class="route-boat">⛵</div>
+<div class="route-line"></div>
+<div class="route-boat">⛵</div>
 <div class="route-stop">🏝️<span>DEPARTURE</span></div>
 <div class="route-stop">🌴<span>ISLAND 02</span></div>
 <div class="route-stop">🏝️<span>ISLAND 03</span></div>
 <div class="route-stop final">🌺<span>PALAU · TODAY</span></div>
 </div>
 </div>
+
 <div class="destination">
 <div class="destination-art">🌊 🏝️</div>
 <div class="destination-info">
@@ -153,7 +179,14 @@ footer{text-align:center;color:#718795;font-size:10px;padding:20px}
 <div class="fact">Did you know? Palau's Rock Islands are made up of hundreds of limestone islands surrounded by turquoise water.</div>
 </div>
 </div>
+
 <button onclick="startGame()">START EXPEDITION →</button>
+
+<div class="home-actions">
+<button class="secondary" onclick="openLeaderboard()">🏆 LEADERBOARD</button>
+<button class="secondary" onclick="document.getElementById('account').scrollIntoView({behavior:'smooth'})">MY ACCOUNT</button>
+</div>
+
 <div class="note">5 QUESTIONS · OPEN ANSWERS · NO MULTIPLE CHOICE</div>
 </section>
 
@@ -163,31 +196,46 @@ footer{text-align:center;color:#718795;font-size:10px;padding:20px}
 <div class="progress" id="progress"></div>
 <div class="counter" id="counter">QUESTION 01 OF 05</div>
 <p class="score-display">YOUR SCORE: <span id="liveScore">0</span></p>
+
 <div class="timer-area" id="timerArea">
-<div class="timer-top"><span class="timer-label">TIME REMAINING</span><span class="timer-number" id="timerNumber">30</span></div>
+<div class="timer-top">
+<span class="timer-label">TIME REMAINING</span>
+<span class="timer-number" id="timerNumber">30</span>
+</div>
 <div class="timer-track"><div class="timer-fill" id="timerFill"></div></div>
 </div>
+
 <div class="question" id="question"></div>
 <p id="questionInstruction">Type the first answer that comes to mind. You have 30 seconds.</p>
 <input id="answer" placeholder="Your answer..." autocomplete="off">
 <button onclick="nextQuestion()" id="next">NEXT QUESTION →</button>
+
 <div id="rarityReveal" class="hidden">
 <h2 id="rarityName"></h2>
 <p id="rarityPoints"></p>
 <p id="rarityMessage"></p>
 <button id="continueVoyage" onclick="continueAfterReveal()">CONTINUE VOYAGE →</button>
 </div>
+
 <div class="sailing-scene" id="sailingScene">
 <div class="sailing-label">SAILING TO THE NEXT ISLAND</div>
 <div class="sailing-island island-one">🏝️</div>
 <div class="sailing-island island-two">🌴</div>
 <div class="sailing-island island-three">🏝️</div>
 <div class="sailing-island island-four">🌋</div>
-<div class="sailing-boat"><div class="ship">
-<div class="mast"></div><div class="sail sail-main"></div><div class="sail sail-front"></div><div class="sail sail-back"></div>
-<div class="ship-deck"></div><div class="ship-detail"></div><div class="ship-hull"></div>
-</div></div>
-<div class="wake"></div><div class="sailing-waves"></div>
+<div class="sailing-boat">
+<div class="ship">
+<div class="mast"></div>
+<div class="sail sail-main"></div>
+<div class="sail sail-front"></div>
+<div class="sail sail-back"></div>
+<div class="ship-deck"></div>
+<div class="ship-detail"></div>
+<div class="ship-hull"></div>
+</div>
+</div>
+<div class="wake"></div>
+<div class="sailing-waves"></div>
 </div>
 </section>
 
@@ -195,23 +243,60 @@ footer{text-align:center;color:#718795;font-size:10px;padding:20px}
 <div class="eyebrow">EXPEDITION COMPLETE</div>
 <h1>Your voyage<br><span>begins.</span></h1>
 <p>Your five answers have been saved to your player account.</p>
-<div class="result"><strong>YOUR TOTAL SCORE</strong><div class="answer" id="finalScore"></div></div>
+
+<div class="result">
+<strong>YOUR TOTAL SCORE</strong>
+<div class="answer" id="finalScore"></div>
+</div>
+
 <div id="answers"></div>
-<div class="result"><strong>YOUR NEXT DESTINATION</strong><div class="answer">Tomorrow, the expedition continues.</div></div>
-<button onclick="location.reload()">RETURN TO EXPEDITION →</button>
+
+<div class="result">
+<strong>YOUR NEXT DESTINATION</strong>
+<div class="answer">Tomorrow, the expedition continues.</div>
+</div>
+
+<button onclick="openLeaderboard()">🏆 VIEW LEADERBOARD →</button>
+<button class="secondary" onclick="goHome()">⌂ RETURN HOME</button>
 </section>
+
+<section id="leaderboard" class="hidden">
+<div class="eyebrow">THE GREAT VOYAGE · GLOBAL RANKINGS</div>
+<h1>The <span>Leaders.</span></h1>
+<p>Every expedition counts. See how you compare with players around the world.</p>
+
+<div class="leader-tabs">
+<button id="tabToday" class="active" onclick="changeLeaderboard('today')">TODAY</button>
+<button id="tabMonthly" onclick="changeLeaderboard('monthly')">MONTHLY</button>
+<button id="tabAll" onclick="changeLeaderboard('all')">ALL TIME</button>
+</div>
+
+<div id="leaderboardPeriod" class="eyebrow">TODAY'S RANKINGS</div>
+<div id="leaderboardList">
+<div class="leader-empty">Loading rankings...</div>
+</div>
+
+<p class="leader-note">Rankings are based on points earned in completed expeditions.</p>
+<button class="secondary" onclick="goHome()">⌂ BACK HOME</button>
+</section>
+
 </main>
+
 <footer>THE GREAT VOYAGE · DISCOVER SOMETHING DIFFERENT</footer>
 
 <script>
 const SUPABASE_URL="https://qdireusylzmquvhvqgwu.supabase.co";
 const SUPABASE_KEY="sb_publishable_C2RNOpHggTZr9gIfrB9RkQ_u2KLw27g";
+
 const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
 let questions=[],current=0,answers=[],answerResults=[],totalScore=0;
 let currentUser=null,secondsLeft=30,timerInterval=null,moving=false,awaitingContinue=false;
+let leaderboardMode="today";
 
-function message(text){document.getElementById("authMessage").textContent=text}
+function message(text){
+document.getElementById("authMessage").textContent=text;
+}
 
 function switchAuth(mode){
 const registerMode=mode==="register";
@@ -224,15 +309,20 @@ message("");
 
 async function refreshAccount(){
 const {data,error}=await supabaseClient.auth.getUser();
+
 if(error||!data.user){
 currentUser=null;
 document.getElementById("loggedOut").classList.remove("hidden");
 document.getElementById("loggedIn").classList.add("hidden");
 return;
 }
+
 currentUser=data.user;
+
 const {data:profile}=await supabaseClient.from("profiles").select("username").eq("id",currentUser.id).maybeSingle();
-document.getElementById("playerName").textContent=profile?.username||currentUser.email;
+
+document.getElementById("playerName").textContent=profile?.username||currentUser.user_metadata?.username||currentUser.email;
+
 document.getElementById("loggedOut").classList.add("hidden");
 document.getElementById("loggedIn").classList.remove("hidden");
 }
@@ -241,42 +331,84 @@ async function register(){
 const username=document.getElementById("username").value.trim();
 const email=document.getElementById("registerEmail").value.trim();
 const password=document.getElementById("registerPassword").value;
-if(!username||!email||password.length<8){message("Enter a username, valid email and password of at least 8 characters.");return}
-const {data,error}=await supabaseClient.auth.signUp({email,password,options:{data:{username}}});
+
+if(!username||!email||password.length<8){
+message("Enter a username, valid email and password of at least 8 characters.");
+return;
+}
+
+const {data,error}=await supabaseClient.auth.signUp({
+email,password,options:{data:{username}}
+});
+
 if(error){message(error.message);return}
-if(data.session){await refreshAccount();message("Your account is ready. Welcome aboard!")}
-else{message("Account created. Please check your email to confirm your account, then log in.")}
+
+if(data.session){
+await refreshAccount();
+message("Your account is ready. Welcome aboard!");
+}else{
+message("Account created. Please check your email to confirm your account, then log in.");
+}
 }
 
 async function login(){
 const email=document.getElementById("loginEmail").value.trim();
 const password=document.getElementById("loginPassword").value;
+
 const {error}=await supabaseClient.auth.signInWithPassword({email,password});
+
 if(error){message(error.message);return}
-await refreshAccount();message("You're successfully logged in.");
+
+await refreshAccount();
+message("You're successfully logged in.");
 }
 
 async function logout(){
 stopTimer();
 const {error}=await supabaseClient.auth.signOut();
 if(error){message(error.message);return}
-await refreshAccount();show("welcome");
+await refreshAccount();
+goHome();
 }
 
 function show(id){
-["welcome","game","results"].forEach(x=>document.getElementById(x).classList.add("hidden"));
+["welcome","game","results","leaderboard"].forEach(x=>{
+document.getElementById(x).classList.add("hidden");
+});
+
 document.getElementById(id).classList.remove("hidden");
+
+document.getElementById("headerHome").classList.toggle("hidden",id==="welcome");
+}
+
+function goHome(){
+stopTimer();
+moving=false;
+awaitingContinue=false;
+show("welcome");
+window.scrollTo({top:0,behavior:"smooth"});
 }
 
 function getDublinGameDate(){
-return new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Dublin",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+return new Intl.DateTimeFormat("en-CA",{
+timeZone:"Europe/Dublin",
+year:"numeric",
+month:"2-digit",
+day:"2-digit"
+}).format(new Date());
 }
 
 async function loadDailyQuestions(){
 const gameDate=getDublinGameDate();
-const {data,error}=await supabaseClient.from("daily_questions").select("question_number,question_text").eq("game_date",gameDate).order("question_number",{ascending:true});
+
+const {data,error}=await supabaseClient.from("daily_questions")
+.select("question_number,question_text")
+.eq("game_date",gameDate)
+.order("question_number",{ascending:true});
+
 if(error)throw new Error("Couldn't load today's questions: "+error.message);
 if(!data||data.length!==5)throw new Error("Today's five questions haven't been scheduled yet.");
+
 questions=data.map(item=>item.question_text);
 }
 
@@ -286,26 +418,54 @@ message("Please create an account or log in before starting.");
 document.getElementById("account").scrollIntoView({behavior:"smooth"});
 return;
 }
-try{await loadDailyQuestions()}catch(error){alert(error.message);return}
-stopTimer();current=0;answers=[];answerResults=[];totalScore=0;moving=false;awaitingContinue=false;
+
+try{
+await loadDailyQuestions();
+}catch(error){
+alert(error.message);
+return;
+}
+
+stopTimer();
+current=0;
+answers=[];
+answerResults=[];
+totalScore=0;
+moving=false;
+awaitingContinue=false;
+
 document.getElementById("liveScore").textContent="0";
-show("game");renderQuestion();
+
+show("game");
+renderQuestion();
 }
 
 function startTimer(){
-stopTimer();secondsLeft=30;updateTimer();
+stopTimer();
+secondsLeft=30;
+updateTimer();
+
 timerInterval=setInterval(()=>{
-secondsLeft--;updateTimer();
-if(secondsLeft<=0){stopTimer();submitAnswer("No answer")}
+secondsLeft--;
+updateTimer();
+
+if(secondsLeft<=0){
+stopTimer();
+submitAnswer("No answer");
+}
 },1000);
 }
 
 function stopTimer(){
-if(timerInterval){clearInterval(timerInterval);timerInterval=null}
+if(timerInterval){
+clearInterval(timerInterval);
+timerInterval=null;
+}
 }
 
 function updateTimer(){
 document.getElementById("timerNumber").textContent=secondsLeft;
+
 const fill=document.getElementById("timerFill");
 fill.style.width=(secondsLeft/30*100)+"%";
 fill.classList.toggle("low",secondsLeft<=10);
@@ -316,42 +476,69 @@ document.getElementById("counter").textContent="QUESTION 0"+(current+1)+" OF 05"
 document.getElementById("question").textContent=questions[current];
 document.getElementById("question").classList.remove("hidden");
 document.getElementById("answer").value="";
-document.getElementById("progress").innerHTML=questions.map((q,i)=>'<div class="dot '+(i<=current?"done":"")+'"></div>').join("");
+
+document.getElementById("progress").innerHTML=questions.map((q,i)=>
+'<div class="dot '+(i<=current?"done":"")+'"></div>'
+).join("");
+
 document.getElementById("next").textContent=current===4?"SUBMIT ANSWER →":"REVEAL MY ANSWER →";
+
 document.getElementById("rarityReveal").classList.add("hidden");
 document.getElementById("next").classList.remove("hidden");
 document.getElementById("answer").classList.remove("hidden");
 document.getElementById("questionInstruction").classList.remove("hidden");
 document.getElementById("timerArea").classList.remove("hidden");
 document.getElementById("counter").classList.remove("hidden");
+
 startTimer();
 }
 
 async function checkAnswerRarity(value){
 if(value==="No answer")return null;
-const {data,error}=await supabaseClient.from("answer_bank").select("rarity,points").eq("question_number",current+1).ilike("accepted_answer",value).maybeSingle();
+
+const {data,error}=await supabaseClient.from("answer_bank")
+.select("rarity,points")
+.eq("question_number",current+1)
+.ilike("accepted_answer",value)
+.maybeSingle();
+
 if(error)throw new Error("Couldn't check answer rarity: "+error.message);
+
 return data;
 }
 
 async function nextQuestion(){
 if(moving||awaitingContinue)return;
+
 const value=document.getElementById("answer").value.trim();
-if(!value){alert("Please enter an answer first.");return}
+
+if(!value){
+alert("Please enter an answer first.");
+return;
+}
+
 await submitAnswer(value);
 }
 
 async function submitAnswer(value){
 if(moving||awaitingContinue)return;
-moving=true;stopTimer();
+
+moving=true;
+stopTimer();
+
 try{
 const result=await checkAnswerRarity(value);
+
 const rarity=result?.rarity||"Uncharted";
 const points=result?.points||0;
+
 answers[current]=value;
 answerResults[current]={rarity,points};
+
 totalScore+=points;
+
 document.getElementById("liveScore").textContent=totalScore.toLocaleString("en-IE");
+
 document.getElementById("answer").classList.add("hidden");
 document.getElementById("next").classList.add("hidden");
 document.getElementById("questionInstruction").classList.add("hidden");
@@ -359,8 +546,11 @@ document.getElementById("timerArea").classList.add("hidden");
 
 const reveal=document.getElementById("rarityReveal");
 const name=document.getElementById("rarityName");
+
 name.textContent=rarity;
+
 document.getElementById("rarityPoints").textContent="+"+points.toLocaleString("en-IE")+" POINTS";
+
 const messages={
 Common:"A familiar answer. Your voyage has begun.",
 Uncommon:"Not everyone thought of that!",
@@ -370,30 +560,61 @@ Legendary:"An exceptional discovery!",
 Mythical:"Incredible! You've discovered a mythical answer!",
 Uncharted:"This answer isn't in today's answer bank yet."
 };
+
 document.getElementById("rarityMessage").textContent=messages[rarity]||messages.Uncharted;
-const colors={Common:"#aab6c0",Uncommon:"#22a06b",Rare:"#3987e8",Epic:"#9864d8",Legendary:"#d69a32",Mythical:"#d94f91",Uncharted:"#aab6c0"};
-name.style.color=colors[rarity];reveal.style.borderColor=colors[rarity];
+
+const colors={
+Common:"#aab6c0",
+Uncommon:"#22a06b",
+Rare:"#3987e8",
+Epic:"#9864d8",
+Legendary:"#d69a32",
+Mythical:"#d94f91",
+Uncharted:"#aab6c0"
+};
+
+name.style.color=colors[rarity];
+reveal.style.borderColor=colors[rarity];
+
 document.getElementById("continueVoyage").textContent=current===4?"FINISH EXPEDITION →":"SAIL TO NEXT ISLAND →";
-reveal.classList.remove("hidden");awaitingContinue=true;
-}catch(error){alert(error.message);startTimer()}
-finally{moving=false}
+
+reveal.classList.remove("hidden");
+awaitingContinue=true;
+
+}catch(error){
+alert(error.message);
+startTimer();
+}finally{
+moving=false;
+}
 }
 
 async function continueAfterReveal(){
 if(moving||!awaitingContinue)return;
-moving=true;awaitingContinue=false;
+
+moving=true;
+awaitingContinue=false;
+
 document.getElementById("rarityReveal").classList.add("hidden");
-if(current===4){await saveAnswers();return}
+
+if(current===4){
+await saveAnswers();
+return;
+}
 
 const scene=document.getElementById("sailingScene");
 const boat=scene.querySelector(".sailing-boat");
+
 document.getElementById("counter").classList.add("hidden");
 document.getElementById("question").classList.add("hidden");
 document.getElementById("answer").classList.add("hidden");
+
 scene.classList.add("active");
+
 boat.style.animation="none";
 void boat.offsetWidth;
 boat.style.animation="";
+
 setTimeout(()=>{
 scene.classList.remove("active");
 current++;
@@ -405,31 +626,201 @@ renderQuestion();
 async function saveAnswers(){
 const button=document.getElementById("continueVoyage");
 button.disabled=true;
+
 try{
 const gameDate=getDublinGameDate();
-const rows=answers.map((answer,index)=>({user_id:currentUser.id,game_date:gameDate,question_number:index+1,answer}));
-const {error}=await supabaseClient.from("answers").upsert(rows,{onConflict:"user_id,game_date,question_number"});
-if(error){alert("We couldn't save your answers: "+error.message);return}
+
+const rows=answers.map((answer,index)=>({
+user_id:currentUser.id,
+game_date:gameDate,
+question_number:index+1,
+answer
+}));
+
+const {error}=await supabaseClient.from("answers")
+.upsert(rows,{onConflict:"user_id,game_date,question_number"});
+
+if(error){
+alert("We couldn't save your answers: "+error.message);
+return;
+}
+
+// Get the player's display name
+const {data:profile,error:profileError}=await supabaseClient.from("profiles")
+.select("username")
+.eq("id",currentUser.id)
+.maybeSingle();
+
+if(profileError)throw profileError;
+
+const username=profile?.username||currentUser.user_metadata?.username||currentUser.email;
+
+// Save the completed expedition score
+const {error:scoreError}=await supabaseClient.from("leaderboard_scores")
+.upsert({
+user_id:currentUser.id,
+username:username,
+game_date:gameDate,
+score:totalScore
+},{onConflict:"user_id,game_date"});
+
+if(scoreError){
+alert("Your answers were saved, but your leaderboard score could not be saved: "+scoreError.message);
+return;
+}
+
 showResults();
-}catch(error){alert("Something went wrong: "+error.message)}
-finally{button.disabled=false;moving=false}
+
+}catch(error){
+alert("Something went wrong: "+error.message);
+}finally{
+button.disabled=false;
+moving=false;
+}
 }
 
 function showResults(){
-stopTimer();show("results");
+stopTimer();
+show("results");
+
 document.getElementById("finalScore").textContent=totalScore.toLocaleString("en-IE")+" points";
-document.getElementById("answers").innerHTML=answers.map((a,i)=>'<div class="result"><strong>QUESTION 0'+(i+1)+'</strong><div class="answer"></div><p class="answer-rarity"></p></div>').join("");
+
+document.getElementById("answers").innerHTML=answers.map((a,i)=>
+'<div class="result"><strong>QUESTION 0'+(i+1)+'</strong><div class="answer"></div><p class="answer-rarity"></p></div>'
+).join("");
+
 document.querySelectorAll("#answers .result").forEach((el,i)=>{
 el.querySelector(".answer").textContent=answers[i];
-el.querySelector(".answer-rarity").textContent=answerResults[i].rarity+" · "+answerResults[i].points.toLocaleString("en-IE")+" points";
+
+el.querySelector(".answer-rarity").textContent=
+answerResults[i].rarity+" · "+answerResults[i].points.toLocaleString("en-IE")+" points";
 });
+}
+
+// LEADERBOARD
+
+function openLeaderboard(){
+if(!currentUser){
+alert("Please log in to view the leaderboard.");
+document.getElementById("account").scrollIntoView({behavior:"smooth"});
+return;
+}
+
+show("leaderboard");
+changeLeaderboard("today");
+window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function changeLeaderboard(mode){
+leaderboardMode=mode;
+
+document.getElementById("tabToday").classList.toggle("active",mode==="today");
+document.getElementById("tabMonthly").classList.toggle("active",mode==="monthly");
+document.getElementById("tabAll").classList.toggle("active",mode==="all");
+
+loadLeaderboard(mode);
+}
+
+async function loadLeaderboard(mode){
+const list=document.getElementById("leaderboardList");
+const period=document.getElementById("leaderboardPeriod");
+
+list.innerHTML='<div class="leader-empty">Loading rankings...</div>';
+
+const today=getDublinGameDate();
+const month=today.substring(0,7);
+
+let query=supabaseClient.from("leaderboard_scores")
+.select("user_id,username,game_date,score");
+
+if(mode==="today"){
+period.textContent="TODAY'S RANKINGS";
+query=query.eq("game_date",today);
+}else if(mode==="monthly"){
+period.textContent="THIS MONTH'S RANKINGS";
+query=query.gte("game_date",month+"-01").lte("game_date",today);
+}else{
+period.textContent="ALL-TIME RANKINGS";
+}
+
+const {data,error}=await query;
+
+if(error){
+list.innerHTML='<div class="leader-empty">Could not load leaderboard: '+escapeHTML(error.message)+'</div>';
+return;
+}
+
+if(mode==="today"){
+data.sort((a,b)=>b.score-a.score);
+}else{
+const totals={};
+
+data.forEach(row=>{
+if(!totals[row.user_id]){
+totals[row.user_id]={
+user_id:row.user_id,
+username:row.username,
+score:0,
+games:0
+};
+}
+
+totals[row.user_id].score+=row.score;
+totals[row.user_id].games++;
+});
+
+data=Object.values(totals);
+data.sort((a,b)=>b.score-a.score);
+}
+
+if(!data.length){
+list.innerHTML='<div class="leader-empty">🏝️<br><br>No completed expeditions yet.<br><br>Be the first to claim the top spot!</div>';
+return;
+}
+
+list.innerHTML=data.slice(0,100).map((player,index)=>{
+const rank=index+1;
+
+let medal=rank;
+
+if(rank===1)medal="🥇";
+if(rank===2)medal="🥈";
+if(rank===3)medal="🥉";
+
+const games=mode==="today"?"Today's expedition":player.games+" completed expeditions";
+
+return `
+<div class="leader-row">
+<div class="leader-rank">${medal}</div>
+<div class="leader-details">
+<div class="leader-name">${escapeHTML(player.username||"Voyager")}</div>
+<div class="leader-sub">${games}</div>
+</div>
+<div class="leader-score">${Number(player.score).toLocaleString("en-IE")} pts</div>
+</div>`;
+}).join("");
+}
+
+function escapeHTML(value){
+return String(value).replace(/[&<>"']/g,char=>({
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#39;"
+})[char]);
 }
 
 document.getElementById("answer").addEventListener("keydown",e=>{
 if(e.key==="Enter")nextQuestion();
 });
-supabaseClient.auth.onAuthStateChange(()=>{setTimeout(refreshAccount,0)});
+
+supabaseClient.auth.onAuthStateChange(()=>{
+setTimeout(refreshAccount,0);
+});
+
 refreshAccount();
 </script>
+
 </body>
 </html>
