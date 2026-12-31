@@ -220,6 +220,7 @@ const supabaseClient = window.supabase.createClient(
 
 
 let questions = [];
+let totalScore = 0;
 
 ];
 
@@ -447,10 +448,25 @@ async function nextQuestion() {
     alert("Please enter an answer first.");
     return;
   }
-
+  
   await advanceQuestion(value);
 }
 
+async function checkAnswerRarity(value) {
+  const { data, error } = await supabaseClient
+    .from("answer_bank")
+    .select("rarity, points")
+    .eq("question_number", current + 1)
+    .ilike("accepted_answer", value)
+    .maybeSingle();
+
+  if (error) {
+    throw new Error("Couldn't check answer rarity: " + error.message);
+  }
+
+  return data;
+}
+  
 async function advanceQuestion(value) {
   if(moving) return;
 
