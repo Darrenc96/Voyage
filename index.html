@@ -337,6 +337,37 @@ function show(id) {
   document.getElementById(id).classList.remove("hidden");
 }
 
+
+function getDublinGameDate() {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Europe/Dublin",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit"
+  }).format(new Date());
+}
+
+async function loadDailyQuestions() {
+  const gameDate = getDublinGameDate();
+
+  const { data, error } = await supabaseClient
+    .from("daily_questions")
+    .select("question_number, question_text")
+    .eq("game_date", gameDate)
+    .order("question_number", { ascending: true });
+
+  if (error) {
+    throw new Error("Couldn't load today's questions: " + error.message);
+  }
+
+  if (!data || data.length !== 5) {
+    throw new Error("Today's five questions haven't been scheduled yet.");
+  }
+
+  questions = data.map(item => item.question_text);
+}
+
+  
 function startGame() {
   if(!currentUser) {
     message("Please create an account or log in before starting.");
