@@ -6,7 +6,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Great Voyage</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#071b2b;color:#f5f2e9;font-family:Arial,sans-serif}
@@ -46,8 +45,6 @@ label{font-size:11px;color:#b6c4ce;letter-spacing:1px}
 .result strong{color:#d4ad6b}
 .answer{color:#fff;font-size:17px;margin-top:7px;overflow-wrap:anywhere}
 footer{text-align:center;color:#718795;font-size:10px;padding:20px}
-
-/* HOME VOYAGE ROUTE */
 .route-card{background:#102e42;border:1px solid #315065;border-radius:12px;padding:20px;margin:25px 0}
 .route-heading{font-size:10px;color:#d4ad6b;letter-spacing:2px}
 .route{height:125px;position:relative;margin-top:15px;display:flex;justify-content:space-between;align-items:center}
@@ -57,187 +54,28 @@ footer{text-align:center;color:#718795;font-size:10px;padding:20px}
 .route-stop.final span{color:#d4ad6b;font-weight:bold}
 .route-boat{position:absolute;z-index:3;top:17px;left:0;font-size:28px;animation:routeSail 5s ease-in-out infinite alternate}
 @keyframes routeSail{from{left:2%}to{left:83%}}
-
-/* OCEAN TRANSITION */
-.sailing-scene{
-display:none;
-position:relative;
-height:220px;
-background:linear-gradient(#16465d 0%,#12617a 45%,#073047 100%);
-border-radius:12px;
-overflow:hidden;
-margin:25px 0;
-box-shadow:inset 0 -15px 25px #041e30;
-}
+.sailing-scene{display:none;position:relative;height:220px;background:linear-gradient(#16465d 0%,#12617a 45%,#073047 100%);border-radius:12px;overflow:hidden;margin:25px 0;box-shadow:inset 0 -15px 25px #041e30}
 .sailing-scene.active{display:block}
-.sailing-label{
-position:absolute;top:17px;width:100%;text-align:center;
-font-size:10px;letter-spacing:2px;color:#f1d49a;z-index:8;
-}
+.sailing-label{position:absolute;top:17px;width:100%;text-align:center;font-size:10px;letter-spacing:2px;color:#f1d49a;z-index:8}
 .sailing-island{position:absolute;bottom:43px;font-size:38px;z-index:1}
-.island-one{left:2%}
-.island-two{left:29%}
-.island-three{left:57%}
-.island-four{right:2%}
-
-/* REALISTIC SHIP */
-.sailing-boat{
-position:absolute;
-z-index:5;
-left:4%;
-top:78px;
-width:125px;
-height:105px;
-animation:boatTrip 2.8s cubic-bezier(.35,.05,.65,.95) forwards;
-}
-
-.ship{
-position:relative;
-width:125px;
-height:105px;
-animation:shipRock 1.8s ease-in-out infinite;
-transform-origin:50% 75%;
-}
-
-.mast{
-position:absolute;
-left:65px;
-top:0;
-width:4px;
-height:85px;
-background:linear-gradient(90deg,#4c2918,#b17b42,#4c2918);
-border-radius:3px;
-z-index:4;
-}
-
-.sail{
-position:absolute;
-background:linear-gradient(120deg,#fffdf0,#e7dfc8 70%,#c9bda4);
-border:1px solid #b7a98f;
-box-shadow:2px 3px 5px #071b2b66;
-}
-
-.sail-main{
-left:69px;
-top:9px;
-width:43px;
-height:62px;
-clip-path:polygon(0 0,100% 12%,0 100%);
-}
-.sail-front{
-left:27px;
-top:26px;
-width:36px;
-height:43px;
-clip-path:polygon(100% 0,100% 100%,0 75%);
-}
-.sail-back{
-left:68px;
-top:3px;
-width:22px;
-height:38px;
-clip-path:polygon(0 0,100% 15%,0 100%);
-opacity:.9;
-}
-
-.ship-hull{
-position:absolute;
-left:5px;
-top:78px;
-width:117px;
-height:24px;
-background:linear-gradient(#9b6338,#56301c 60%,#29180f);
-clip-path:polygon(0 0,100% 0,83% 75%,65% 100%,18% 82%);
-border-bottom:3px solid #d3a36a;
-z-index:5;
-}
-
-.ship-deck{
-position:absolute;
-left:23px;
-top:73px;
-width:85px;
-height:9px;
-background:#c08a51;
-border-radius:3px;
-z-index:3;
-}
-
-.ship-detail{
-position:absolute;
-left:78px;
-top:72px;
-width:19px;
-height:9px;
-background:#704323;
-border-radius:3px;
-z-index:4;
-}
-
-@keyframes shipRock{
-0%,100%{transform:rotate(-2deg) translateY(0)}
-25%{transform:rotate(1deg) translateY(-4px)}
-50%{transform:rotate(2deg) translateY(2px)}
-75%{transform:rotate(-1deg) translateY(-3px)}
-}
-
-@keyframes boatTrip{
-0%{left:4%;top:82px}
-50%{top:68px}
-100%{left:79%;top:82px}
-}
-
-/* MOVING OCEAN */
-.sailing-waves{
-position:absolute;
-bottom:0;
-left:0;
-width:200%;
-height:48px;
-background:repeating-linear-gradient(
--5deg,
-transparent 0 12px,
-#b5dce344 13px 15px,
-transparent 16px 27px
-);
-animation:waveMove 2s linear infinite;
-}
-.sailing-waves:after{
-content:"";
-position:absolute;
-top:14px;
-left:0;
-width:100%;
-height:35px;
-background:repeating-linear-gradient(
-5deg,
-transparent 0 10px,
-#d7f0f044 11px 13px,
-transparent 14px 26px
-);
-}
-@keyframes waveMove{
-from{transform:translateX(0)}
-to{transform:translateX(-50%)}
-}
-
-.wake{
-position:absolute;
-z-index:3;
-left:0;
-top:172px;
-width:95px;
-height:12px;
-border-top:2px solid #d7f0f088;
-border-radius:50%;
-animation:wakeMove .7s ease-in-out infinite alternate;
-}
-@keyframes wakeMove{
-from{transform:scaleX(.7);opacity:.4}
-to{transform:scaleX(1.3);opacity:1}
-}
-
-/* TIMER */
+.island-one{left:2%}.island-two{left:29%}.island-three{left:57%}.island-four{right:2%}
+.sailing-boat{position:absolute;z-index:5;left:4%;top:78px;width:125px;height:105px;animation:boatTrip 2.8s cubic-bezier(.35,.05,.65,.95) forwards}
+.ship{position:relative;width:125px;height:105px;animation:shipRock 1.8s ease-in-out infinite;transform-origin:50% 75%}
+.mast{position:absolute;left:65px;top:0;width:4px;height:85px;background:linear-gradient(90deg,#4c2918,#b17b42,#4c2918);border-radius:3px;z-index:4}
+.sail{position:absolute;background:linear-gradient(120deg,#fffdf0,#e7dfc8 70%,#c9bda4);border:1px solid #b7a98f;box-shadow:2px 3px 5px #071b2b66}
+.sail-main{left:69px;top:9px;width:43px;height:62px;clip-path:polygon(0 0,100% 12%,0 100%)}
+.sail-front{left:27px;top:26px;width:36px;height:43px;clip-path:polygon(100% 0,100% 100%,0 75%)}
+.sail-back{left:68px;top:3px;width:22px;height:38px;clip-path:polygon(0 0,100% 15%,0 100%);opacity:.9}
+.ship-hull{position:absolute;left:5px;top:78px;width:117px;height:24px;background:linear-gradient(#9b6338,#56301c 60%,#29180f);clip-path:polygon(0 0,100% 0,83% 75%,65% 100%,18% 82%);border-bottom:3px solid #d3a36a;z-index:5}
+.ship-deck{position:absolute;left:23px;top:73px;width:85px;height:9px;background:#c08a51;border-radius:3px;z-index:3}
+.ship-detail{position:absolute;left:78px;top:72px;width:19px;height:9px;background:#704323;border-radius:3px;z-index:4}
+@keyframes shipRock{0%,100%{transform:rotate(-2deg) translateY(0)}25%{transform:rotate(1deg) translateY(-4px)}50%{transform:rotate(2deg) translateY(2px)}75%{transform:rotate(-1deg) translateY(-3px)}}
+@keyframes boatTrip{0%{left:4%;top:82px}50%{top:68px}100%{left:79%;top:82px}}
+.sailing-waves{position:absolute;bottom:0;left:0;width:200%;height:48px;background:repeating-linear-gradient(-5deg,transparent 0 12px,#b5dce344 13px 15px,transparent 16px 27px);animation:waveMove 2s linear infinite}
+.sailing-waves:after{content:"";position:absolute;top:14px;left:0;width:100%;height:35px;background:repeating-linear-gradient(5deg,transparent 0 10px,#d7f0f044 11px 13px,transparent 14px 26px)}
+@keyframes waveMove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.wake{position:absolute;z-index:3;left:0;top:172px;width:95px;height:12px;border-top:2px solid #d7f0f088;border-radius:50%;animation:wakeMove .7s ease-in-out infinite alternate}
+@keyframes wakeMove{from{transform:scaleX(.7);opacity:.4}to{transform:scaleX(1.3);opacity:1}}
 .timer-area{background:#102e42;border:1px solid #315065;border-radius:8px;padding:15px;margin:20px 0}
 .timer-top{display:flex;justify-content:space-between;align-items:center}
 .timer-label{font-size:10px;letter-spacing:2px;color:#b6c4ce}
@@ -245,39 +83,26 @@ to{transform:scaleX(1.3);opacity:1}
 .timer-track{height:6px;background:#294052;border-radius:5px;margin-top:12px;overflow:hidden}
 .timer-fill{height:100%;width:100%;background:#d4ad6b;border-radius:5px;transition:width 1s linear}
 .timer-fill.low{background:#e46d58}
-
-/* RARITY REVEAL */
-#rarityReveal{
-margin:22px auto;padding:24px;max-width:440px;text-align:center;
-background:linear-gradient(145deg,#153b50,#10283a);
-border:2px solid #c58b36;border-radius:16px;
-animation:rarityPop .5s ease;
-}
+#rarityReveal{margin:22px auto;padding:24px;max-width:440px;text-align:center;background:linear-gradient(145deg,#153b50,#10283a);border:2px solid #c58b36;border-radius:16px;animation:rarityPop .5s ease}
 #rarityName{font-size:30px;margin:0 0 10px;color:#f5c66b;text-transform:uppercase;letter-spacing:2px}
 #rarityPoints{font-size:27px;font-weight:bold;color:#fff;margin:8px 0}
 #rarityMessage{color:#cbd5df}
 #rarityReveal button{margin-top:12px}
 .score-display{color:#d4ad6b;font-weight:bold}
-@keyframes rarityPop{
-from{opacity:0;transform:scale(.8)}
-to{opacity:1;transform:scale(1)}
-}
+@keyframes rarityPop{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:scale(1)}}
 </style>
 </head>
-
 <body>
 <header>
 <div class="logo">THE GREAT VOYAGE</div>
 <div class="day">DAILY EXPEDITION · 001</div>
 </header>
-
 <main>
 
 <section class="auth-card" id="account">
 <div id="loggedOut">
 <h2 id="authHeading">Join the voyage</h2>
 <p id="authDescription">Create your player account to begin your expedition.</p>
-
 <div id="registerForm">
 <label>DISPLAY NAME</label>
 <input id="username" placeholder="Choose a username" maxlength="20">
@@ -288,7 +113,6 @@ to{opacity:1;transform:scale(1)}
 <button onclick="register()">CREATE ACCOUNT →</button>
 <span class="auth-switch" onclick="switchAuth('login')">Already registered? Log in</span>
 </div>
-
 <div id="loginForm" class="hidden">
 <label>EMAIL ADDRESS</label>
 <input id="loginEmail" type="email" placeholder="Your email" autocomplete="email">
@@ -297,10 +121,8 @@ to{opacity:1;transform:scale(1)}
 <button onclick="login()">LOG IN →</button>
 <span class="auth-switch" onclick="switchAuth('register')">New to Voyage? Create an account</span>
 </div>
-
 <p id="authMessage" class="auth-message"></p>
 </div>
-
 <div id="loggedIn" class="hidden">
 <h2>Welcome aboard.</h2>
 <p>You are signed in as <span class="account-name" id="playerName"></span></p>
@@ -312,19 +134,16 @@ to{opacity:1;transform:scale(1)}
 <div class="eyebrow">A WORLDWIDE DAILY ADVENTURE</div>
 <h1>Five questions.<br>One world.<br><span>How rare are you?</span></h1>
 <p>Explore extraordinary destinations. Give your own answers. Discover how unusual your thinking really is.</p>
-
 <div class="route-card">
 <div class="route-heading">THE GREAT VOYAGE · TODAY'S ROUTE</div>
 <div class="route">
-<div class="route-line"></div>
-<div class="route-boat">⛵</div>
+<div class="route-line"></div><div class="route-boat">⛵</div>
 <div class="route-stop">🏝️<span>DEPARTURE</span></div>
 <div class="route-stop">🌴<span>ISLAND 02</span></div>
 <div class="route-stop">🏝️<span>ISLAND 03</span></div>
 <div class="route-stop final">🌺<span>PALAU · TODAY</span></div>
 </div>
 </div>
-
 <div class="destination">
 <div class="destination-art">🌊 🏝️</div>
 <div class="destination-info">
@@ -334,7 +153,6 @@ to{opacity:1;transform:scale(1)}
 <div class="fact">Did you know? Palau's Rock Islands are made up of hundreds of limestone islands surrounded by turquoise water.</div>
 </div>
 </div>
-
 <button onclick="startGame()">START EXPEDITION →</button>
 <div class="note">5 QUESTIONS · OPEN ANSWERS · NO MULTIPLE CHOICE</div>
 </section>
@@ -345,48 +163,31 @@ to{opacity:1;transform:scale(1)}
 <div class="progress" id="progress"></div>
 <div class="counter" id="counter">QUESTION 01 OF 05</div>
 <p class="score-display">YOUR SCORE: <span id="liveScore">0</span></p>
-
 <div class="timer-area" id="timerArea">
-<div class="timer-top">
-<span class="timer-label">TIME REMAINING</span>
-<span class="timer-number" id="timerNumber">30</span>
+<div class="timer-top"><span class="timer-label">TIME REMAINING</span><span class="timer-number" id="timerNumber">30</span></div>
+<div class="timer-track"><div class="timer-fill" id="timerFill"></div></div>
 </div>
-<div class="timer-track">
-<div class="timer-fill" id="timerFill"></div>
-</div>
-</div>
-
 <div class="question" id="question"></div>
 <p id="questionInstruction">Type the first answer that comes to mind. You have 30 seconds.</p>
 <input id="answer" placeholder="Your answer..." autocomplete="off">
 <button onclick="nextQuestion()" id="next">NEXT QUESTION →</button>
-
 <div id="rarityReveal" class="hidden">
 <h2 id="rarityName"></h2>
 <p id="rarityPoints"></p>
 <p id="rarityMessage"></p>
 <button id="continueVoyage" onclick="continueAfterReveal()">CONTINUE VOYAGE →</button>
 </div>
-
 <div class="sailing-scene" id="sailingScene">
 <div class="sailing-label">SAILING TO THE NEXT ISLAND</div>
 <div class="sailing-island island-one">🏝️</div>
 <div class="sailing-island island-two">🌴</div>
 <div class="sailing-island island-three">🏝️</div>
 <div class="sailing-island island-four">🌋</div>
-<div class="sailing-boat">
-<div class="ship">
-<div class="mast"></div>
-<div class="sail sail-main"></div>
-<div class="sail sail-front"></div>
-<div class="sail sail-back"></div>
-<div class="ship-deck"></div>
-<div class="ship-detail"></div>
-<div class="ship-hull"></div>
-</div>
-</div>
-<div class="wake"></div>
-<div class="sailing-waves"></div>
+<div class="sailing-boat"><div class="ship">
+<div class="mast"></div><div class="sail sail-main"></div><div class="sail sail-front"></div><div class="sail sail-back"></div>
+<div class="ship-deck"></div><div class="ship-detail"></div><div class="ship-hull"></div>
+</div></div>
+<div class="wake"></div><div class="sailing-waves"></div>
 </div>
 </section>
 
@@ -394,454 +195,240 @@ to{opacity:1;transform:scale(1)}
 <div class="eyebrow">EXPEDITION COMPLETE</div>
 <h1>Your voyage<br><span>begins.</span></h1>
 <p>Your five answers have been saved to your player account.</p>
-<div class="result">
-<strong>YOUR TOTAL SCORE</strong>
-<div class="answer" id="finalScore"></div>
-</div>
+<div class="result"><strong>YOUR TOTAL SCORE</strong><div class="answer" id="finalScore"></div></div>
 <div id="answers"></div>
-<div class="result">
-<strong>YOUR NEXT DESTINATION</strong>
-<div class="answer">Tomorrow, the expedition continues.</div>
-</div>
+<div class="result"><strong>YOUR NEXT DESTINATION</strong><div class="answer">Tomorrow, the expedition continues.</div></div>
 <button onclick="location.reload()">RETURN TO EXPEDITION →</button>
 </section>
-
 </main>
-
 <footer>THE GREAT VOYAGE · DISCOVER SOMETHING DIFFERENT</footer>
 
 <script>
-const SUPABASE_URL = "https://qdireusylzmquvhvqgwu.supabase.co";
-const SUPABASE_KEY = "sb_publishable_C2RNOpHggTZr9gIfrB9RkQ_u2KLw27g";
+const SUPABASE_URL="https://qdireusylzmquvhvqgwu.supabase.co";
+const SUPABASE_KEY="sb_publishable_C2RNOpHggTZr9gIfrB9RkQ_u2KLw27g";
+const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
+let questions=[],current=0,answers=[],answerResults=[],totalScore=0;
+let currentUser=null,secondsLeft=30,timerInterval=null,moving=false,awaitingContinue=false;
 
-let questions = [];
-let current = 0;
-let answers = [];
-let answerResults = [];
-let totalScore = 0;
-let currentUser = null;
-let secondsLeft = 30;
-let timerInterval = null;
-let moving = false;
-let awaitingContinue = false;
+function message(text){document.getElementById("authMessage").textContent=text}
 
-function message(text) {
-  document.getElementById("authMessage").textContent = text;
+function switchAuth(mode){
+const registerMode=mode==="register";
+document.getElementById("registerForm").classList.toggle("hidden",!registerMode);
+document.getElementById("loginForm").classList.toggle("hidden",registerMode);
+document.getElementById("authHeading").textContent=registerMode?"Join the voyage":"Welcome back";
+document.getElementById("authDescription").textContent=registerMode?"Create your player account.":"Log in to continue your expedition.";
+message("");
 }
 
-function switchAuth(mode) {
-  const registerMode = mode === "register";
-  document.getElementById("registerForm").classList.toggle("hidden",!registerMode);
-  document.getElementById("loginForm").classList.toggle("hidden",registerMode);
-  document.getElementById("authHeading").textContent =
-    registerMode ? "Join the voyage" : "Welcome back";
-  document.getElementById("authDescription").textContent =
-    registerMode ? "Create your player account." : "Log in to continue your expedition.";
-  message("");
+async function refreshAccount(){
+const {data,error}=await supabaseClient.auth.getUser();
+if(error||!data.user){
+currentUser=null;
+document.getElementById("loggedOut").classList.remove("hidden");
+document.getElementById("loggedIn").classList.add("hidden");
+return;
+}
+currentUser=data.user;
+const {data:profile}=await supabaseClient.from("profiles").select("username").eq("id",currentUser.id).maybeSingle();
+document.getElementById("playerName").textContent=profile?.username||currentUser.email;
+document.getElementById("loggedOut").classList.add("hidden");
+document.getElementById("loggedIn").classList.remove("hidden");
 }
 
-async function refreshAccount() {
-  const {data,error} = await supabaseClient.auth.getUser();
-
-  if(error || !data.user) {
-    currentUser = null;
-    document.getElementById("loggedOut").classList.remove("hidden");
-    document.getElementById("loggedIn").classList.add("hidden");
-    return;
-  }
-
-  currentUser = data.user;
-
-  const {data:profile} = await supabaseClient
-    .from("profiles")
-    .select("username")
-    .eq("id",currentUser.id)
-    .maybeSingle();
-
-  document.getElementById("playerName").textContent =
-    profile?.username || currentUser.email;
-
-  document.getElementById("loggedOut").classList.add("hidden");
-  document.getElementById("loggedIn").classList.remove("hidden");
+async function register(){
+const username=document.getElementById("username").value.trim();
+const email=document.getElementById("registerEmail").value.trim();
+const password=document.getElementById("registerPassword").value;
+if(!username||!email||password.length<8){message("Enter a username, valid email and password of at least 8 characters.");return}
+const {data,error}=await supabaseClient.auth.signUp({email,password,options:{data:{username}}});
+if(error){message(error.message);return}
+if(data.session){await refreshAccount();message("Your account is ready. Welcome aboard!")}
+else{message("Account created. Please check your email to confirm your account, then log in.")}
 }
 
-async function register() {
-  const username = document.getElementById("username").value.trim();
-  const email = document.getElementById("registerEmail").value.trim();
-  const password = document.getElementById("registerPassword").value;
-
-  if(!username || !email || password.length < 8) {
-    message("Enter a username, valid email and password of at least 8 characters.");
-    return;
-  }
-
-  const {data,error} = await supabaseClient.auth.signUp({
-    email,
-    password,
-    options:{data:{username}}
-  });
-
-  if(error) {
-    message(error.message);
-    return;
-  }
-
-  if(data.session) {
-    await refreshAccount();
-    message("Your account is ready. Welcome aboard!");
-  } else {
-    message("Account created. Please check your email to confirm your account, then log in.");
-  }
+async function login(){
+const email=document.getElementById("loginEmail").value.trim();
+const password=document.getElementById("loginPassword").value;
+const {error}=await supabaseClient.auth.signInWithPassword({email,password});
+if(error){message(error.message);return}
+await refreshAccount();message("You're successfully logged in.");
 }
 
-async function login() {
-  const email = document.getElementById("loginEmail").value.trim();
-  const password = document.getElementById("loginPassword").value;
-
-  const {error} = await supabaseClient.auth.signInWithPassword({
-    email,
-    password
-  });
-
-  if(error) {
-    message(error.message);
-    return;
-  }
-
-  await refreshAccount();
-  message("You're successfully logged in.");
+async function logout(){
+stopTimer();
+const {error}=await supabaseClient.auth.signOut();
+if(error){message(error.message);return}
+await refreshAccount();show("welcome");
 }
 
-async function logout() {
-  stopTimer();
-  const {error} = await supabaseClient.auth.signOut();
-
-  if(error) {
-    message(error.message);
-    return;
-  }
-
-  await refreshAccount();
-  show("welcome");
+function show(id){
+["welcome","game","results"].forEach(x=>document.getElementById(x).classList.add("hidden"));
+document.getElementById(id).classList.remove("hidden");
 }
 
-function show(id) {
-  ["welcome","game","results"].forEach(x =>
-    document.getElementById(x).classList.add("hidden")
-  );
-  document.getElementById(id).classList.remove("hidden");
+function getDublinGameDate(){
+return new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Dublin",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
 }
 
-function getDublinGameDate() {
-  return new Intl.DateTimeFormat("en-CA", {
-    timeZone: "Europe/Dublin",
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit"
-  }).format(new Date());
+async function loadDailyQuestions(){
+const gameDate=getDublinGameDate();
+const {data,error}=await supabaseClient.from("daily_questions").select("question_number,question_text").eq("game_date",gameDate).order("question_number",{ascending:true});
+if(error)throw new Error("Couldn't load today's questions: "+error.message);
+if(!data||data.length!==5)throw new Error("Today's five questions haven't been scheduled yet.");
+questions=data.map(item=>item.question_text);
 }
 
-async function loadDailyQuestions() {
-  const gameDate = getDublinGameDate();
-
-  const {data,error} = await supabaseClient
-    .from("daily_questions")
-    .select("question_number,question_text")
-    .eq("game_date",gameDate)
-    .order("question_number",{ascending:true});
-
-  if(error) throw new Error("Couldn't load today's questions: "+error.message);
-  if(!data || data.length !== 5) {
-    throw new Error("Today's five questions haven't been scheduled yet.");
-  }
-
-  questions = data.map(item => item.question_text);
+async function startGame(){
+if(!currentUser){
+message("Please create an account or log in before starting.");
+document.getElementById("account").scrollIntoView({behavior:"smooth"});
+return;
+}
+try{await loadDailyQuestions()}catch(error){alert(error.message);return}
+stopTimer();current=0;answers=[];answerResults=[];totalScore=0;moving=false;awaitingContinue=false;
+document.getElementById("liveScore").textContent="0";
+show("game");renderQuestion();
 }
 
-async function startGame() {
-  if(!currentUser) {
-    message("Please create an account or log in before starting.");
-    document.getElementById("account").scrollIntoView({behavior:"smooth"});
-    return;
-  }
-
-  try {
-    await loadDailyQuestions();
-  } catch(error) {
-    alert(error.message);
-    return;
-  }
-
-  stopTimer();
-  current = 0;
-  answers = [];
-  answerResults = [];
-  totalScore = 0;
-  moving = false;
-  awaitingContinue = false;
-  document.getElementById("liveScore").textContent = "0";
-  show("game");
-  renderQuestion();
+function startTimer(){
+stopTimer();secondsLeft=30;updateTimer();
+timerInterval=setInterval(()=>{
+secondsLeft--;updateTimer();
+if(secondsLeft<=0){stopTimer();submitAnswer("No answer")}
+},1000);
 }
 
-function startTimer() {
-  stopTimer();
-  secondsLeft = 30;
-  updateTimer();
-
-  timerInterval = setInterval(() => {
-    secondsLeft--;
-    updateTimer();
-
-    if(secondsLeft <= 0) {
-      stopTimer();
-      submitAnswer("No answer");
-    }
-  },1000);
+function stopTimer(){
+if(timerInterval){clearInterval(timerInterval);timerInterval=null}
 }
 
-function stopTimer() {
-  if(timerInterval) {
-    clearInterval(timerInterval);
-    timerInterval = null;
-  }
+function updateTimer(){
+document.getElementById("timerNumber").textContent=secondsLeft;
+const fill=document.getElementById("timerFill");
+fill.style.width=(secondsLeft/30*100)+"%";
+fill.classList.toggle("low",secondsLeft<=10);
 }
 
-function updateTimer() {
-  document.getElementById("timerNumber").textContent = secondsLeft;
-  const fill = document.getElementById("timerFill");
-  fill.style.width = (secondsLeft/30*100)+"%";
-  fill.classList.toggle("low",secondsLeft<=10);
+function renderQuestion(){
+document.getElementById("counter").textContent="QUESTION 0"+(current+1)+" OF 05";
+document.getElementById("question").textContent=questions[current];
+document.getElementById("question").classList.remove("hidden");
+document.getElementById("answer").value="";
+document.getElementById("progress").innerHTML=questions.map((q,i)=>'<div class="dot '+(i<=current?"done":"")+'"></div>').join("");
+document.getElementById("next").textContent=current===4?"SUBMIT ANSWER →":"REVEAL MY ANSWER →";
+document.getElementById("rarityReveal").classList.add("hidden");
+document.getElementById("next").classList.remove("hidden");
+document.getElementById("answer").classList.remove("hidden");
+document.getElementById("questionInstruction").classList.remove("hidden");
+document.getElementById("timerArea").classList.remove("hidden");
+document.getElementById("counter").classList.remove("hidden");
+startTimer();
 }
 
-function renderQuestion() {
-  document.getElementById("counter").textContent =
-    "QUESTION 0"+(current+1)+" OF 05";
-
-  document.getElementById("question").textContent = questions[current];
-  document.getElementById("answer").value = "";
-
-  document.getElementById("progress").innerHTML =
-    questions.map((q,i) =>
-      '<div class="dot '+(i<=current?"done":"")+'"></div>'
-    ).join("");
-
-  document.getElementById("next").textContent =
-    current===4 ? "SUBMIT ANSWER →" : "REVEAL MY ANSWER →";
-
-  document.getElementById("rarityReveal").classList.add("hidden");
-  document.getElementById("next").classList.remove("hidden");
-  document.getElementById("answer").classList.remove("hidden");
-  document.getElementById("questionInstruction").classList.remove("hidden");
-  document.getElementById("timerArea").classList.remove("hidden");
-  document.getElementById("counter").classList.remove("hidden");
-
-  startTimer();
+async function checkAnswerRarity(value){
+if(value==="No answer")return null;
+const {data,error}=await supabaseClient.from("answer_bank").select("rarity,points").eq("question_number",current+1).ilike("accepted_answer",value).maybeSingle();
+if(error)throw new Error("Couldn't check answer rarity: "+error.message);
+return data;
 }
 
-async function checkAnswerRarity(value) {
-  if(value === "No answer") return null;
-
-  const {data,error} = await supabaseClient
-    .from("answer_bank")
-    .select("rarity,points")
-    .eq("question_number",current+1)
-    .ilike("accepted_answer",value)
-    .maybeSingle();
-
-  if(error) throw new Error("Couldn't check answer rarity: "+error.message);
-  return data;
+async function nextQuestion(){
+if(moving||awaitingContinue)return;
+const value=document.getElementById("answer").value.trim();
+if(!value){alert("Please enter an answer first.");return}
+await submitAnswer(value);
 }
 
-async function nextQuestion() {
-  if(moving || awaitingContinue) return;
+async function submitAnswer(value){
+if(moving||awaitingContinue)return;
+moving=true;stopTimer();
+try{
+const result=await checkAnswerRarity(value);
+const rarity=result?.rarity||"Uncharted";
+const points=result?.points||0;
+answers[current]=value;
+answerResults[current]={rarity,points};
+totalScore+=points;
+document.getElementById("liveScore").textContent=totalScore.toLocaleString("en-IE");
+document.getElementById("answer").classList.add("hidden");
+document.getElementById("next").classList.add("hidden");
+document.getElementById("questionInstruction").classList.add("hidden");
+document.getElementById("timerArea").classList.add("hidden");
 
-  const value = document.getElementById("answer").value.trim();
-
-  if(!value) {
-    alert("Please enter an answer first.");
-    return;
-  }
-
-  await submitAnswer(value);
+const reveal=document.getElementById("rarityReveal");
+const name=document.getElementById("rarityName");
+name.textContent=rarity;
+document.getElementById("rarityPoints").textContent="+"+points.toLocaleString("en-IE")+" POINTS";
+const messages={
+Common:"A familiar answer. Your voyage has begun.",
+Uncommon:"Not everyone thought of that!",
+Rare:"An unusual discovery!",
+Epic:"A seriously unusual answer!",
+Legendary:"An exceptional discovery!",
+Mythical:"Incredible! You've discovered a mythical answer!",
+Uncharted:"This answer isn't in today's answer bank yet."
+};
+document.getElementById("rarityMessage").textContent=messages[rarity]||messages.Uncharted;
+const colors={Common:"#aab6c0",Uncommon:"#22a06b",Rare:"#3987e8",Epic:"#9864d8",Legendary:"#d69a32",Mythical:"#d94f91",Uncharted:"#aab6c0"};
+name.style.color=colors[rarity];reveal.style.borderColor=colors[rarity];
+document.getElementById("continueVoyage").textContent=current===4?"FINISH EXPEDITION →":"SAIL TO NEXT ISLAND →";
+reveal.classList.remove("hidden");awaitingContinue=true;
+}catch(error){alert(error.message);startTimer()}
+finally{moving=false}
 }
 
-async function submitAnswer(value) {
-  if(moving || awaitingContinue) return;
+async function continueAfterReveal(){
+if(moving||!awaitingContinue)return;
+moving=true;awaitingContinue=false;
+document.getElementById("rarityReveal").classList.add("hidden");
+if(current===4){await saveAnswers();return}
 
-  moving = true;
-  stopTimer();
-
-  try {
-    const result = await checkAnswerRarity(value);
-
-    const rarity = result?.rarity || "Uncharted";
-    const points = result?.points || 0;
-
-    answers[current] = value;
-    answerResults[current] = {rarity,points};
-    totalScore += points;
-
-    document.getElementById("liveScore").textContent =
-      totalScore.toLocaleString("en-IE");
-
-    document.getElementById("answer").classList.add("hidden");
-    document.getElementById("next").classList.add("hidden");
-    document.getElementById("questionInstruction").classList.add("hidden");
-    document.getElementById("timerArea").classList.add("hidden");
-
-    const reveal = document.getElementById("rarityReveal");
-    const name = document.getElementById("rarityName");
-
-    name.textContent = rarity;
-    document.getElementById("rarityPoints").textContent =
-      "+"+points.toLocaleString("en-IE")+" POINTS";
-
-    const messages = {
-      Common:"A familiar answer. Your voyage has begun.",
-      Uncommon:"Not everyone thought of that!",
-      Rare:"An unusual discovery!",
-      Epic:"A seriously unusual answer!",
-      Legendary:"An exceptional discovery!",
-      Mythical:"Incredible! You've discovered a mythical answer!",
-      Uncharted:"This answer isn't in today's answer bank yet."
-    };
-
-    document.getElementById("rarityMessage").textContent =
-      messages[rarity] || messages.Uncharted;
-
-    const colors = {
-      Common:"#aab6c0",
-      Uncommon:"#22a06b",
-      Rare:"#3987e8",
-      Epic:"#9864d8",
-      Legendary:"#d69a32",
-      Mythical:"#d94f91",
-      Uncharted:"#aab6c0"
-    };
-
-    name.style.color = colors[rarity];
-    reveal.style.borderColor = colors[rarity];
-
-    document.getElementById("continueVoyage").textContent =
-      current===4 ? "FINISH EXPEDITION →" : "SAIL TO NEXT ISLAND →";
-
-    reveal.classList.remove("hidden");
-    awaitingContinue = true;
-
-  } catch(error) {
-    alert(error.message);
-    startTimer();
-  } finally {
-    moving = false;
-  }
+const scene=document.getElementById("sailingScene");
+const boat=scene.querySelector(".sailing-boat");
+document.getElementById("counter").classList.add("hidden");
+document.getElementById("question").classList.add("hidden");
+document.getElementById("answer").classList.add("hidden");
+scene.classList.add("active");
+boat.style.animation="none";
+void boat.offsetWidth;
+boat.style.animation="";
+setTimeout(()=>{
+scene.classList.remove("active");
+current++;
+moving=false;
+renderQuestion();
+},2800);
 }
 
-async function continueAfterReveal() {
-  if(moving || !awaitingContinue) return;
-
-  moving = true;
-  awaitingContinue = false;
-
-  document.getElementById("rarityReveal").classList.add("hidden");
-
-  if(current===4) {
-    await saveAnswers();
-    return;
-  }
-
-  const scene = document.getElementById("sailingScene");
-  const boat = scene.querySelector(".sailing-boat");
-
-  document.getElementById("counter").classList.add("hidden");
-  document.getElementById("question").classList.add("hidden");
-  document.getElementById("answer").classList.add("hidden");
-
-  scene.classList.add("active");
-  boat.style.animation = "none";
-  void boat.offsetWidth;
-  boat.style.animation = "";
-
-  setTimeout(() => {
-    scene.classList.remove("active");
-    current++;
-    moving = false;
-    renderQuestion();
-  },2800);
+async function saveAnswers(){
+const button=document.getElementById("continueVoyage");
+button.disabled=true;
+try{
+const gameDate=getDublinGameDate();
+const rows=answers.map((answer,index)=>({user_id:currentUser.id,game_date:gameDate,question_number:index+1,answer}));
+const {error}=await supabaseClient.from("answers").upsert(rows,{onConflict:"user_id,game_date,question_number"});
+if(error){alert("We couldn't save your answers: "+error.message);return}
+showResults();
+}catch(error){alert("Something went wrong: "+error.message)}
+finally{button.disabled=false;moving=false}
 }
 
-async function saveAnswers() {
-  const button = document.getElementById("continueVoyage");
-  button.disabled = true;
-
-  try {
-    const gameDate = getDublinGameDate();
-
-    const rows = answers.map((answer,index) => ({
-      user_id:currentUser.id,
-      game_date:gameDate,
-      question_number:index+1,
-      answer:answer
-    }));
-
-    const {error} = await supabaseClient
-      .from("answers")
-      .upsert(rows,{
-        onConflict:"user_id,game_date,question_number"
-      });
-
-    if(error) {
-      alert("We couldn't save your answers: "+error.message);
-      return;
-    }
-
-    showResults();
-
-  } catch(error) {
-    alert("Something went wrong: "+error.message);
-  } finally {
-    button.disabled = false;
-    moving = false;
-  }
-}
-
-function showResults() {
-  stopTimer();
-  show("results");
-
-  document.getElementById("finalScore").textContent =
-    totalScore.toLocaleString("en-IE")+" points";
-
-  document.getElementById("answers").innerHTML =
-    answers.map((a,i) =>
-      '<div class="result">'+
-      '<strong>QUESTION 0'+(i+1)+'</strong>'+
-      '<div class="answer"></div>'+
-      '<p class="answer-rarity"></p>'+
-      '</div>'
-    ).join("");
-
-  document.querySelectorAll("#answers .result").forEach((el,i) => {
-    el.querySelector(".answer").textContent = answers[i];
-    el.querySelector(".answer-rarity").textContent =
-      answerResults[i].rarity+" · "+
-      answerResults[i].points.toLocaleString("en-IE")+" points";
-  });
-}
-
-document.getElementById("answer").addEventListener("keydown",e => {
-  if(e.key==="Enter") nextQuestion();
+function showResults(){
+stopTimer();show("results");
+document.getElementById("finalScore").textContent=totalScore.toLocaleString("en-IE")+" points";
+document.getElementById("answers").innerHTML=answers.map((a,i)=>'<div class="result"><strong>QUESTION 0'+(i+1)+'</strong><div class="answer"></div><p class="answer-rarity"></p></div>').join("");
+document.querySelectorAll("#answers .result").forEach((el,i)=>{
+el.querySelector(".answer").textContent=answers[i];
+el.querySelector(".answer-rarity").textContent=answerResults[i].rarity+" · "+answerResults[i].points.toLocaleString("en-IE")+" points";
 });
+}
 
-supabaseClient.auth.onAuthStateChange(() => {
-  setTimeout(refreshAccount,0);
+document.getElementById("answer").addEventListener("keydown",e=>{
+if(e.key==="Enter")nextQuestion();
 });
-
+supabaseClient.auth.onAuthStateChange(()=>{setTimeout(refreshAccount,0)});
 refreshAccount();
 </script>
 </body>
