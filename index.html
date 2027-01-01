@@ -398,6 +398,27 @@ day:"2-digit"
 }).format(new Date());
 }
 
+function dateOffset(offset){
+  const parts = getDublinGameDate().split("-").map(Number);
+  const date = new Date(Date.UTC(
+    parts[0], parts[1]-1, parts[2]+offset
+  ));
+  return date.toISOString().slice(0,10);
+}
+
+async function loadDestination(gameDate){
+  const {data,error} = await supabaseClient
+    .from("daily_destinations")
+    .select("destination,flag")
+    .eq("game_date",gameDate)
+    .maybeSingle();
+
+  if(error) throw new Error(error.message);
+  if(!data) throw new Error("No destination scheduled for "+gameDate);
+
+  return data;
+}
+  
 async function loadDailyQuestions(){
 const gameDate=getDublinGameDate();
 
@@ -792,6 +813,8 @@ window.scrollTo({top:0,behavior:"smooth"});
 
 function changeLeaderboard(mode){
 leaderboardMode=mode;
+let currentDestination=null;
+let nextDestination=null;
 
 document.getElementById("tabToday").classList.toggle("active",mode==="today");
 document.getElementById("tabMonthly").classList.toggle("active",mode==="monthly");
