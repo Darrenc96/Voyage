@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,122 +7,1094 @@
 <meta name="theme-color" content="#071522">
 <title>Daily Discovery | Explore the World</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 :root{--bg:#071522;--panel:#0d2435;--panel2:#112d40;--line:#244458;--gold:#d8ad68;--gold2:#f0cc8c;--ink:#f5f2e9;--muted:#a9bac5;--green:#73c7a2;--red:#e77d70;--blue:#77b7d4}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input{font:inherit}button{cursor:pointer;border:0}button:disabled{opacity:.45;cursor:not-allowed}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input{font:inherit}
+button{cursor:pointer;border:0}
+button:disabled{opacity:.45;cursor:not-allowed}
 header{height:68px;padding:0 max(20px,calc((100vw - 1080px)/2));display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12;background:#071522ee;position:sticky;top:0;z-index:10;backdrop-filter:blur(16px)}
-.brand{display:flex;align-items:center;gap:11px;font-size:12px;font-weight:850;letter-spacing:2.4px}.brand-mark{width:29px;height:29px;border:1px solid var(--gold);border-radius:9px;display:grid;place-items:center;color:var(--gold);font-size:15px}.header-right{font-size:10px;color:var(--gold2);letter-spacing:1.5px;text-align:right}
-main{max-width:1080px;margin:auto;padding:35px 22px 75px}.hidden{display:none!important}.eyebrow{font-size:10px;letter-spacing:2.4px;color:var(--gold);font-weight:750}.muted{color:var(--muted);line-height:1.7}.small{font-size:12px}.section-head{max-width:680px;margin:12px 0 25px}h1{font-size:clamp(42px,8vw,76px);line-height:.98;letter-spacing:-3px;margin:15px 0 20px;font-weight:800}h1 em{font-style:normal;color:var(--gold)}h2{font-size:25px;letter-spacing:-.7px;margin:0 0 10px}p{line-height:1.7}
-.btn{width:100%;padding:16px 18px;border-radius:8px;background:var(--gold);color:#101b22;font-size:11px;font-weight:850;letter-spacing:1.4px;transition:.2s}.btn:hover{background:var(--gold2);transform:translateY(-1px)}.btn.secondary{background:transparent;color:var(--gold2);border:1px solid #557084}.btn.secondary:hover{background:#ffffff0b}.btn.quiet{background:#17384d;color:var(--gold2);border:1px solid var(--line)}.btn-row{display:flex;gap:10px}.btn-row>*{flex:1}
-.panel{background:linear-gradient(145deg,#102b3e,#0c2131);border:1px solid var(--line);border-radius:15px;padding:22px;box-shadow:0 18px 55px #00000017}.auth{max-width:550px;margin:0 0 35px}.auth p{margin:0 0 17px}.auth-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{margin:10px 0 15px}.field label{display:block;color:var(--muted);font-size:10px;letter-spacing:1.4px;margin-bottom:8px}.field input,.answer-input{width:100%;padding:15px 14px;border:1px solid #3b5b70;border-radius:8px;background:#081c2a;color:white;outline:none;font-size:15px}.field input:focus,.answer-input:focus{border-color:var(--gold)}.auth-switch{display:inline-block;color:var(--gold2);font-size:12px;text-decoration:underline;margin-top:14px;cursor:pointer}.auth-msg{font-size:12px;color:var(--gold2);overflow-wrap:anywhere}.account-line{font-size:13px;color:var(--muted)}.account-line strong{color:var(--gold2)}
-.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:stretch;margin:25px 0 32px}.hero-copy{padding:22px 0}.hero-copy>p{max-width:510px;color:var(--muted);font-size:15px}.hero-kicker{display:flex;align-items:center;gap:10px;color:var(--gold2);font-size:10px;letter-spacing:2px}.hero-kicker:before{content:"";width:28px;height:1px;background:var(--gold)}
-.destination-card{min-height:360px;position:relative;overflow:hidden;border:1px solid #426074;border-radius:17px;background:#102b3d}.destination-card img{position:absolute;width:100%;height:100%;inset:0;object-fit:cover;opacity:.75}.destination-card:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#061522 0%,#061522b8 35%,transparent 100%)}.destination-fallback{position:absolute;inset:0;background:radial-gradient(ellipse at 70% 30%,#47768a,#163c51 45%,#071522 100%)}.destination-overlay{position:absolute;z-index:1;left:22px;right:22px;bottom:22px}.destination-label{font-size:9px;letter-spacing:2px;color:var(--gold2)}.destination-overlay h2{font-size:35px;margin:8px 0}.destination-overlay p{font-size:12px;color:#d4e0e5;margin:0;max-width:440px}.destination-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.pill{font-size:9px;letter-spacing:1px;border:1px solid #ffffff50;border-radius:30px;padding:7px 10px;color:#f4e7d0;background:#07152255}
-.feature-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0 35px}.feature{padding:16px;border:1px solid var(--line);border-radius:11px;background:#0b2030}.feature b{display:block;font-size:13px;margin:5px 0}.feature span{font-size:11px;color:var(--muted);line-height:1.5}.feature-icon{color:var(--gold);font-size:17px}
+.brand{display:flex;align-items:center;gap:11px;font-size:12px;font-weight:850;letter-spacing:2.4px}
+.brand-mark{width:29px;height:29px;border:1px solid var(--gold);border-radius:9px;display:grid;place-items:center;color:var(--gold);font-size:15px}
+.header-right{font-size:10px;color:var(--gold2);letter-spacing:1.5px;text-align:right}
+main{max-width:1080px;margin:auto;padding:35px 22px 75px}
+.hidden{display:none!important}
+.eyebrow{font-size:10px;letter-spacing:2.4px;color:var(--gold);font-weight:750}
+.muted{color:var(--muted);line-height:1.7}
+.small{font-size:12px}
+.section-head{max-width:680px;margin:12px 0 25px}
+h1{font-size:clamp(42px,8vw,76px);line-height:.98;letter-spacing:-3px;margin:15px 0 20px;font-weight:800}
+h1 em{font-style:normal;color:var(--gold)}
+h2{font-size:25px;letter-spacing:-.7px;margin:0 0 10px}
+p{line-height:1.7}
+.btn{width:100%;padding:16px 18px;border-radius:8px;background:var(--gold);color:#101b22;font-size:11px;font-weight:850;letter-spacing:1.4px;transition:.2s}
+.btn:hover{background:var(--gold2);transform:translateY(-1px)}
+.btn.secondary{background:transparent;color:var(--gold2);border:1px solid #557084}
+.btn.secondary:hover{background:#ffffff0b}
+.btn.quiet{background:#17384d;color:var(--gold2);border:1px solid var(--line)}
+.btn-row{display:flex;gap:10px}
+.btn-row>*{flex:1}
+.panel{background:linear-gradient(145deg,#102b3e,#0c2131);border:1px solid var(--line);border-radius:15px;padding:22px;box-shadow:0 18px 55px #00000017}
+.auth{max-width:550px;margin:0 0 35px}
+.auth p{margin:0 0 17px}
+.auth-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field{margin:10px 0 15px}
+.field label{display:block;color:var(--muted);font-size:10px;letter-spacing:1.4px;margin-bottom:8px}
+.field input,.answer-input{width:100%;padding:15px 14px;border:1px solid #3b5b70;border-radius:8px;background:#081c2a;color:white;outline:none;font-size:15px}
+.field input:focus,.answer-input:focus{border-color:var(--gold)}
+.auth-switch{display:inline-block;color:var(--gold2);font-size:12px;text-decoration:underline;margin-top:14px;cursor:pointer}
+.auth-msg{font-size:12px;color:var(--gold2);overflow-wrap:anywhere}
+.account-line{font-size:13px;color:var(--muted)}
+.account-line strong{color:var(--gold2)}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:stretch;margin:25px 0 32px}
+.hero-copy{padding:22px 0}
+.hero-copy>p{max-width:510px;color:var(--muted);font-size:15px}
+.hero-kicker{display:flex;align-items:center;gap:10px;color:var(--gold2);font-size:10px;letter-spacing:2px}
+.hero-kicker:before{content:"";width:28px;height:1px;background:var(--gold)}
+
+/* NEW DESTINATION CARD */
+.destination-card{
+  min-height:500px;
+  position:relative;
+  overflow:hidden;
+  border:1px solid #426074;
+  border-radius:17px;
+  background:#071b2b;
+  display:flex;
+  flex-direction:column;
+  padding:18px;
+  gap:16px;
+}
+.destination-flag{
+  min-height:220px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:clamp(110px,20vw,165px);
+  line-height:1;
+  background:radial-gradient(ellipse at center,#244c60,#102b3e 75%);
+  border-radius:12px;
+}
+.destination-heading{text-align:center;padding:8px 5px}
+.destination-label{
+  font-size:13px;
+  font-weight:800;
+  letter-spacing:2px;
+  color:var(--gold2);
+}
+.destination-heading h2{
+  font-size:clamp(34px,7vw,46px);
+  font-weight:850;
+  color:#fff;
+  margin:10px 0 0;
+  letter-spacing:-1px;
+}
+.fact-panel{
+  display:flex;
+  align-items:flex-start;
+  gap:17px;
+  padding:21px;
+  border:1px solid #47849b;
+  border-radius:13px;
+  background:linear-gradient(145deg,#123b50,#0b2639);
+  min-height:155px;
+}
+.fact-icon{
+  font-size:36px;
+  color:var(--gold2);
+  min-width:42px;
+  text-align:center;
+}
+.fact-content{flex:1;min-width:0}
+.fact-title{
+  color:var(--gold2);
+  font-size:17px;
+  font-weight:850;
+  margin-bottom:10px;
+  letter-spacing:.5px;
+}
+.fact-content p{
+  color:#fff;
+  font-size:17px;
+  font-weight:550;
+  line-height:1.65;
+  margin:0 0 17px;
+}
+.fact-button{
+  background:var(--gold);
+  color:#101b22;
+  border-radius:30px;
+  padding:14px 21px;
+  font-size:14px;
+  font-weight:850;
+  letter-spacing:.5px;
+  transition:.2s;
+}
+.fact-button:hover{background:var(--gold2);transform:translateY(-2px)}
+.fact-counter{font-size:12px;color:#c5d5df;margin-top:10px}
+.fact-content p.fact-placeholder{color:#d4e0e5}
+
+.destination-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+.pill{font-size:9px;letter-spacing:1px;border:1px solid #ffffff50;border-radius:30px;padding:7px 10px;color:#f4e7d0;background:#07152255}
+.feature-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0 35px}
+.feature{padding:16px;border:1px solid var(--line);border-radius:11px;background:#0b2030}
+.feature b{display:block;font-size:13px;margin:5px 0}
+.feature span{font-size:11px;color:var(--muted);line-height:1.5}
+.feature-icon{color:var(--gold);font-size:17px}
 .home-bottom{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:550px}
-.reveal-card{max-width:760px;margin:25px auto;padding:18px}.reveal-visual{height:350px;border-radius:12px;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 35%,#315d70,#112f43 55%,#071522)}.reveal-visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:arrive 1.2s ease 2.8s forwards}.reveal-shade{position:absolute;inset:0;background:linear-gradient(0deg,#071522d9,transparent 65%)}.map-grid{position:absolute;inset:0;opacity:.2;background-image:linear-gradient(#c0d8df22 1px,transparent 1px),linear-gradient(90deg,#c0d8df22 1px,transparent 1px);background-size:38px 38px}.globe{position:absolute;width:155px;height:155px;border-radius:50%;left:calc(50% - 77px);top:calc(50% - 90px);background:radial-gradient(circle at 33% 30%,#9dc5c9,#37758b 48%,#102d40 78%);box-shadow:0 0 60px #7bb7ca55,inset -20px -10px 30px #071522;animation:globeAway 4s ease-in forwards}.globe:before{content:"";position:absolute;inset:20px;background:#8fa982;clip-path:polygon(5% 22%,32% 5%,48% 20%,42% 42%,67% 47%,81% 72%,57% 91%,35% 76%,15% 65%)}.flight-line{position:absolute;left:23%;top:52%;width:54%;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);transform:rotate(-18deg);box-shadow:0 0 12px var(--gold)}.arrival-copy{position:absolute;z-index:2;bottom:23px;left:20px;right:20px;text-align:center}.arrival-copy span{font-size:9px;letter-spacing:2px;color:var(--gold2)}.arrival-copy strong{display:block;font-size:clamp(25px,5vw,39px);margin-top:7px}.progress-track{height:3px;background:#294557;margin:15px 0;overflow:hidden;border-radius:3px}.progress-track div{height:100%;width:0;background:var(--gold);transition:width 4s linear}@keyframes globeAway{0%{transform:scale(1)}65%{transform:scale(1.35)}100%{transform:scale(2.5);opacity:0}}@keyframes arrive{to{opacity:.9}}
-.discovery-layout{display:grid;grid-template-columns:1fr .8fr;gap:16px;align-items:start}.discovery-main{padding:25px}.discovery-side{padding:22px}.bonus-label{display:inline-block;border:1px solid #8a6c3e;color:var(--gold2);background:#5b45241c;padding:7px 10px;border-radius:30px;font-size:9px;letter-spacing:1px}.discovery-prompt{font-size:22px;line-height:1.4;margin:20px 0;color:#fff}.hint{padding:13px;border:1px solid #526d7d;border-radius:8px;color:#e5d0a8;font-size:12px;line-height:1.6;margin:10px 0}.points-box{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:16px;margin-top:18px;color:var(--muted);font-size:11px}.points-box strong{font-size:26px;color:var(--gold2)}.discovery-img{width:100%;max-height:200px;object-fit:cover;border-radius:9px;margin:15px 0}.streak{font-size:34px;color:var(--gold2);font-weight:800}.result-banner{border-color:#9c7944}.result-points{font-size:42px;font-weight:850;color:var(--gold2);margin:10px 0}
-.quiz-top{display:flex;justify-content:space-between;align-items:center;gap:12px}.score-chip{border:1px solid var(--line);background:#0b2030;border-radius:30px;padding:9px 13px;color:var(--gold2);font-size:11px}.quiz-progress{display:flex;gap:7px;margin:24px 0}.quiz-progress i{height:4px;flex:1;border-radius:4px;background:#274356}.quiz-progress i.done{background:var(--gold)}.timer{padding:15px 17px;border:1px solid var(--line);border-radius:10px;background:#0b2030;margin:20px 0}.timer-head{display:flex;justify-content:space-between;font-size:10px;letter-spacing:1.5px;color:var(--muted)}.timer-head strong{font-size:22px;color:var(--gold2)}.timer-bar{height:5px;background:#274356;border-radius:5px;margin-top:11px;overflow:hidden}.timer-bar i{display:block;height:100%;width:100%;background:var(--gold);transition:width 1s linear}.question-text{font-size:clamp(24px,4vw,35px);line-height:1.25;letter-spacing:-.7px;margin:27px 0 20px}.answer-input{font-size:17px;padding:17px;margin:0 0 12px}.rarity{margin:22px auto;padding:25px;text-align:center;border:1px solid var(--gold);border-radius:14px;background:linear-gradient(145deg,#16394d,#0b2030)}.rarity h2{font-size:30px;color:var(--gold2);text-transform:uppercase;letter-spacing:2px}.rarity-points{font-size:28px;font-weight:800}.rarity p{font-size:13px;color:var(--muted)}
-.results-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}.score-card{padding:17px;border:1px solid var(--line);border-radius:10px;background:#0b2030}.score-card span{display:block;font-size:9px;letter-spacing:1.2px;color:var(--muted)}.score-card strong{display:block;color:var(--gold2);font-size:23px;margin-top:8px}.answer-result{padding:16px;border:1px solid var(--line);border-radius:10px;background:#0d2435;margin:10px 0}.answer-result .q{font-size:9px;color:var(--gold);letter-spacing:1.4px}.answer-result .a{font-size:16px;margin:8px 0;overflow-wrap:anywhere}.answer-result .r{font-size:11px;color:var(--muted)}
-.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:24px 0}.tabs button{padding:13px 6px;border:1px solid var(--line);border-radius:7px;background:#0d2435;color:var(--gold2);font-size:10px;letter-spacing:1px}.tabs button.active{background:var(--gold);color:#101b22;border-color:var(--gold)}.leader-row{display:flex;align-items:center;gap:13px;padding:15px;border:1px solid var(--line);background:#0d2435;border-radius:10px;margin:9px 0}.rank{width:30px;color:var(--gold2);font-weight:800;font-size:18px;text-align:center}.player{flex:1;min-width:0}.player b{display:block;overflow-wrap:anywhere}.player small{display:block;color:var(--muted);font-size:10px;margin-top:5px}.leader-score{color:var(--gold2);font-weight:800;white-space:nowrap;font-size:13px}.empty{text-align:center;padding:35px 15px;color:var(--muted);background:#0d2435;border-radius:10px}
+.reveal-card{max-width:760px;margin:25px auto;padding:18px}
+.reveal-visual{height:350px;border-radius:12px;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 35%,#315d70,#112f43 55%,#071522)}
+.reveal-visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:arrive 1.2s ease 2.8s forwards}
+.reveal-shade{position:absolute;inset:0;background:linear-gradient(0deg,#071522d9,transparent 65%)}
+.map-grid{position:absolute;inset:0;opacity:.2;background-image:linear-gradient(#c0d8df22 1px,transparent 1px),linear-gradient(90deg,#c0d8df22 1px,transparent 1px);background-size:38px 38px}
+.globe{position:absolute;width:155px;height:155px;border-radius:50%;left:calc(50% - 77px);top:calc(50% - 90px);background:radial-gradient(circle at 33% 30%,#9dc5c9,#37758b 48%,#102d40 78%);box-shadow:0 0 60px #7bb7ca55,inset -20px -10px 30px #071522;animation:globeAway 4s ease-in forwards}
+.globe:before{content:"";position:absolute;inset:20px;background:#8fa982;clip-path:polygon(5% 22%,32% 5%,48% 20%,42% 42%,67% 47%,81% 72%,57% 91%,35% 76%,15% 65%)}
+.flight-line{position:absolute;left:23%;top:52%;width:54%;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);transform:rotate(-18deg);box-shadow:0 0 12px var(--gold)}
+.arrival-copy{position:absolute;z-index:2;bottom:23px;left:20px;right:20px;text-align:center}
+.arrival-copy span{font-size:9px;letter-spacing:2px;color:var(--gold2)}
+.arrival-copy strong{display:block;font-size:clamp(25px,5vw,39px);margin-top:7px}
+.progress-track{height:3px;background:#294557;margin:15px 0;overflow:hidden;border-radius:3px}
+.progress-track div{height:100%;width:0;background:var(--gold);transition:width 4s linear}
+@keyframes globeAway{0%{transform:scale(1)}65%{transform:scale(1.35)}100%{transform:scale(2.5);opacity:0}}
+@keyframes arrive{to{opacity:.9}}
+.discovery-layout{display:grid;grid-template-columns:1fr .8fr;gap:16px;align-items:start}
+.discovery-main{padding:25px}
+.discovery-side{padding:22px}
+.bonus-label{display:inline-block;border:1px solid #8a6c3e;color:var(--gold2);background:#5b45241c;padding:7px 10px;border-radius:30px;font-size:9px;letter-spacing:1px}
+.discovery-prompt{font-size:22px;line-height:1.4;margin:20px 0;color:#fff}
+.hint{padding:13px;border:1px solid #526d7d;border-radius:8px;color:#e5d0a8;font-size:12px;line-height:1.6;margin:10px 0}
+.points-box{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:16px;margin-top:18px;color:var(--muted);font-size:11px}
+.points-box strong{font-size:26px;color:var(--gold2)}
+.discovery-img{width:100%;max-height:200px;object-fit:cover;border-radius:9px;margin:15px 0}
+.streak{font-size:34px;color:var(--gold2);font-weight:800}
+.result-banner{border-color:#9c7944}
+.result-points{font-size:42px;font-weight:850;color:var(--gold2);margin:10px 0}
+.quiz-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.score-chip{border:1px solid var(--line);background:#0b2030;border-radius:30px;padding:9px 13px;color:var(--gold2);font-size:11px}
+.quiz-progress{display:flex;gap:7px;margin:24px 0}
+.quiz-progress i{height:4px;flex:1;border-radius:4px;background:#274356}
+.quiz-progress i.done{background:var(--gold)}
+.timer{padding:15px 17px;border:1px solid var(--line);border-radius:10px;background:#0b2030;margin:20px 0}
+.timer-head{display:flex;justify-content:space-between;font-size:10px;letter-spacing:1.5px;color:var(--muted)}
+.timer-head strong{font-size:22px;color:var(--gold2)}
+.timer-bar{height:5px;background:#274356;border-radius:5px;margin-top:11px;overflow:hidden}
+.timer-bar i{display:block;height:100%;width:100%;background:var(--gold);transition:width 1s linear}
+.question-text{font-size:clamp(24px,4vw,35px);line-height:1.25;letter-spacing:-.7px;margin:27px 0 20px}
+.answer-input{font-size:17px;padding:17px;margin:0 0 12px}
+.rarity{margin:22px auto;padding:25px;text-align:center;border:1px solid var(--gold);border-radius:14px;background:linear-gradient(145deg,#16394d,#0b2030)}
+.rarity h2{font-size:30px;color:var(--gold2);text-transform:uppercase;letter-spacing:2px}
+.rarity-points{font-size:28px;font-weight:800}
+.rarity p{font-size:13px;color:var(--muted)}
+.results-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}
+.score-card{padding:17px;border:1px solid var(--line);border-radius:10px;background:#0b2030}
+.score-card span{display:block;font-size:9px;letter-spacing:1.2px;color:var(--muted)}
+.score-card strong{display:block;color:var(--gold2);font-size:23px;margin-top:8px}
+.answer-result{padding:16px;border:1px solid var(--line);border-radius:10px;background:#0d2435;margin:10px 0}
+.answer-result .q{font-size:9px;color:var(--gold);letter-spacing:1.4px}
+.answer-result .a{font-size:16px;margin:8px 0;overflow-wrap:anywhere}
+.answer-result .r{font-size:11px;color:var(--muted)}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:24px 0}
+.tabs button{padding:13px 6px;border:1px solid var(--line);border-radius:7px;background:#0d2435;color:var(--gold2);font-size:10px;letter-spacing:1px}
+.tabs button.active{background:var(--gold);color:#101b22;border-color:var(--gold)}
+.leader-row{display:flex;align-items:center;gap:13px;padding:15px;border:1px solid var(--line);background:#0d2435;border-radius:10px;margin:9px 0}
+.rank{width:30px;color:var(--gold2);font-weight:800;font-size:18px;text-align:center}
+.player{flex:1;min-width:0}
+.player b{display:block;overflow-wrap:anywhere}
+.player small{display:block;color:var(--muted);font-size:10px;margin-top:5px}
+.leader-score{color:var(--gold2);font-weight:800;white-space:nowrap;font-size:13px}
+.empty{text-align:center;padding:35px 15px;color:var(--muted);background:#0d2435;border-radius:10px}
 footer{border-top:1px solid #ffffff12;padding:25px 15px;text-align:center;color:#718795;font-size:9px;letter-spacing:2px}
-@media(max-width:720px){main{padding:23px 16px 55px}.hero{grid-template-columns:1fr;gap:15px}.hero-copy{padding:10px 0}.destination-card{min-height:300px}.feature-strip{grid-template-columns:1fr}.feature{display:flex;gap:13px;align-items:center}.feature-icon{font-size:21px}.discovery-layout{grid-template-columns:1fr}.reveal-visual{height:270px}.auth-grid{grid-template-columns:1fr}.results-grid{grid-template-columns:1fr}.home-bottom{grid-template-columns:1fr}.btn-row{flex-direction:column}h1{letter-spacing:-2px}}
+
+@media(max-width:720px){
+  main{padding:23px 16px 55px}
+  .hero{grid-template-columns:1fr;gap:15px}
+  .hero-copy{padding:10px 0}
+  .destination-card{min-height:0;padding:13px;gap:12px}
+  .destination-flag{min-height:190px;font-size:125px}
+  .destination-heading h2{font-size:36px}
+  .destination-label{font-size:13px}
+  .fact-panel{padding:17px;gap:12px}
+  .fact-icon{font-size:29px;min-width:30px}
+  .fact-title{font-size:16px}
+  .fact-content p{font-size:16px;line-height:1.65}
+  .fact-button{width:100%;padding:16px;font-size:14px}
+  .feature-strip{grid-template-columns:1fr}
+  .feature{display:flex;gap:13px;align-items:center}
+  .feature-icon{font-size:21px}
+  .discovery-layout{grid-template-columns:1fr}
+  .reveal-visual{height:270px}
+  .auth-grid{grid-template-columns:1fr}
+  .results-grid{grid-template-columns:1fr}
+  .home-bottom{grid-template-columns:1fr}
+  .btn-row{flex-direction:column}
+  h1{letter-spacing:-2px}
+}
 </style>
 </head>
+
 <body>
-<header><div class="brand"><span class="brand-mark">✦</span> DAILY DISCOVERY</div><div class="header-right" id="headerDestination">LOADING TODAY'S DESTINATION</div></header>
+<header>
+  <div class="brand"><span class="brand-mark">✦</span> DAILY DISCOVERY</div>
+  <div class="header-right" id="headerDestination">LOADING TODAY'S DESTINATION</div>
+</header>
+
 <main>
 <section class="panel auth" id="account">
- <div id="loggedOut"><div class="eyebrow" id="authHeading">YOUR ADVENTURE STARTS HERE</div><p class="muted small" id="authDescription">Create an account to save your score, build a streak and compete worldwide.</p>
-  <div id="registerForm"><div class="field"><label>DISPLAY NAME</label><input id="username" maxlength="20" placeholder="Choose a username"></div><div class="field"><label>EMAIL ADDRESS</label><input id="registerEmail" type="email" autocomplete="email" placeholder="Your email"></div><div class="field"><label>PASSWORD</label><input id="registerPassword" type="password" minlength="8" autocomplete="new-password" placeholder="At least 8 characters"></div><button class="btn" onclick="register()">CREATE FREE ACCOUNT →</button><span class="auth-switch" onclick="switchAuth('login')">Already registered? Log in</span></div>
-  <div id="loginForm" class="hidden"><div class="field"><label>EMAIL ADDRESS</label><input id="loginEmail" type="email" autocomplete="email" placeholder="Your email"></div><div class="field"><label>PASSWORD</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Your password"></div><button class="btn" onclick="login()">LOG IN →</button><span class="auth-switch" onclick="switchAuth('register')">New here? Create an account</span></div><p id="authMessage" class="auth-msg"></p>
+ <div id="loggedOut">
+  <div class="eyebrow" id="authHeading">YOUR ADVENTURE STARTS HERE</div>
+  <p class="muted small" id="authDescription">Create an account to save your score, build a streak and compete worldwide.</p>
+  <div id="registerForm">
+   <div class="field"><label>DISPLAY NAME</label><input id="username" maxlength="20" placeholder="Choose a username"></div>
+   <div class="field"><label>EMAIL ADDRESS</label><input id="registerEmail" type="email" autocomplete="email" placeholder="Your email"></div>
+   <div class="field"><label>PASSWORD</label><input id="registerPassword" type="password" minlength="8" autocomplete="new-password" placeholder="At least 8 characters"></div>
+   <button class="btn" onclick="register()">CREATE FREE ACCOUNT →</button>
+   <span class="auth-switch" onclick="switchAuth('login')">Already registered? Log in</span>
+  </div>
+  <div id="loginForm" class="hidden">
+   <div class="field"><label>EMAIL ADDRESS</label><input id="loginEmail" type="email" autocomplete="email" placeholder="Your email"></div>
+   <div class="field"><label>PASSWORD</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Your password"></div>
+   <button class="btn" onclick="login()">LOG IN →</button>
+   <span class="auth-switch" onclick="switchAuth('register')">New here? Create an account</span>
+  </div>
+  <p id="authMessage" class="auth-msg"></p>
  </div>
- <div id="loggedIn" class="hidden"><div class="eyebrow">YOUR ACCOUNT</div><p class="account-line">Signed in as <strong id="playerName"></strong></p><button class="btn secondary" onclick="logout()">LOG OUT</button></div>
+ <div id="loggedIn" class="hidden">
+  <div class="eyebrow">YOUR ACCOUNT</div>
+  <p class="account-line">Signed in as <strong id="playerName"></strong></p>
+  <button class="btn secondary" onclick="logout()">LOG OUT</button>
+ </div>
 </section>
 
 <section id="welcome">
- <div class="hero"><div class="hero-copy"><div class="hero-kicker">A NEW PLACE. EVERY SINGLE DAY.</div><h1>Think beyond<br>the <em>ordinary.</em></h1><p>Travel the world without leaving your seat. Discover remarkable places, test your instincts and see how rare your answers really are.</p><button class="btn" onclick="startGame()">EXPLORE TODAY'S DESTINATION →</button><div class="destination-meta"><span class="pill">01 DAILY DESTINATION</span><span class="pill">05 OPEN QUESTIONS</span><span class="pill">BONUS DISCOVERY</span></div></div>
-  <div class="destination-card"><div class="destination-fallback"></div><img id="homePhoto" class="hidden" alt="Today's destination"><div class="destination-overlay"><div class="destination-label">TODAY'S DESTINATION</div><h2 id="destinationName">Loading destination…</h2><p id="destinationDescription">A new corner of the world is waiting to be explored.</p></div></div>
+ <div class="hero">
+  <div class="hero-copy">
+   <div class="hero-kicker">A NEW PLACE. EVERY SINGLE DAY.</div>
+   <h1>Think beyond<br>the <em>ordinary.</em></h1>
+   <p>Travel the world without leaving your seat. Discover remarkable places, test your instincts and see how rare your answers really are.</p>
+   <button class="btn" onclick="startGame()">EXPLORE TODAY'S DESTINATION →</button>
+   <div class="destination-meta">
+    <span class="pill">01 DAILY DESTINATION</span>
+    <span class="pill">05 OPEN QUESTIONS</span>
+    <span class="pill">BONUS DISCOVERY</span>
+   </div>
+  </div>
+
+  <div class="destination-card">
+   <div class="destination-flag" id="destinationFlag">🌍</div>
+   <div class="destination-heading">
+    <div class="destination-label">TODAY'S DESTINATION</div>
+    <h2 id="destinationName">Loading destination…</h2>
+   </div>
+   <div class="fact-panel">
+    <div class="fact-icon">✦</div>
+    <div class="fact-content">
+     <div class="fact-title">A LITTLE-KNOWN FACT</div>
+     <p id="destinationFact" class="fact-placeholder">Tap below to discover something fascinating about today's destination.</p>
+     <button class="fact-button" id="discoverFactButton" onclick="revealAnotherFact()">DISCOVER ✦</button>
+     <div class="fact-counter" id="factCounter">YOUR DAILY DISCOVERY</div>
+    </div>
+   </div>
+  </div>
  </div>
- <div class="feature-strip"><div class="feature"><div class="feature-icon">◎</div><div><b>Find the unusual</b><span>Original answers can earn more. Think differently.</span></div></div><div class="feature"><div class="feature-icon">✧</div><div><b>Discover more</b><span>A separate daily challenge reveals a hidden story.</span></div></div><div class="feature"><div class="feature-icon">↗</div><div><b>Climb the rankings</b><span>Your daily score contributes to the global leaderboard.</span></div></div></div>
- <div class="home-bottom"><button class="btn secondary" onclick="openLeaderboard()">GLOBAL LEADERBOARD</button><button class="btn secondary" onclick="document.getElementById('account').scrollIntoView({behavior:'smooth'})">MY ACCOUNT</button></div>
+
+ <div class="feature-strip">
+  <div class="feature"><div class="feature-icon">◎</div><div><b>Find the unusual</b><span>Original answers can earn more. Think differently.</span></div></div>
+  <div class="feature"><div class="feature-icon">✧</div><div><b>Discover more</b><span>A separate daily challenge reveals a hidden story.</span></div></div>
+  <div class="feature"><div class="feature-icon">↗</div><div><b>Climb the rankings</b><span>Your daily score contributes to the global leaderboard.</span></div></div>
+ </div>
+ <div class="home-bottom">
+  <button class="btn secondary" onclick="openLeaderboard()">GLOBAL LEADERBOARD</button>
+  <button class="btn secondary" onclick="document.getElementById('account').scrollIntoView({behavior:'smooth'})">MY ACCOUNT</button>
+ </div>
 </section>
 
-<section id="destinationReveal" class="hidden"><div class="section-head"><div class="eyebrow">YOUR DAILY DESTINATION</div><h1>Somewhere<br><em>new awaits.</em></h1><p class="muted">A new day. A new place to explore.</p></div><div class="panel reveal-card"><div class="reveal-visual"><div class="map-grid"></div><div class="globe" id="globe"></div><div class="flight-line"></div><img id="revealPhoto" alt="Destination"><div class="reveal-shade"></div><div class="arrival-copy"><span>YOU'RE ARRIVING IN</span><strong id="revealName">TODAY'S DESTINATION</strong></div></div><div class="progress-track"><div id="revealProgress"></div></div><p class="muted small" id="revealStatus">MAPPING YOUR JOURNEY…</p><button class="btn secondary" id="skipReveal" onclick="finishReveal()">SKIP ANIMATION</button><button class="btn hidden" id="continueReveal" onclick="openDiscovery()">CONTINUE TO DAILY DISCOVERY →</button></div></section>
-
-<section id="discovery" class="hidden"><div class="section-head"><div class="eyebrow">THE BONUS ROUND</div><h1>Look a little<br><em>closer.</em></h1><p class="muted">Every destination has a story. Can you uncover today's hidden discovery?</p></div><div class="discovery-layout">
- <div class="panel discovery-main"><div id="discoveryUnavailable" class="hidden"><h2>Today's discovery is on its way.</h2><p class="muted">You can still take on the five main questions.</p><button class="btn" onclick="startMainQuiz()">CONTINUE TO THE QUIZ →</button></div>
- <div id="discoveryAlreadyDone" class="hidden"><span class="bonus-label">COMPLETED TODAY</span><h2 style="margin-top:16px">Discovery complete.</h2><p class="muted">Your scored attempt has already been saved.</p><div class="result-points" id="previousDiscoveryPoints">0 POINTS</div><button class="btn" onclick="startMainQuiz()">CONTINUE TO THE QUIZ →</button></div>
- <div id="discoveryChallenge" class="hidden"><span class="bonus-label">UP TO 100 BONUS POINTS</span><h2 id="discoveryTitle" style="margin-top:17px">Today's hidden discovery</h2><img id="discoveryImage" class="discovery-img hidden" alt="Discovery clue"><div class="discovery-prompt" id="discoveryPrompt"></div><div id="hintsArea" class="hidden"><div class="btn-row"><button class="btn quiet" id="hintOneButton" onclick="revealHint(1)">HINT 1 · −25</button><button class="btn quiet" id="hintTwoButton" onclick="revealHint(2)" disabled>HINT 2 · −25</button></div><div id="hintOne" class="hint hidden"></div><div id="hintTwo" class="hint hidden"></div></div><div class="points-box"><span>AVAILABLE BONUS</span><strong id="availableDiscoveryPoints">100</strong></div><div class="field" style="margin-top:18px"><label>YOUR ANSWER</label><input id="discoveryAnswer" class="answer-input" placeholder="What do you think?" autocomplete="off"></div><button class="btn" id="submitDiscoveryButton" onclick="submitDiscovery()">SUBMIT DISCOVERY →</button><button class="btn secondary" style="margin-top:10px" onclick="startMainQuiz()">SKIP TO FIVE QUESTIONS</button><p class="muted small">One scored attempt. Hints reduce your bonus.</p></div>
- <div id="discoveryOutcome" class="hidden"><span class="bonus-label">DISCOVERY COMPLETE</span><h2 id="discoveryOutcomeTitle" style="margin-top:16px">Discovery revealed.</h2><div class="result-points" id="discoveryEarnedPoints">+100</div><p class="muted" id="discoveryOutcomeText"></p><div class="answer-result"><div class="q">THE ANSWER</div><div class="a" id="discoveryCorrectAnswer"></div></div><p class="muted small" id="discoveryExplanation"></p><button class="btn" onclick="startMainQuiz()">CONTINUE TO FIVE QUESTIONS →</button></div>
+<section id="destinationReveal" class="hidden">
+ <div class="section-head">
+  <div class="eyebrow">YOUR DAILY DESTINATION</div>
+  <h1>Somewhere<br><em>new awaits.</em></h1>
+  <p class="muted">A new day. A new place to explore.</p>
  </div>
- <aside class="panel discovery-side"><div class="eyebrow">YOUR DISCOVERY STREAK</div><div class="streak"><span id="discoveryStreak">0</span> days</div><p class="muted small">Keep showing up. Discover something new every day.</p><div style="height:1px;background:var(--line);margin:20px 0"></div><div class="eyebrow">THE DAILY FORMAT</div><p class="muted small">Solve the bonus challenge first, then take on five open-answer questions. Your discovery points are added to your daily score.</p></aside>
- </div></section>
+ <div class="panel reveal-card">
+  <div class="reveal-visual">
+   <div class="map-grid"></div>
+   <div class="globe" id="globe"></div>
+   <div class="flight-line"></div>
+   <img id="revealPhoto" alt="Destination">
+   <div class="reveal-shade"></div>
+   <div class="arrival-copy"><span>YOU'RE ARRIVING IN</span><strong id="revealName">TODAY'S DESTINATION</strong></div>
+  </div>
+  <div class="progress-track"><div id="revealProgress"></div></div>
+  <p class="muted small" id="revealStatus">MAPPING YOUR JOURNEY…</p>
+  <button class="btn secondary" id="skipReveal" onclick="finishReveal()">SKIP ANIMATION</button>
+  <button class="btn hidden" id="continueReveal" onclick="openDiscovery()">CONTINUE TO DAILY DISCOVERY →</button>
+ </div>
+</section>
 
-<section id="game" class="hidden"><div class="quiz-top"><div class="eyebrow" id="gameDestination">DAILY QUESTIONS</div><div class="score-chip">SCORE <strong id="liveScore">0</strong></div></div><div class="quiz-progress" id="progress"></div><div class="eyebrow" id="counter">QUESTION 01 / 05</div><div class="timer"><div class="timer-head"><span>TIME REMAINING</span><strong id="timerNumber">30</strong></div><div class="timer-bar"><i id="timerFill"></i></div></div><div class="question-text" id="question"></div><p class="muted small">Type the first answer that comes to mind. You have 30 seconds.</p><input id="answer" class="answer-input" placeholder="Your answer…" autocomplete="off"><button class="btn" id="next" onclick="nextQuestion()">REVEAL MY ANSWER →</button><div id="rarityReveal" class="rarity hidden"><h2 id="rarityName"></h2><div class="rarity-points" id="rarityPoints"></div><p id="rarityMessage"></p><button class="btn" id="continueQuiz" onclick="continueAfterReveal()">CONTINUE →</button></div></section>
+<section id="discovery" class="hidden">
+ <div class="section-head">
+  <div class="eyebrow">THE BONUS ROUND</div>
+  <h1>Look a little<br><em>closer.</em></h1>
+  <p class="muted">Every destination has a story. Can you uncover today's hidden discovery?</p>
+ </div>
+ <div class="discovery-layout">
+  <div class="panel discovery-main">
+   <div id="discoveryUnavailable" class="hidden">
+    <h2>Today's discovery is on its way.</h2>
+    <p class="muted">You can still take on the five main questions.</p>
+    <button class="btn" onclick="startMainQuiz()">CONTINUE TO THE QUIZ →</button>
+   </div>
+   <div id="discoveryAlreadyDone" class="hidden">
+    <span class="bonus-label">COMPLETED TODAY</span>
+    <h2 style="margin-top:16px">Discovery complete.</h2>
+    <p class="muted">Your scored attempt has already been saved.</p>
+    <div class="result-points" id="previousDiscoveryPoints">0 POINTS</div>
+    <button class="btn" onclick="startMainQuiz()">CONTINUE TO THE QUIZ →</button>
+   </div>
+   <div id="discoveryChallenge" class="hidden">
+    <span class="bonus-label">UP TO 100 BONUS POINTS</span>
+    <h2 id="discoveryTitle" style="margin-top:17px">Today's hidden discovery</h2>
+    <img id="discoveryImage" class="discovery-img hidden" alt="Discovery clue">
+    <div class="discovery-prompt" id="discoveryPrompt"></div>
+    <div id="hintsArea" class="hidden">
+     <div class="btn-row">
+      <button class="btn quiet" id="hintOneButton" onclick="revealHint(1)">HINT 1 · −25</button>
+      <button class="btn quiet" id="hintTwoButton" onclick="revealHint(2)" disabled>HINT 2 · −25</button>
+     </div>
+     <div id="hintOne" class="hint hidden"></div>
+     <div id="hintTwo" class="hint hidden"></div>
+    </div>
+    <div class="points-box"><span>AVAILABLE BONUS</span><strong id="availableDiscoveryPoints">100</strong></div>
+    <div class="field" style="margin-top:18px"><label>YOUR ANSWER</label><input id="discoveryAnswer" class="answer-input" placeholder="What do you think?" autocomplete="off"></div>
+    <button class="btn" id="submitDiscoveryButton" onclick="submitDiscovery()">SUBMIT DISCOVERY →</button>
+    <button class="btn secondary" style="margin-top:10px" onclick="startMainQuiz()">SKIP TO FIVE QUESTIONS</button>
+    <p class="muted small">One scored attempt. Hints reduce your bonus.</p>
+   </div>
+   <div id="discoveryOutcome" class="hidden">
+    <span class="bonus-label">DISCOVERY COMPLETE</span>
+    <h2 id="discoveryOutcomeTitle" style="margin-top:16px">Discovery revealed.</h2>
+    <div class="result-points" id="discoveryEarnedPoints">+100</div>
+    <p class="muted" id="discoveryOutcomeText"></p>
+    <div class="answer-result"><div class="q">THE ANSWER</div><div class="a" id="discoveryCorrectAnswer"></div></div>
+    <p class="muted small" id="discoveryExplanation"></p>
+    <button class="btn" onclick="startMainQuiz()">CONTINUE TO FIVE QUESTIONS →</button>
+   </div>
+  </div>
+  <aside class="panel discovery-side">
+   <div class="eyebrow">YOUR DISCOVERY STREAK</div>
+   <div class="streak"><span id="discoveryStreak">0</span> days</div>
+   <p class="muted small">Keep showing up. Discover something new every day.</p>
+   <div style="height:1px;background:var(--line);margin:20px 0"></div>
+   <div class="eyebrow">THE DAILY FORMAT</div>
+   <p class="muted small">Solve the bonus challenge first, then take on five open-answer questions. Your discovery points are added to your daily score.</p>
+  </aside>
+ </div>
+</section>
 
-<section id="results" class="hidden"><div class="section-head"><div class="eyebrow">TODAY'S CHALLENGE COMPLETE</div><h1>Your result<em>.</em></h1><p class="muted">Your daily performance is saved. Come back tomorrow for a new destination.</p></div><div class="results-grid"><div class="score-card"><span>MAIN QUIZ</span><strong id="mainQuizScore">0</strong></div><div class="score-card"><span>DISCOVERY BONUS</span><strong id="finalDiscoveryScore">0</strong></div><div class="score-card"><span>TOTAL SCORE</span><strong id="finalScore">0</strong></div></div><div id="answers"></div><div class="panel" style="margin:20px 0"><div class="eyebrow">NEXT UP</div><h2 id="nextDestination" style="margin-top:10px">A new destination awaits.</h2><p class="muted small">Your next daily challenge will be ready on the next game day.</p></div><button class="btn" onclick="openLeaderboard()">VIEW GLOBAL LEADERBOARD →</button><button class="btn secondary" style="margin-top:10px" onclick="goHome()">RETURN HOME</button></section>
+<section id="game" class="hidden">
+ <div class="quiz-top">
+  <div class="eyebrow" id="gameDestination">DAILY QUESTIONS</div>
+  <div class="score-chip">SCORE <strong id="liveScore">0</strong></div>
+ </div>
+ <div class="quiz-progress" id="progress"></div>
+ <div class="eyebrow" id="counter">QUESTION 01 / 05</div>
+ <div class="timer">
+  <div class="timer-head"><span>TIME REMAINING</span><strong id="timerNumber">30</strong></div>
+  <div class="timer-bar"><i id="timerFill"></i></div>
+ </div>
+ <div class="question-text" id="question"></div>
+ <p class="muted small">Type the first answer that comes to mind. You have 30 seconds.</p>
+ <input id="answer" class="answer-input" placeholder="Your answer…" autocomplete="off">
+ <button class="btn" id="next" onclick="nextQuestion()">REVEAL MY ANSWER →</button>
+ <div id="rarityReveal" class="rarity hidden">
+  <h2 id="rarityName"></h2>
+  <div class="rarity-points" id="rarityPoints"></div>
+  <p id="rarityMessage"></p>
+  <button class="btn" id="continueQuiz" onclick="continueAfterReveal()">CONTINUE →</button>
+ </div>
+</section>
 
-<section id="leaderboard" class="hidden"><div class="section-head"><div class="eyebrow">THE GLOBAL RANKINGS</div><h1>Make your<br><em>mark.</em></h1><p class="muted">Every daily challenge counts. See how you compare with players around the world.</p></div><div class="tabs"><button id="tabToday" class="active" onclick="changeLeaderboard('today')">TODAY</button><button id="tabMonthly" onclick="changeLeaderboard('monthly')">MONTHLY</button><button id="tabAll" onclick="changeLeaderboard('all')">ALL TIME</button></div><div class="eyebrow" id="leaderboardPeriod">TODAY'S RANKINGS</div><div id="leaderboardList" style="margin-top:15px"><div class="empty">Loading rankings…</div></div><p class="muted small" style="text-align:center">Rankings include main quiz points and Daily Discovery bonuses.</p><button class="btn secondary" onclick="goHome()">BACK HOME</button></section>
-</main><footer>DAILY DISCOVERY · ONE WORLD. NEW PERSPECTIVE. EVERY DAY.</footer>
+<section id="results" class="hidden">
+ <div class="section-head">
+  <div class="eyebrow">TODAY'S CHALLENGE COMPLETE</div>
+  <h1>Your result<em>.</em></h1>
+  <p class="muted">Your daily performance is saved. Come back tomorrow for a new destination.</p>
+ </div>
+ <div class="results-grid">
+  <div class="score-card"><span>MAIN QUIZ</span><strong id="mainQuizScore">0</strong></div>
+  <div class="score-card"><span>DISCOVERY BONUS</span><strong id="finalDiscoveryScore">0</strong></div>
+  <div class="score-card"><span>TOTAL SCORE</span><strong id="finalScore">0</strong></div>
+ </div>
+ <div id="answers"></div>
+ <div class="panel" style="margin:20px 0">
+  <div class="eyebrow">NEXT UP</div>
+  <h2 id="nextDestination" style="margin-top:10px">A new destination awaits.</h2>
+  <p class="muted small">Your next daily challenge will be ready on the next game day.</p>
+ </div>
+ <button class="btn" onclick="openLeaderboard()">VIEW GLOBAL LEADERBOARD →</button>
+ <button class="btn secondary" style="margin-top:10px" onclick="goHome()">RETURN HOME</button>
+</section>
+
+<section id="leaderboard" class="hidden">
+ <div class="section-head">
+  <div class="eyebrow">THE GLOBAL RANKINGS</div>
+  <h1>Make your<br><em>mark.</em></h1>
+  <p class="muted">Every daily challenge counts. See how you compare with players around the world.</p>
+ </div>
+ <div class="tabs">
+  <button id="tabToday" class="active" onclick="changeLeaderboard('today')">TODAY</button>
+  <button id="tabMonthly" onclick="changeLeaderboard('monthly')">MONTHLY</button>
+  <button id="tabAll" onclick="changeLeaderboard('all')">ALL TIME</button>
+ </div>
+ <div class="eyebrow" id="leaderboardPeriod">TODAY'S RANKINGS</div>
+ <div id="leaderboardList" style="margin-top:15px"><div class="empty">Loading rankings…</div></div>
+ <p class="muted small" style="text-align:center">Rankings include main quiz points and Daily Discovery bonuses.</p>
+ <button class="btn secondary" onclick="goHome()">BACK HOME</button>
+</section>
+</main>
+
+<footer>DAILY DISCOVERY · ONE WORLD. NEW PERSPECTIVE. EVERY DAY.</footer>
 
 <script>
 const SUPABASE_URL="https://qdireusylzmquvhvqgwu.supabase.co";
 const SUPABASE_KEY="sb_publishable_C2RNOpHggTZr9gIfrB9RkQ_u2KLw27g";
 const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
 let questions=[],current=0,answers=[],answerResults=[],totalScore=0,currentUser=null,secondsLeft=30,timerInterval=null,moving=false,awaitingContinue=false;
 let currentDestination=null,nextDestination=null,destinationPhotoUrl=null,destinationDescription="";
+let destinationFacts=[],destinationFactIndex=-1;
 let dailyDiscovery=null,discoveryHints=[],discoveryHintsUsed=0,discoveryPoints=0,discoveryCompleted=false,discoveryStreak=0,discoveryResult=null,revealTimeout=null;
 
 function msg(t){document.getElementById("authMessage").textContent=t}
-function switchAuth(mode){const reg=mode==="register";document.getElementById("registerForm").classList.toggle("hidden",!reg);document.getElementById("loginForm").classList.toggle("hidden",reg);document.getElementById("authHeading").textContent=reg?"YOUR ADVENTURE STARTS HERE":"WELCOME BACK";document.getElementById("authDescription").textContent=reg?"Create an account to save your score, build a streak and compete worldwide.":"Log in to continue your daily challenge.";msg("")}
-async function refreshAccount(){const {data,error}=await supabaseClient.auth.getUser();if(error||!data.user){currentUser=null;document.getElementById("loggedOut").classList.remove("hidden");document.getElementById("loggedIn").classList.add("hidden");return}currentUser=data.user;const {data:p}=await supabaseClient.from("profiles").select("username").eq("id",currentUser.id).maybeSingle();document.getElementById("playerName").textContent=p?.username||currentUser.user_metadata?.username||currentUser.email;document.getElementById("loggedOut").classList.add("hidden");document.getElementById("loggedIn").classList.remove("hidden")}
-async function register(){const username=document.getElementById("username").value.trim(),email=document.getElementById("registerEmail").value.trim(),password=document.getElementById("registerPassword").value;if(!username||!email||password.length<8){msg("Enter a username, valid email and password of at least 8 characters.");return}const {data,error}=await supabaseClient.auth.signUp({email,password,options:{data:{username}}});if(error){msg(error.message);return}if(data.session){await refreshAccount();msg("Your account is ready. Welcome!")}else msg("Account created. Check your email to confirm, then log in.")}
-async function login(){const email=document.getElementById("loginEmail").value.trim(),password=document.getElementById("loginPassword").value;const {error}=await supabaseClient.auth.signInWithPassword({email,password});if(error){msg(error.message);return}await refreshAccount();msg("You're successfully logged in.")}
-async function logout(){stopTimer();const {error}=await supabaseClient.auth.signOut();if(error){msg(error.message);return}await refreshAccount();goHome()}
-function show(id){["welcome","destinationReveal","discovery","game","results","leaderboard"].forEach(x=>document.getElementById(x).classList.add("hidden"));document.getElementById(id).classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"})}
-function goHome(){stopTimer();clearTimeout(revealTimeout);moving=false;awaitingContinue=false;show("welcome")}
-function getDublinGameDate(){const p=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Dublin",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());return p.find(x=>x.type==="year").value+"-"+p.find(x=>x.type==="month").value+"-"+p.find(x=>x.type==="day").value}
-function dateOffset(n){const p=getDublinGameDate().split("-").map(Number);return new Date(Date.UTC(p[0],p[1]-1,p[2]+n)).toISOString().slice(0,10)}
-async function loadDestination(date){const {data,error}=await supabaseClient.from("daily_destinations").select("destination,flag").eq("game_date",date).maybeSingle();if(error)throw new Error("Couldn't load destination: "+error.message);if(!data)throw new Error("No destination scheduled for "+date);return data}
-async function loadDestinationPhoto(){destinationPhotoUrl=null;destinationDescription="A new corner of the world is waiting to be explored.";if(!currentDestination)return;try{const r=await fetch("https://en.wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(currentDestination.destination));if(!r.ok)throw Error();const d=await r.json();destinationPhotoUrl=d.thumbnail?.source||d.originalimage?.source||null;destinationDescription=d.extract||destinationDescription;document.getElementById("destinationDescription").textContent=destinationDescription;if(destinationPhotoUrl){const img=document.getElementById("homePhoto");img.src=destinationPhotoUrl;img.classList.remove("hidden");img.onerror=()=>img.classList.add("hidden")}}catch(e){console.warn("Destination information unavailable",e)}}
-function displayDestination(){if(!currentDestination)return;const n=currentDestination.destination;document.getElementById("headerDestination").textContent="TODAY · "+n.toUpperCase();document.getElementById("destinationName").textContent=n;document.getElementById("gameDestination").textContent="DAILY QUESTIONS · "+n.toUpperCase();document.getElementById("revealName").textContent=n.toUpperCase()}
-async function loadDailyDestination(){currentDestination=await loadDestination(getDublinGameDate());displayDestination();await loadDestinationPhoto()}
-async function loadDailyQuestions(){const {data,error}=await supabaseClient.from("daily_questions").select("question_number,question_text").eq("game_date",getDublinGameDate()).order("question_number",{ascending:true});if(error)throw new Error("Couldn't load today's questions: "+error.message);if(!data||data.length!==5)throw new Error("Today's five questions haven't been scheduled yet.");questions=data.map(x=>x.question_text)}
-async function startGame(){if(!currentUser){msg("Please create an account or log in before starting.");document.getElementById("account").scrollIntoView({behavior:"smooth"});return}try{await loadDailyDestination();await loadDailyQuestions()}catch(e){alert(e.message);return}stopTimer();current=0;answers=[];answerResults=[];totalScore=0;discoveryPoints=0;discoveryCompleted=false;discoveryHintsUsed=0;discoveryResult=null;moving=false;awaitingContinue=false;document.getElementById("liveScore").textContent="0";playDestinationReveal()}
-function playDestinationReveal(){show("destinationReveal");const globe=document.getElementById("globe"),photo=document.getElementById("revealPhoto"),bar=document.getElementById("revealProgress");globe.style.animation="none";photo.style.animation="none";bar.style.transition="none";bar.style.width="0";void globe.offsetWidth;globe.style.animation="globeAway 4s ease-in forwards";bar.style.transition="width 4s linear";bar.style.width="100%";if(destinationPhotoUrl){photo.src=destinationPhotoUrl;photo.style.animation="arrive 1.2s ease 2.8s forwards"}else photo.style.opacity="0";document.getElementById("revealStatus").textContent="DISCOVERING "+currentDestination.destination.toUpperCase()+"…";document.getElementById("skipReveal").classList.remove("hidden");document.getElementById("continueReveal").classList.add("hidden");revealTimeout=setTimeout(finishReveal,4000)}
-function finishReveal(){clearTimeout(revealTimeout);document.getElementById("revealStatus").textContent="YOU HAVE ARRIVED · "+currentDestination.destination.toUpperCase();document.getElementById("skipReveal").classList.add("hidden");document.getElementById("continueReveal").classList.remove("hidden");document.getElementById("globe").style.opacity="0";if(destinationPhotoUrl){const p=document.getElementById("revealPhoto");p.style.animation="none";p.style.opacity=".9"}}
-async function loadDailyDiscovery(){const date=getDublinGameDate();const {data,error}=await supabaseClient.from("daily_discoveries").select("game_date,destination,challenge_type,title,prompt,content,hints,image_url").eq("game_date",date).eq("published",true).maybeSingle();if(error)throw new Error("Couldn't load today's discovery: "+error.message);dailyDiscovery=data||null;discoveryHints=Array.isArray(dailyDiscovery?.hints)?dailyDiscovery.hints:[];const {data:prev,error:pe}=await supabaseClient.from("daily_discovery_results").select("points,is_correct,hints_used,submitted_answer").eq("user_id",currentUser.id).eq("game_date",date).maybeSingle();if(pe)throw new Error("Couldn't check discovery history: "+pe.message);discoveryResult=prev||null;discoveryCompleted=!!prev;discoveryPoints=Number(prev?.points)||0;await loadDiscoveryStreak()}
-async function loadDiscoveryStreak(){try{const {data,error}=await supabaseClient.from("daily_discovery_results").select("game_date").eq("user_id",currentUser.id).order("game_date",{ascending:false}).limit(60);if(error)throw error;const dates=new Set((data||[]).map(x=>x.game_date));let cursor=dates.has(getDublinGameDate())?getDublinGameDate():dateOffset(-1),n=0;while(dates.has(cursor)){n++;const p=cursor.split("-").map(Number);cursor=new Date(Date.UTC(p[0],p[1]-1,p[2]-1)).toISOString().slice(0,10)}discoveryStreak=n;document.getElementById("discoveryStreak").textContent=n}catch(e){console.warn(e)}}
-async function openDiscovery(){try{await loadDailyDiscovery()}catch(e){alert(e.message);startMainQuiz();return}show("discovery");["discoveryUnavailable","discoveryAlreadyDone","discoveryChallenge","discoveryOutcome"].forEach(x=>document.getElementById(x).classList.add("hidden"));if(!dailyDiscovery){document.getElementById("discoveryUnavailable").classList.remove("hidden");return}if(discoveryCompleted){document.getElementById("previousDiscoveryPoints").textContent=discoveryPoints+" POINTS";document.getElementById("discoveryAlreadyDone").classList.remove("hidden");return}renderDiscovery()}
-function renderDiscovery(){document.getElementById("discoveryTitle").textContent=dailyDiscovery.title||"Today's hidden discovery";document.getElementById("discoveryPrompt").textContent=dailyDiscovery.prompt||"Can you solve today's discovery?";const img=document.getElementById("discoveryImage");if(dailyDiscovery.image_url){img.src=dailyDiscovery.image_url;img.classList.remove("hidden");img.onerror=()=>img.classList.add("hidden")}else img.classList.add("hidden");discoveryHintsUsed=0;["hintOne","hintTwo"].forEach(x=>document.getElementById(x).classList.add("hidden"));document.getElementById("hintOneButton").disabled=false;document.getElementById("hintTwoButton").disabled=true;document.getElementById("availableDiscoveryPoints").textContent="100";document.getElementById("discoveryAnswer").value="";document.getElementById("hintsArea").classList.toggle("hidden",!discoveryHints.length);document.getElementById("discoveryChallenge").classList.remove("hidden")}
-function revealHint(n){if(n===1&&discoveryHintsUsed===0){discoveryHintsUsed=1;document.getElementById("hintOne").textContent="HINT 1 · "+(discoveryHints[0]||"Think carefully about the destination.");document.getElementById("hintOne").classList.remove("hidden");document.getElementById("hintOneButton").disabled=true;document.getElementById("hintTwoButton").disabled=false;document.getElementById("availableDiscoveryPoints").textContent="75"}else if(n===2&&discoveryHintsUsed===1){discoveryHintsUsed=2;document.getElementById("hintTwo").textContent="HINT 2 · "+(discoveryHints[1]||"You're getting closer.");document.getElementById("hintTwo").classList.remove("hidden");document.getElementById("hintTwoButton").disabled=true;document.getElementById("availableDiscoveryPoints").textContent="50"}}
-async function submitDiscovery(){if(!dailyDiscovery||discoveryCompleted)return;const answer=document.getElementById("discoveryAnswer").value.trim();if(!answer){alert("Enter your answer first.");return}const b=document.getElementById("submitDiscoveryButton");b.disabled=true;b.textContent="CHECKING…";try{const {data,error}=await supabaseClient.rpc("submit_daily_discovery",{p_game_date:getDublinGameDate(),p_answer:answer,p_hints_used:discoveryHintsUsed});if(error)throw error;const r=Array.isArray(data)?data[0]:data;if(!r)throw Error("No discovery result was returned.");discoveryCompleted=true;discoveryPoints=Number(r.points)||0;discoveryResult=r;showDiscoveryOutcome(r)}catch(e){alert("Couldn't submit your discovery: "+e.message);b.disabled=false;b.textContent="SUBMIT DISCOVERY →"}}
-function showDiscoveryOutcome(r){document.getElementById("discoveryChallenge").classList.add("hidden");document.getElementById("discoveryAlreadyDone").classList.add("hidden");document.getElementById("discoveryOutcomeTitle").textContent=r.is_correct?"You uncovered the discovery!":"Discovery revealed.";document.getElementById("discoveryEarnedPoints").textContent=(Number(r.points)>0?"+":"")+Number(r.points)+" POINTS";document.getElementById("discoveryOutcomeText").textContent=r.is_correct?"Correct! Your bonus points have been earned.":"Not quite this time. Here's the answer.";document.getElementById("discoveryCorrectAnswer").textContent=r.correct_answer||"Answer unavailable";document.getElementById("discoveryExplanation").textContent=r.explanation||"";document.getElementById("discoveryOutcome").classList.remove("hidden");loadDiscoveryStreak()}
-function startMainQuiz(){stopTimer();current=0;answers=[];answerResults=[];totalScore=0;moving=false;awaitingContinue=false;document.getElementById("liveScore").textContent=discoveryPoints.toLocaleString("en-IE");show("game");renderQuestion()}
-function startTimer(){stopTimer();secondsLeft=30;updateTimer();timerInterval=setInterval(()=>{secondsLeft--;updateTimer();if(secondsLeft<=0){stopTimer();submitAnswer("No answer")}},1000)}
-function stopTimer(){if(timerInterval){clearInterval(timerInterval);timerInterval=null}}
-function updateTimer(){document.getElementById("timerNumber").textContent=secondsLeft;document.getElementById("timerFill").style.width=(secondsLeft/30*100)+"%";document.getElementById("timerFill").style.background=secondsLeft<=10?"var(--red)":"var(--gold)"}
-function renderQuestion(){document.getElementById("counter").textContent="QUESTION 0"+(current+1)+" / 05";document.getElementById("question").textContent=questions[current];document.getElementById("answer").value="";document.getElementById("progress").innerHTML=questions.map((_,i)=>`<i class="${i<=current?"done":""}"></i>`).join("");document.getElementById("next").textContent=current===4?"REVEAL FINAL ANSWER →":"REVEAL MY ANSWER →";document.getElementById("rarityReveal").classList.add("hidden");document.getElementById("next").classList.remove("hidden");document.getElementById("answer").classList.remove("hidden");startTimer()}
-function normaliseAnswer(v){return String(v).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/&/g," and ").replace(/[^a-z0-9\s]/g," ").replace(/\s+/g," ").trim()}
-function editDistance(a,b){const dp=Array.from({length:a.length+1},()=>[]);for(let i=0;i<=a.length;i++)dp[i][0]=i;for(let j=0;j<=b.length;j++)dp[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)dp[i][j]=Math.min(dp[i-1][j]+1,dp[i][j-1]+1,dp[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return dp[a.length][b.length]}
-async function checkAnswerRarity(value){if(value==="No answer")return null;const {data,error}=await supabaseClient.from("answer_bank").select("accepted_answer,rarity,points").eq("question_number",current+1).eq("game_date",getDublinGameDate());if(error)throw new Error("Couldn't check answer rarity: "+error.message);if(!data?.length)return null;const submitted=normaliseAnswer(value);if(!submitted)return null;
- // Each accepted_answer can contain alternative spellings separated by |, ; or a newline.
- const candidates=[];data.forEach(row=>String(row.accepted_answer||"").split(/[|;\n]+/).forEach(alias=>{const accepted=normaliseAnswer(alias);if(accepted)candidates.push({...row,accepted})}));
- const exact=candidates.find(x=>x.accepted===submitted);if(exact)return exact;
- const matches=candidates.map(x=>({...x,distance:editDistance(submitted,x.accepted)})).filter(x=>{const max=submitted.length<=5?1:2;return x.distance<=max&&x.distance/Math.max(submitted.length,x.accepted.length)<=.2});if(!matches.length)return null;matches.sort((a,b)=>a.distance-b.distance);if(matches.length>1&&matches[0].distance===matches[1].distance&&matches[0].points!==matches[1].points)return null;return matches[0]}
-async function nextQuestion(){if(moving||awaitingContinue)return;const v=document.getElementById("answer").value.trim();if(!v){alert("Please enter an answer first.");return}await submitAnswer(v)}
-async function submitAnswer(value){if(moving||awaitingContinue)return;moving=true;stopTimer();try{const r=await checkAnswerRarity(value),rarity=r?.rarity||"Uncharted",points=Number(r?.points)||0;answers[current]=value;answerResults[current]={rarity,points};totalScore+=points;document.getElementById("liveScore").textContent=(totalScore+discoveryPoints).toLocaleString("en-IE");const colours={Common:"#aab6c0",Uncommon:"#73c7a2",Rare:"#77b7d4",Epic:"#b18be0",Legendary:"#e6b45e",Mythical:"#e58ab4",Uncharted:"#aab6c0"};document.getElementById("rarityName").textContent=rarity;document.getElementById("rarityName").style.color=colours[rarity]||colours.Uncharted;document.getElementById("rarityPoints").textContent="+"+points.toLocaleString("en-IE")+" POINTS";document.getElementById("rarityMessage").textContent=({Common:"A familiar answer. Keep going.",Uncommon:"Not everyone thought of that.",Rare:"An unusual discovery.",Epic:"A seriously unusual answer.",Legendary:"An exceptional discovery.",Mythical:"Incredible. A truly rare answer.",Uncharted:"This answer isn't currently listed in today's answer bank."})[rarity]||"Keep going.";document.getElementById("rarityReveal").style.borderColor=colours[rarity]||colours.Uncharted;document.getElementById("continueQuiz").textContent=current===4?"FINISH DAILY CHALLENGE →":"CONTINUE →";document.getElementById("rarityReveal").classList.remove("hidden");document.getElementById("next").classList.add("hidden");document.getElementById("answer").classList.add("hidden");awaitingContinue=true}catch(e){alert(e.message);startTimer()}finally{moving=false}}
-async function continueAfterReveal(){if(moving||!awaitingContinue)return;moving=true;awaitingContinue=false;document.getElementById("rarityReveal").classList.add("hidden");if(current===4){await saveAnswers();return}current++;moving=false;renderQuestion()}
-async function saveAnswers(){const b=document.getElementById("continueQuiz");b.disabled=true;try{const date=getDublinGameDate(),rows=answers.map((answer,i)=>({user_id:currentUser.id,game_date:date,question_number:i+1,answer}));const {error}=await supabaseClient.from("answers").upsert(rows,{onConflict:"user_id,game_date,question_number"});if(error)throw error;const {data:p,error:pe}=await supabaseClient.from("profiles").select("username").eq("id",currentUser.id).maybeSingle();if(pe)throw pe;const username=p?.username||currentUser.user_metadata?.username||currentUser.email;const {error:se}=await supabaseClient.from("leaderboard_scores").upsert({user_id:currentUser.id,username,game_date:date,score:totalScore+discoveryPoints},{onConflict:"user_id,game_date"});if(se)throw se;await showResults()}catch(e){alert("Couldn't save your result: "+e.message)}finally{b.disabled=false;moving=false}}
-async function showResults(){stopTimer();show("results");document.getElementById("mainQuizScore").textContent=totalScore.toLocaleString("en-IE");document.getElementById("finalDiscoveryScore").textContent=discoveryPoints.toLocaleString("en-IE");document.getElementById("finalScore").textContent=(totalScore+discoveryPoints).toLocaleString("en-IE");document.getElementById("answers").innerHTML=answers.map((a,i)=>`<div class="answer-result"><div class="q">QUESTION 0${i+1}</div><div class="a"></div><div class="r"></div></div>`).join("");document.querySelectorAll("#answers .answer-result").forEach((el,i)=>{el.querySelector(".a").textContent=answers[i];el.querySelector(".r").textContent=answerResults[i].rarity+" · "+answerResults[i].points+" points"});try{nextDestination=await loadDestination(dateOffset(1));document.getElementById("nextDestination").textContent=(nextDestination.flag||"")+" "+nextDestination.destination}catch(e){document.getElementById("nextDestination").textContent="Tomorrow's destination is being prepared."}}
-function openLeaderboard(){if(!currentUser){alert("Please log in to view the leaderboard.");document.getElementById("account").scrollIntoView({behavior:"smooth"});return}show("leaderboard");changeLeaderboard("today")}
-function changeLeaderboard(mode){["today","monthly","all"].forEach(x=>document.getElementById("tab"+x[0].toUpperCase()+x.slice(1)).classList.toggle("active",mode===x));loadLeaderboard(mode)}
-async function loadLeaderboard(mode){const list=document.getElementById("leaderboardList"),period=document.getElementById("leaderboardPeriod");list.innerHTML='<div class="empty">Loading rankings…</div>';const today=getDublinGameDate(),month=today.slice(0,7);let q=supabaseClient.from("leaderboard_scores").select("user_id,username,game_date,score");if(mode==="today"){period.textContent="TODAY'S RANKINGS";q=q.eq("game_date",today)}else if(mode==="monthly"){period.textContent="THIS MONTH'S RANKINGS";q=q.gte("game_date",month+"-01").lte("game_date",today)}else period.textContent="ALL-TIME RANKINGS";let {data,error}=await q;if(error){list.textContent="Could not load leaderboard: "+error.message;return}if(mode==="today")data.sort((a,b)=>Number(b.score)-Number(a.score));else{const t={};data.forEach(r=>{if(!t[r.user_id])t[r.user_id]={user_id:r.user_id,username:r.username,score:0,games:0};t[r.user_id].score+=Number(r.score)||0;t[r.user_id].games++});data=Object.values(t).sort((a,b)=>b.score-a.score)}if(!data.length){list.innerHTML='<div class="empty">No completed challenges yet.<br><br>Be the first to claim the top spot.</div>';return}list.innerHTML=data.slice(0,100).map((p,i)=>`<div class="leader-row"><div class="rank">${["🥇","🥈","🥉"][i]||i+1}</div><div class="player"><b>${escapeHTML(p.username||"Player")}</b><small>${mode==="today"?"Today's challenge":p.games+" completed challenges"}</small></div><div class="leader-score">${Number(p.score).toLocaleString("en-IE")} pts</div></div>`).join("")}
-function escapeHTML(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-document.getElementById("answer").addEventListener("keydown",e=>{if(e.key==="Enter")nextQuestion()});document.getElementById("discoveryAnswer").addEventListener("keydown",e=>{if(e.key==="Enter")submitDiscovery()});
+
+function switchAuth(mode){
+ const reg=mode==="register";
+ document.getElementById("registerForm").classList.toggle("hidden",!reg);
+ document.getElementById("loginForm").classList.toggle("hidden",reg);
+ document.getElementById("authHeading").textContent=reg?"YOUR ADVENTURE STARTS HERE":"WELCOME BACK";
+ document.getElementById("authDescription").textContent=reg?"Create an account to save your score, build a streak and compete worldwide.":"Log in to continue your daily challenge.";
+ msg("");
+}
+
+async function refreshAccount(){
+ const {data,error}=await supabaseClient.auth.getUser();
+ if(error||!data.user){
+  currentUser=null;
+  document.getElementById("loggedOut").classList.remove("hidden");
+  document.getElementById("loggedIn").classList.add("hidden");
+  return;
+ }
+ currentUser=data.user;
+ const {data:p}=await supabaseClient.from("profiles").select("username").eq("id",currentUser.id).maybeSingle();
+ document.getElementById("playerName").textContent=p?.username||currentUser.user_metadata?.username||currentUser.email;
+ document.getElementById("loggedOut").classList.add("hidden");
+ document.getElementById("loggedIn").classList.remove("hidden");
+}
+
+async function register(){
+ const username=document.getElementById("username").value.trim();
+ const email=document.getElementById("registerEmail").value.trim();
+ const password=document.getElementById("registerPassword").value;
+ if(!username||!email||password.length<8){msg("Enter a username, valid email and password of at least 8 characters.");return}
+ const {data,error}=await supabaseClient.auth.signUp({email,password,options:{data:{username}}});
+ if(error){msg(error.message);return}
+ if(data.session){await refreshAccount();msg("Your account is ready. Welcome!")}
+ else msg("Account created. Check your email to confirm, then log in.");
+}
+
+async function login(){
+ const email=document.getElementById("loginEmail").value.trim();
+ const password=document.getElementById("loginPassword").value;
+ const {error}=await supabaseClient.auth.signInWithPassword({email,password});
+ if(error){msg(error.message);return}
+ await refreshAccount();
+ msg("You're successfully logged in.");
+}
+
+async function logout(){
+ stopTimer();
+ const {error}=await supabaseClient.auth.signOut();
+ if(error){msg(error.message);return}
+ await refreshAccount();
+ goHome();
+}
+
+function show(id){
+ ["welcome","destinationReveal","discovery","game","results","leaderboard"].forEach(x=>document.getElementById(x).classList.add("hidden"));
+ document.getElementById(id).classList.remove("hidden");
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function goHome(){
+ stopTimer();
+ clearTimeout(revealTimeout);
+ moving=false;
+ awaitingContinue=false;
+ show("welcome");
+}
+
+function getDublinGameDate(){
+ const p=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Dublin",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());
+ return p.find(x=>x.type==="year").value+"-"+p.find(x=>x.type==="month").value+"-"+p.find(x=>x.type==="day").value;
+}
+
+function dateOffset(n){
+ const p=getDublinGameDate().split("-").map(Number);
+ return new Date(Date.UTC(p[0],p[1]-1,p[2]+n)).toISOString().slice(0,10);
+}
+
+async function loadDestination(date){
+ const {data,error}=await supabaseClient.from("daily_destinations").select("destination,flag").eq("game_date",date).maybeSingle();
+ if(error)throw new Error("Couldn't load destination: "+error.message);
+ if(!data)throw new Error("No destination scheduled for "+date);
+ return data;
+}
+
+/* LOAD DESTINATION INFORMATION AND PREPARE FACTS */
+async function loadDestinationPhoto(){
+ destinationPhotoUrl=null;
+ destinationDescription="A new corner of the world is waiting to be explored.";
+ destinationFacts=[];
+ destinationFactIndex=-1;
+
+ document.getElementById("destinationFact").textContent="Tap DISCOVER to reveal a fascinating fact about today's destination.";
+ document.getElementById("destinationFact").classList.add("fact-placeholder");
+ document.getElementById("discoverFactButton").textContent="DISCOVER ✦";
+ document.getElementById("factCounter").textContent="YOUR DAILY DISCOVERY";
+
+ if(!currentDestination)return;
+
+ try{
+  const url="https://en.wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(currentDestination.destination);
+  const response=await fetch(url);
+  if(!response.ok)throw new Error("Wikipedia summary unavailable");
+
+  const data=await response.json();
+
+  destinationPhotoUrl=data.thumbnail?.source||data.originalimage?.source||null;
+  destinationDescription=data.extract||destinationDescription;
+
+  /*
+    The Wikipedia summary is split into individual sentences.
+    Each sentence can be revealed separately using the fact button.
+  */
+  destinationFacts=destinationDescription
+   .replace(/\s+/g," ")
+   .split(/(?<=[.!?])\s+/)
+   .map(x=>x.trim())
+   .filter(x=>x.length>35);
+
+  if(!destinationFacts.length&&destinationDescription.length>20){
+   destinationFacts=[destinationDescription];
+  }
+
+  if(!destinationFacts.length){
+   document.getElementById("destinationFact").textContent="Explore today's destination and discover something new.";
+  }
+
+ }catch(e){
+  console.warn("Destination information unavailable",e);
+  document.getElementById("destinationFact").textContent="Discover today's destination and uncover something new.";
+  destinationFacts=[];
+ }
+}
+
+/* REVEAL THE NEXT FACT */
+function revealAnotherFact(){
+ const fact=document.getElementById("destinationFact");
+ const button=document.getElementById("discoverFactButton");
+ const counter=document.getElementById("factCounter");
+
+ if(!destinationFacts.length){
+  fact.textContent="Today's facts are not available right now. You can still explore the destination and play the daily quiz.";
+  fact.classList.remove("fact-placeholder");
+  button.textContent="FACTS UNAVAILABLE";
+  button.disabled=true;
+  return;
+ }
+
+ destinationFactIndex++;
+
+ if(destinationFactIndex>=destinationFacts.length){
+  destinationFactIndex=0;
+ }
+
+ fact.style.opacity="0";
+ fact.style.transform="translateY(5px)";
+
+ setTimeout(()=>{
+  fact.textContent=destinationFacts[destinationFactIndex];
+  fact.classList.remove("fact-placeholder");
+  fact.style.transition="opacity .3s ease, transform .3s ease";
+  fact.style.opacity="1";
+  fact.style.transform="translateY(0)";
+ },150);
+
+ button.textContent="REVEAL ANOTHER FACT →";
+ counter.textContent="FACT "+(destinationFactIndex+1)+" OF "+destinationFacts.length;
+}
+
+function displayDestination(){
+ if(!currentDestination)return;
+ const n=currentDestination.destination;
+ document.getElementById("headerDestination").textContent="TODAY · "+n.toUpperCase();
+ document.getElementById("destinationName").textContent=n;
+ document.getElementById("destinationFlag").textContent=currentDestination.flag||"🌍";
+ document.getElementById("gameDestination").textContent="DAILY QUESTIONS · "+n.toUpperCase();
+ document.getElementById("revealName").textContent=n.toUpperCase();
+}
+
+async function loadDailyDestination(){
+ currentDestination=await loadDestination(getDublinGameDate());
+ displayDestination();
+ await loadDestinationPhoto();
+}
+
+async function loadDailyQuestions(){
+ const {data,error}=await supabaseClient.from("daily_questions").select("question_number,question_text").eq("game_date",getDublinGameDate()).order("question_number",{ascending:true});
+ if(error)throw new Error("Couldn't load today's questions: "+error.message);
+ if(!data||data.length!==5)throw new Error("Today's five questions haven't been scheduled yet.");
+ questions=data.map(x=>x.question_text);
+}
+
+async function startGame(){
+ if(!currentUser){
+  msg("Please create an account or log in before starting.");
+  document.getElementById("account").scrollIntoView({behavior:"smooth"});
+  return;
+ }
+ try{
+  await loadDailyDestination();
+  await loadDailyQuestions();
+ }catch(e){
+  alert(e.message);
+  return;
+ }
+ stopTimer();
+ current=0;
+ answers=[];
+ answerResults=[];
+ totalScore=0;
+ discoveryPoints=0;
+ discoveryCompleted=false;
+ discoveryHintsUsed=0;
+ discoveryResult=null;
+ moving=false;
+ awaitingContinue=false;
+ document.getElementById("liveScore").textContent="0";
+ playDestinationReveal();
+}
+
+function playDestinationReveal(){
+ show("destinationReveal");
+ const globe=document.getElementById("globe");
+ const photo=document.getElementById("revealPhoto");
+ const bar=document.getElementById("revealProgress");
+ globe.style.animation="none";
+ photo.style.animation="none";
+ bar.style.transition="none";
+ bar.style.width="0";
+ void globe.offsetWidth;
+ globe.style.animation="globeAway 4s ease-in forwards";
+ bar.style.transition="width 4s linear";
+ bar.style.width="100%";
+ if(destinationPhotoUrl){
+  photo.src=destinationPhotoUrl;
+  photo.style.animation="arrive 1.2s ease 2.8s forwards";
+ }else{
+  photo.style.opacity="0";
+ }
+ document.getElementById("revealStatus").textContent="DISCOVERING "+currentDestination.destination.toUpperCase()+"…";
+ document.getElementById("skipReveal").classList.remove("hidden");
+ document.getElementById("continueReveal").classList.add("hidden");
+ revealTimeout=setTimeout(finishReveal,4000);
+}
+
+function finishReveal(){
+ clearTimeout(revealTimeout);
+ document.getElementById("revealStatus").textContent="YOU HAVE ARRIVED · "+currentDestination.destination.toUpperCase();
+ document.getElementById("skipReveal").classList.add("hidden");
+ document.getElementById("continueReveal").classList.remove("hidden");
+ document.getElementById("globe").style.opacity="0";
+ if(destinationPhotoUrl){
+  const p=document.getElementById("revealPhoto");
+  p.style.animation="none";
+  p.style.opacity=".9";
+ }
+}
+
+async function loadDailyDiscovery(){
+ const date=getDublinGameDate();
+ const {data,error}=await supabaseClient.from("daily_discoveries").select("game_date,destination,challenge_type,title,prompt,content,hints,image_url").eq("game_date",date).eq("published",true).maybeSingle();
+ if(error)throw new Error("Couldn't load today's discovery: "+error.message);
+ dailyDiscovery=data||null;
+ discoveryHints=Array.isArray(dailyDiscovery?.hints)?dailyDiscovery.hints:[];
+ const {data:prev,error:pe}=await supabaseClient.from("daily_discovery_results").select("points,is_correct,hints_used,submitted_answer").eq("user_id",currentUser.id).eq("game_date",date).maybeSingle();
+ if(pe)throw new Error("Couldn't check discovery history: "+pe.message);
+ discoveryResult=prev||null;
+ discoveryCompleted=!!prev;
+ discoveryPoints=Number(prev?.points)||0;
+ await loadDiscoveryStreak();
+}
+
+async function loadDiscoveryStreak(){
+ try{
+  const {data,error}=await supabaseClient.from("daily_discovery_results").select("game_date").eq("user_id",currentUser.id).order("game_date",{ascending:false}).limit(60);
+  if(error)throw error;
+  const dates=new Set((data||[]).map(x=>x.game_date));
+  let cursor=dates.has(getDublinGameDate())?getDublinGameDate():dateOffset(-1),n=0;
+  while(dates.has(cursor)){
+   n++;
+   const p=cursor.split("-").map(Number);
+   cursor=new Date(Date.UTC(p[0],p[1]-1,p[2]-1)).toISOString().slice(0,10);
+  }
+  discoveryStreak=n;
+  document.getElementById("discoveryStreak").textContent=n;
+ }catch(e){console.warn(e)}
+}
+
+async function openDiscovery(){
+ try{await loadDailyDiscovery()}
+ catch(e){alert(e.message);startMainQuiz();return}
+ show("discovery");
+ ["discoveryUnavailable","discoveryAlreadyDone","discoveryChallenge","discoveryOutcome"].forEach(x=>document.getElementById(x).classList.add("hidden"));
+ if(!dailyDiscovery){
+  document.getElementById("discoveryUnavailable").classList.remove("hidden");
+  return;
+ }
+ if(discoveryCompleted){
+  document.getElementById("previousDiscoveryPoints").textContent=discoveryPoints+" POINTS";
+  document.getElementById("discoveryAlreadyDone").classList.remove("hidden");
+  return;
+ }
+ renderDiscovery();
+}
+
+function renderDiscovery(){
+ document.getElementById("discoveryTitle").textContent=dailyDiscovery.title||"Today's hidden discovery";
+ document.getElementById("discoveryPrompt").textContent=dailyDiscovery.prompt||"Can you solve today's discovery?";
+ const img=document.getElementById("discoveryImage");
+ if(dailyDiscovery.image_url){
+  img.src=dailyDiscovery.image_url;
+  img.classList.remove("hidden");
+  img.onerror=()=>img.classList.add("hidden");
+ }else{
+  img.classList.add("hidden");
+ }
+ discoveryHintsUsed=0;
+ ["hintOne","hintTwo"].forEach(x=>document.getElementById(x).classList.add("hidden"));
+ document.getElementById("hintOneButton").disabled=false;
+ document.getElementById("hintTwoButton").disabled=true;
+ document.getElementById("availableDiscoveryPoints").textContent="100";
+ document.getElementById("discoveryAnswer").value="";
+ document.getElementById("hintsArea").classList.toggle("hidden",!discoveryHints.length);
+ document.getElementById("discoveryChallenge").classList.remove("hidden");
+}
+
+function revealHint(n){
+ if(n===1&&discoveryHintsUsed===0){
+  discoveryHintsUsed=1;
+  document.getElementById("hintOne").textContent="HINT 1 · "+(discoveryHints[0]||"Think carefully about the destination.");
+  document.getElementById("hintOne").classList.remove("hidden");
+  document.getElementById("hintOneButton").disabled=true;
+  document.getElementById("hintTwoButton").disabled=false;
+  document.getElementById("availableDiscoveryPoints").textContent="75";
+ }else if(n===2&&discoveryHintsUsed===1){
+  discoveryHintsUsed=2;
+  document.getElementById("hintTwo").textContent="HINT 2 · "+(discoveryHints[1]||"You're getting closer.");
+  document.getElementById("hintTwo").classList.remove("hidden");
+  document.getElementById("hintTwoButton").disabled=true;
+  document.getElementById("availableDiscoveryPoints").textContent="50";
+ }
+}
+
+async function submitDiscovery(){
+ if(!dailyDiscovery||discoveryCompleted)return;
+ const answer=document.getElementById("discoveryAnswer").value.trim();
+ if(!answer){alert("Enter your answer first.");return}
+ const b=document.getElementById("submitDiscoveryButton");
+ b.disabled=true;
+ b.textContent="CHECKING…";
+ try{
+  const {data,error}=await supabaseClient.rpc("submit_daily_discovery",{p_game_date:getDublinGameDate(),p_answer:answer,p_hints_used:discoveryHintsUsed});
+  if(error)throw error;
+  const r=Array.isArray(data)?data[0]:data;
+  if(!r)throw Error("No discovery result was returned.");
+  discoveryCompleted=true;
+  discoveryPoints=Number(r.points)||0;
+  discoveryResult=r;
+  showDiscoveryOutcome(r);
+ }catch(e){
+  alert("Couldn't submit your discovery: "+e.message);
+  b.disabled=false;
+  b.textContent="SUBMIT DISCOVERY →";
+ }
+}
+
+function showDiscoveryOutcome(r){
+ document.getElementById("discoveryChallenge").classList.add("hidden");
+ document.getElementById("discoveryAlreadyDone").classList.add("hidden");
+ document.getElementById("discoveryOutcomeTitle").textContent=r.is_correct?"You uncovered the discovery!":"Discovery revealed.";
+ document.getElementById("discoveryEarnedPoints").textContent=(Number(r.points)>0?"+":"")+Number(r.points)+" POINTS";
+ document.getElementById("discoveryOutcomeText").textContent=r.is_correct?"Correct! Your bonus points have been earned.":"Not quite this time. Here's the answer.";
+ document.getElementById("discoveryCorrectAnswer").textContent=r.correct_answer||"Answer unavailable";
+ document.getElementById("discoveryExplanation").textContent=r.explanation||"";
+ document.getElementById("discoveryOutcome").classList.remove("hidden");
+ loadDiscoveryStreak();
+}
+
+function startMainQuiz(){
+ stopTimer();
+ current=0;
+ answers=[];
+ answerResults=[];
+ totalScore=0;
+ moving=false;
+ awaitingContinue=false;
+ document.getElementById("liveScore").textContent=discoveryPoints.toLocaleString("en-IE");
+ show("game");
+ renderQuestion();
+}
+
+function startTimer(){
+ stopTimer();
+ secondsLeft=30;
+ updateTimer();
+ timerInterval=setInterval(()=>{
+  secondsLeft--;
+  updateTimer();
+  if(secondsLeft<=0){
+   stopTimer();
+   submitAnswer("No answer");
+  }
+ },1000);
+}
+
+function stopTimer(){
+ if(timerInterval){
+  clearInterval(timerInterval);
+  timerInterval=null;
+ }
+}
+
+function updateTimer(){
+ document.getElementById("timerNumber").textContent=secondsLeft;
+ document.getElementById("timerFill").style.width=(secondsLeft/30*100)+"%";
+ document.getElementById("timerFill").style.background=secondsLeft<=10?"var(--red)":"var(--gold)";
+}
+
+function renderQuestion(){
+ document.getElementById("counter").textContent="QUESTION 0"+(current+1)+" / 05";
+ document.getElementById("question").textContent=questions[current];
+ document.getElementById("answer").value="";
+ document.getElementById("progress").innerHTML=questions.map((_,i)=>`<i class="${i<=current?"done":""}"></i>`).join("");
+ document.getElementById("next").textContent=current===4?"REVEAL FINAL ANSWER →":"REVEAL MY ANSWER →";
+ document.getElementById("rarityReveal").classList.add("hidden");
+ document.getElementById("next").classList.remove("hidden");
+ document.getElementById("answer").classList.remove("hidden");
+ startTimer();
+}
+
+function normaliseAnswer(v){
+ return String(v).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/&/g," and ").replace(/[^a-z0-9\s]/g," ").replace(/\s+/g," ").trim();
+}
+
+function editDistance(a,b){
+ const dp=Array.from({length:a.length+1},()=>[]);
+ for(let i=0;i<=a.length;i++)dp[i][0]=i;
+ for(let j=0;j<=b.length;j++)dp[0][j]=j;
+ for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)dp[i][j]=Math.min(dp[i-1][j]+1,dp[i][j-1]+1,dp[i-1][j-1]+(a[i-1]===b[j-1]?0:1));
+ return dp[a.length][b.length];
+}
+
+async function checkAnswerRarity(value){
+ if(value==="No answer")return null;
+ const {data,error}=await supabaseClient.from("answer_bank").select("accepted_answer,rarity,points").eq("question_number",current+1).eq("game_date",getDublinGameDate());
+ if(error)throw new Error("Couldn't check answer rarity: "+error.message);
+ if(!data?.length)return null;
+ const submitted=normaliseAnswer(value);
+ if(!submitted)return null;
+ const candidates=[];
+ data.forEach(row=>String(row.accepted_answer||"").split(/[|;\n]+/).forEach(alias=>{
+  const accepted=normaliseAnswer(alias);
+  if(accepted)candidates.push({...row,accepted});
+ }));
+ const exact=candidates.find(x=>x.accepted===submitted);
+ if(exact)return exact;
+ const matches=candidates.map(x=>({...x,distance:editDistance(submitted,x.accepted)})).filter(x=>{
+  const max=submitted.length<=5?1:2;
+  return x.distance<=max&&x.distance/Math.max(submitted.length,x.accepted.length)<=.2;
+ });
+ if(!matches.length)return null;
+ matches.sort((a,b)=>a.distance-b.distance);
+ if(matches.length>1&&matches[0].distance===matches[1].distance&&matches[0].points!==matches[1].points)return null;
+ return matches[0];
+}
+
+async function nextQuestion(){
+ if(moving||awaitingContinue)return;
+ const v=document.getElementById("answer").value.trim();
+ if(!v){alert("Please enter an answer first.");return}
+ await submitAnswer(v);
+}
+
+async function submitAnswer(value){
+ if(moving||awaitingContinue)return;
+ moving=true;
+ stopTimer();
+ try{
+  const r=await checkAnswerRarity(value);
+  const rarity=r?.rarity||"Uncharted";
+  const points=Number(r?.points)||0;
+  answers[current]=value;
+  answerResults[current]={rarity,points};
+  totalScore+=points;
+  document.getElementById("liveScore").textContent=(totalScore+discoveryPoints).toLocaleString("en-IE");
+  const colours={Common:"#aab6c0",Uncommon:"#73c7a2",Rare:"#77b7d4",Epic:"#b18be0",Legendary:"#e6b45e",Mythical:"#e58ab4",Uncharted:"#aab6c0"};
+  document.getElementById("rarityName").textContent=rarity;
+  document.getElementById("rarityName").style.color=colours[rarity]||colours.Uncharted;
+  document.getElementById("rarityPoints").textContent="+"+points.toLocaleString("en-IE")+" POINTS";
+  document.getElementById("rarityMessage").textContent=({Common:"A familiar answer. Keep going.",Uncommon:"Not everyone thought of that.",Rare:"An unusual discovery.",Epic:"A seriously unusual answer.",Legendary:"An exceptional discovery.",Mythical:"Incredible. A truly rare answer.",Uncharted:"This answer isn't currently listed in today's answer bank."})[rarity]||"Keep going.";
+  document.getElementById("rarityReveal").style.borderColor=colours[rarity]||colours.Uncharted;
+  document.getElementById("continueQuiz").textContent=current===4?"FINISH DAILY CHALLENGE →":"CONTINUE →";
+  document.getElementById("rarityReveal").classList.remove("hidden");
+  document.getElementById("next").classList.add("hidden");
+  document.getElementById("answer").classList.add("hidden");
+  awaitingContinue=true;
+ }catch(e){
+  alert(e.message);
+  startTimer();
+ }finally{
+  moving=false;
+ }
+}
+
+async function continueAfterReveal(){
+ if(moving||!awaitingContinue)return;
+ moving=true;
+ awaitingContinue=false;
+ document.getElementById("rarityReveal").classList.add("hidden");
+ if(current===4){
+  await saveAnswers();
+  return;
+ }
+ current++;
+ moving=false;
+ renderQuestion();
+}
+
+async function saveAnswers(){
+ const b=document.getElementById("continueQuiz");
+ b.disabled=true;
+ try{
+  const date=getDublinGameDate();
+  const rows=answers.map((answer,i)=>({user_id:currentUser.id,game_date:date,question_number:i+1,answer}));
+  const {error}=await supabaseClient.from("answers").upsert(rows,{onConflict:"user_id,game_date,question_number"});
+  if(error)throw error;
+  const {data:p,error:pe}=await supabaseClient.from("profiles").select("username").eq("id",currentUser.id).maybeSingle();
+  if(pe)throw pe;
+  const username=p?.username||currentUser.user_metadata?.username||currentUser.email;
+  const {error:se}=await supabaseClient.from("leaderboard_scores").upsert({user_id:currentUser.id,username,game_date:date,score:totalScore+discoveryPoints},{onConflict:"user_id,game_date"});
+  if(se)throw se;
+  await showResults();
+ }catch(e){
+  alert("Couldn't save your result: "+e.message);
+ }finally{
+  b.disabled=false;
+  moving=false;
+ }
+}
+
+async function showResults(){
+ stopTimer();
+ show("results");
+ document.getElementById("mainQuizScore").textContent=totalScore.toLocaleString("en-IE");
+ document.getElementById("finalDiscoveryScore").textContent=discoveryPoints.toLocaleString("en-IE");
+ document.getElementById("finalScore").textContent=(totalScore+discoveryPoints).toLocaleString("en-IE");
+ document.getElementById("answers").innerHTML=answers.map((a,i)=>`<div class="answer-result"><div class="q">QUESTION 0${i+1}</div><div class="a"></div><div class="r"></div></div>`).join("");
+ document.querySelectorAll("#answers .answer-result").forEach((el,i)=>{
+  el.querySelector(".a").textContent=answers[i];
+  el.querySelector(".r").textContent=answerResults[i].rarity+" · "+answerResults[i].points+" points";
+ });
+ try{
+  nextDestination=await loadDestination(dateOffset(1));
+  document.getElementById("nextDestination").textContent=(nextDestination.flag||"")+" "+nextDestination.destination;
+ }catch(e){
+  document.getElementById("nextDestination").textContent="Tomorrow's destination is being prepared.";
+ }
+}
+
+function openLeaderboard(){
+ if(!currentUser){
+  alert("Please log in to view the leaderboard.");
+  document.getElementById("account").scrollIntoView({behavior:"smooth"});
+  return;
+ }
+ show("leaderboard");
+ changeLeaderboard("today");
+}
+
+function changeLeaderboard(mode){
+ ["today","monthly","all"].forEach(x=>document.getElementById("tab"+x[0].toUpperCase()+x.slice(1)).classList.toggle("active",mode===x));
+ loadLeaderboard(mode);
+}
+
+async function loadLeaderboard(mode){
+ const list=document.getElementById("leaderboardList");
+ const period=document.getElementById("leaderboardPeriod");
+ list.innerHTML='<div class="empty">Loading rankings…</div>';
+ const today=getDublinGameDate(),month=today.slice(0,7);
+ let q=supabaseClient.from("leaderboard_scores").select("user_id,username,game_date,score");
+ if(mode==="today"){
+  period.textContent="TODAY'S RANKINGS";
+  q=q.eq("game_date",today);
+ }else if(mode==="monthly"){
+  period.textContent="THIS MONTH'S RANKINGS";
+  q=q.gte("game_date",month+"-01").lte("game_date",today);
+ }else{
+  period.textContent="ALL-TIME RANKINGS";
+ }
+ let {data,error}=await q;
+ if(error){list.textContent="Could not load leaderboard: "+error.message;return}
+ if(mode==="today"){
+  data.sort((a,b)=>Number(b.score)-Number(a.score));
+ }else{
+  const t={};
+  data.forEach(r=>{
+   if(!t[r.user_id])t[r.user_id]={user_id:r.user_id,username:r.username,score:0,games:0};
+   t[r.user_id].score+=Number(r.score)||0;
+   t[r.user_id].games++;
+  });
+  data=Object.values(t).sort((a,b)=>b.score-a.score);
+ }
+ if(!data.length){
+  list.innerHTML='<div class="empty">No completed challenges yet.<br><br>Be the first to claim the top spot.</div>';
+  return;
+ }
+ list.innerHTML=data.slice(0,100).map((p,i)=>`<div class="leader-row"><div class="rank">${["🥇","🥈","🥉"][i]||i+1}</div><div class="player"><b>${escapeHTML(p.username||"Player")}</b><small>${mode==="today"?"Today's challenge":p.games+" completed challenges"}</small></div><div class="leader-score">${Number(p.score).toLocaleString("en-IE")} pts</div></div>`).join("");
+}
+
+function escapeHTML(v){
+ return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+document.getElementById("answer").addEventListener("keydown",e=>{
+ if(e.key==="Enter")nextQuestion();
+});
+document.getElementById("discoveryAnswer").addEventListener("keydown",e=>{
+ if(e.key==="Enter")submitDiscovery();
+});
+
 supabaseClient.auth.onAuthStateChange(()=>setTimeout(refreshAccount,0));
 
-refreshAccount();loadDailyDestination().catch(e=>{console.error(e);document.getElementById("destinationName").textContent="Destination unavailable";document.getElementById("headerDestination").textContent="DESTINATION UNAVAILABLE"});
+refreshAccount();
+loadDailyDestination().catch(e=>{
+ console.error(e);
+ document.getElementById("destinationName").textContent="Destination unavailable";
+ document.getElementById("headerDestination").textContent="DESTINATION UNAVAILABLE";
+});
 </script>
 </body>
 </html>
