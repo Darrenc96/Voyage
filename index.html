@@ -55,88 +55,20 @@ p{line-height:1.7}
 .hero-kicker{display:flex;align-items:center;gap:10px;color:var(--gold2);font-size:10px;letter-spacing:2px}
 .hero-kicker:before{content:"";width:28px;height:1px;background:var(--gold)}
 
-/* NEW DESTINATION CARD */
-.destination-card{
-  min-height:500px;
-  position:relative;
-  overflow:hidden;
-  border:1px solid #426074;
-  border-radius:17px;
-  background:#071b2b;
-  display:flex;
-  flex-direction:column;
-  padding:18px;
-  gap:16px;
-}
-.destination-flag{
-  min-height:220px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-size:clamp(110px,20vw,165px);
-  line-height:1;
-  background:radial-gradient(ellipse at center,#244c60,#102b3e 75%);
-  border-radius:12px;
-}
+.destination-card{min-height:500px;position:relative;overflow:hidden;border:1px solid #426074;border-radius:17px;background:#071b2b;display:flex;flex-direction:column;padding:18px;gap:16px}
+.destination-flag{min-height:220px;display:flex;align-items:center;justify-content:center;font-size:clamp(110px,20vw,165px);line-height:1;background:radial-gradient(ellipse at center,#244c60,#102b3e 75%);border-radius:12px}
 .destination-heading{text-align:center;padding:8px 5px}
-.destination-label{
-  font-size:13px;
-  font-weight:800;
-  letter-spacing:2px;
-  color:var(--gold2);
-}
-.destination-heading h2{
-  font-size:clamp(34px,7vw,46px);
-  font-weight:850;
-  color:#fff;
-  margin:10px 0 0;
-  letter-spacing:-1px;
-}
-.fact-panel{
-  display:flex;
-  align-items:flex-start;
-  gap:17px;
-  padding:21px;
-  border:1px solid #47849b;
-  border-radius:13px;
-  background:linear-gradient(145deg,#123b50,#0b2639);
-  min-height:155px;
-}
-.fact-icon{
-  font-size:36px;
-  color:var(--gold2);
-  min-width:42px;
-  text-align:center;
-}
+.destination-label{font-size:13px;font-weight:800;letter-spacing:2px;color:var(--gold2)}
+.destination-heading h2{font-size:clamp(34px,7vw,46px);font-weight:850;color:#fff;margin:10px 0 0;letter-spacing:-1px}
+.fact-panel{display:flex;align-items:flex-start;gap:17px;padding:21px;border:1px solid #47849b;border-radius:13px;background:linear-gradient(145deg,#123b50,#0b2639);min-height:155px}
+.fact-icon{font-size:36px;color:var(--gold2);min-width:42px;text-align:center}
 .fact-content{flex:1;min-width:0}
-.fact-title{
-  color:var(--gold2);
-  font-size:17px;
-  font-weight:850;
-  margin-bottom:10px;
-  letter-spacing:.5px;
-}
-.fact-content p{
-  color:#fff;
-  font-size:17px;
-  font-weight:550;
-  line-height:1.65;
-  margin:0 0 17px;
-}
-.fact-button{
-  background:var(--gold);
-  color:#101b22;
-  border-radius:30px;
-  padding:14px 21px;
-  font-size:14px;
-  font-weight:850;
-  letter-spacing:.5px;
-  transition:.2s;
-}
+.fact-title{color:var(--gold2);font-size:17px;font-weight:850;margin-bottom:10px;letter-spacing:.5px}
+.fact-content p{color:#fff;font-size:17px;font-weight:550;line-height:1.65;margin:0 0 17px}
+.fact-button{background:var(--gold);color:#101b22;border-radius:30px;padding:14px 21px;font-size:14px;font-weight:850;letter-spacing:.5px;transition:.2s}
 .fact-button:hover{background:var(--gold2);transform:translateY(-2px)}
 .fact-counter{font-size:12px;color:#c5d5df;margin-top:10px}
 .fact-content p.fact-placeholder{color:#d4e0e5}
-
 .destination-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
 .pill{font-size:9px;letter-spacing:1px;border:1px solid #ffffff50;border-radius:30px;padding:7px 10px;color:#f4e7d0;background:#07152255}
 .feature-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0 35px}
@@ -146,20 +78,171 @@ p{line-height:1.7}
 .feature-icon{color:var(--gold);font-size:17px}
 .home-bottom{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:550px}
 .reveal-card{max-width:760px;margin:25px auto;padding:18px}
-.reveal-visual{height:350px;border-radius:12px;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 35%,#315d70,#112f43 55%,#071522)}
-.reveal-visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:arrive 1.2s ease 2.8s forwards}
-.reveal-shade{position:absolute;inset:0;background:linear-gradient(0deg,#071522d9,transparent 65%)}
-.map-grid{position:absolute;inset:0;opacity:.2;background-image:linear-gradient(#c0d8df22 1px,transparent 1px),linear-gradient(90deg,#c0d8df22 1px,transparent 1px);background-size:38px 38px}
-.globe{position:absolute;width:155px;height:155px;border-radius:50%;left:calc(50% - 77px);top:calc(50% - 90px);background:radial-gradient(circle at 33% 30%,#9dc5c9,#37758b 48%,#102d40 78%);box-shadow:0 0 60px #7bb7ca55,inset -20px -10px 30px #071522;animation:globeAway 4s ease-in forwards}
-.globe:before{content:"";position:absolute;inset:20px;background:#8fa982;clip-path:polygon(5% 22%,32% 5%,48% 20%,42% 42%,67% 47%,81% 72%,57% 91%,35% 76%,15% 65%)}
-.flight-line{position:absolute;left:23%;top:52%;width:54%;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);transform:rotate(-18deg);box-shadow:0 0 12px var(--gold)}
-.arrival-copy{position:absolute;z-index:2;bottom:23px;left:20px;right:20px;text-align:center}
-.arrival-copy span{font-size:9px;letter-spacing:2px;color:var(--gold2)}
-.arrival-copy strong{display:block;font-size:clamp(25px,5vw,39px);margin-top:7px}
-.progress-track{height:3px;background:#294557;margin:15px 0;overflow:hidden;border-radius:3px}
-.progress-track div{height:100%;width:0;background:var(--gold);transition:width 4s linear}
-@keyframes globeAway{0%{transform:scale(1)}65%{transform:scale(1.35)}100%{transform:scale(2.5);opacity:0}}
-@keyframes arrive{to{opacity:.9}}
+
+/* CINEMATIC DESTINATION REVEAL */
+.reveal-visual{
+ height:420px;
+ border-radius:12px;
+ position:relative;
+ overflow:hidden;
+ isolation:isolate;
+ background:#071522;
+}
+.reveal-photo{
+ position:absolute;
+ inset:0;
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ opacity:0;
+ transform:scale(1.13);
+ z-index:1;
+ transition:opacity 1.8s ease,transform 6s ease;
+}
+.reveal-visual.arrived .reveal-photo{
+ opacity:.88;
+ transform:scale(1);
+}
+.reveal-vignette{
+ position:absolute;
+ inset:0;
+ z-index:2;
+ background:linear-gradient(180deg,#06152225 0%,#06152205 38%,#061522d9 100%);
+ pointer-events:none;
+}
+.map-scene{
+ position:absolute;
+ inset:0;
+ z-index:3;
+ opacity:1;
+ transition:opacity 1.4s ease;
+ background:
+ radial-gradient(ellipse at 50% 48%,#16384b 0%,#0b2639 46%,#061522 100%);
+}
+.reveal-visual.arrived .map-scene{opacity:.28}
+.map-grid{
+ position:absolute;
+ inset:-20%;
+ opacity:.25;
+ background-image:
+ linear-gradient(#9bb9c522 1px,transparent 1px),
+ linear-gradient(90deg,#9bb9c522 1px,transparent 1px);
+ background-size:48px 48px;
+ transform:perspective(500px) rotateX(12deg) scale(1.15);
+}
+.map-lines{
+ position:absolute;
+ inset:0;
+ width:100%;
+ height:100%;
+ opacity:.65;
+}
+.map-lines path.coast{
+ fill:none;
+ stroke:#6e9a9c;
+ stroke-width:1.1;
+ opacity:.24;
+}
+.route-path{
+ fill:none;
+ stroke:#f0cc8c;
+ stroke-width:2;
+ stroke-linecap:round;
+ stroke-dasharray:500;
+ stroke-dashoffset:500;
+ filter:drop-shadow(0 0 5px #f0cc8c);
+}
+.reveal-visual.route-active .route-path{
+ animation:drawRoute 2.2s ease forwards;
+}
+.route-dot{
+ fill:#f0cc8c;
+ filter:drop-shadow(0 0 7px #f0cc8c);
+ opacity:0;
+}
+.reveal-visual.route-active .route-dot{animation:dotAppear .5s ease 1.8s forwards}
+.destination-pulse{
+ position:absolute;
+ width:16px;
+ height:16px;
+ left:69%;
+ top:39%;
+ z-index:4;
+ border:2px solid var(--gold2);
+ border-radius:50%;
+ opacity:0;
+ box-shadow:0 0 0 0 #f0cc8c88;
+}
+.reveal-visual.route-active .destination-pulse{
+ opacity:1;
+ animation:pulse 1.8s ease-out 2s infinite;
+}
+.map-caption{
+ position:absolute;
+ top:22px;
+ left:22px;
+ z-index:5;
+ color:#d5e1e6;
+ font-size:9px;
+ letter-spacing:2.4px;
+ opacity:.8;
+}
+.arrival-copy{
+ position:absolute;
+ z-index:6;
+ bottom:30px;
+ left:20px;
+ right:20px;
+ text-align:center;
+ opacity:0;
+ transform:translateY(15px);
+ transition:opacity 1s ease,transform 1s ease;
+}
+.reveal-visual.arrived .arrival-copy{
+ opacity:1;
+ transform:translateY(0);
+}
+.arrival-copy span{
+ display:block;
+ font-size:10px;
+ letter-spacing:3px;
+ color:var(--gold2);
+ font-weight:800;
+}
+.arrival-copy strong{
+ display:block;
+ font-size:clamp(30px,6vw,48px);
+ letter-spacing:-1.5px;
+ margin-top:9px;
+ color:#fff;
+ text-shadow:0 3px 25px #000;
+}
+.arrival-rule{
+ width:45px;
+ height:2px;
+ margin:14px auto 0;
+ background:var(--gold);
+}
+.reveal-status-line{
+ display:flex;
+ justify-content:space-between;
+ gap:12px;
+ align-items:center;
+ color:var(--muted);
+ font-size:10px;
+ letter-spacing:1.4px;
+ margin-top:15px;
+}
+.reveal-status-line span:last-child{color:var(--gold2)}
+.progress-track{height:3px;background:#294557;margin:13px 0 16px;overflow:hidden;border-radius:3px}
+.progress-track div{height:100%;width:0;background:var(--gold);transition:width 5s linear}
+@keyframes drawRoute{to{stroke-dashoffset:0}}
+@keyframes dotAppear{to{opacity:1}}
+@keyframes pulse{
+ 0%{box-shadow:0 0 0 0 #f0cc8c88}
+ 70%{box-shadow:0 0 0 18px #f0cc8c00}
+ 100%{box-shadow:0 0 0 0 #f0cc8c00}
+}
 .discovery-layout{display:grid;grid-template-columns:1fr .8fr;gap:16px;align-items:start}
 .discovery-main{padding:25px}
 .discovery-side{padding:22px}
@@ -209,36 +292,42 @@ p{line-height:1.7}
 footer{border-top:1px solid #ffffff12;padding:25px 15px;text-align:center;color:#718795;font-size:9px;letter-spacing:2px}
 
 @media(max-width:720px){
-  main{padding:23px 16px 55px}
-  .hero{grid-template-columns:1fr;gap:15px}
-  .hero-copy{padding:10px 0}
-  .destination-card{min-height:0;padding:13px;gap:12px}
-  .destination-flag{min-height:190px;font-size:125px}
-  .destination-heading h2{font-size:36px}
-  .destination-label{font-size:13px}
-  .fact-panel{padding:17px;gap:12px}
-  .fact-icon{font-size:29px;min-width:30px}
-  .fact-title{font-size:16px}
-  .fact-content p{font-size:16px;line-height:1.65}
-  .fact-button{width:100%;padding:16px;font-size:14px}
-  .feature-strip{grid-template-columns:1fr}
-  .feature{display:flex;gap:13px;align-items:center}
-  .feature-icon{font-size:21px}
-  .discovery-layout{grid-template-columns:1fr}
-  .reveal-visual{height:270px}
-  .auth-grid{grid-template-columns:1fr}
-  .results-grid{grid-template-columns:1fr}
-  .home-bottom{grid-template-columns:1fr}
-  .btn-row{flex-direction:column}
-  h1{letter-spacing:-2px}
+ main{padding:23px 16px 55px}
+ .hero{grid-template-columns:1fr;gap:15px}
+ .hero-copy{padding:10px 0}
+ .destination-card{min-height:0;padding:13px;gap:12px}
+ .destination-flag{min-height:190px;font-size:125px}
+ .destination-heading h2{font-size:36px}
+ .destination-label{font-size:13px}
+ .fact-panel{padding:17px;gap:12px}
+ .fact-icon{font-size:29px;min-width:30px}
+ .fact-title{font-size:16px}
+ .fact-content p{font-size:16px;line-height:1.65}
+ .fact-button{width:100%;padding:16px;font-size:14px}
+ .feature-strip{grid-template-columns:1fr}
+ .feature{display:flex;gap:13px;align-items:center}
+ .feature-icon{font-size:21px}
+ .discovery-layout{grid-template-columns:1fr}
+ .reveal-visual{height:310px}
+ .auth-grid{grid-template-columns:1fr}
+ .results-grid{grid-template-columns:1fr}
+ .home-bottom{grid-template-columns:1fr}
+ .btn-row{flex-direction:column}
+ h1{letter-spacing:-2px}
+ .reveal-card{padding:12px}
+ .arrival-copy{bottom:22px}
+ .map-caption{top:16px;left:16px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
 </style>
 </head>
 
 <body>
 <header>
-  <div class="brand"><span class="brand-mark">✦</span> DAILY DISCOVERY</div>
-  <div class="header-right" id="headerDestination">LOADING TODAY'S DESTINATION</div>
+ <div class="brand"><span class="brand-mark">✦</span> DAILY DISCOVERY</div>
+ <div class="header-right" id="headerDestination">LOADING TODAY'S DESTINATION</div>
 </header>
 
 <main>
@@ -281,7 +370,6 @@ footer{border-top:1px solid #ffffff12;padding:25px 15px;text-align:center;color:
     <span class="pill">BONUS DISCOVERY</span>
    </div>
   </div>
-
   <div class="destination-card">
    <div class="destination-flag" id="destinationFlag">🌍</div>
    <div class="destination-heading">
@@ -299,7 +387,6 @@ footer{border-top:1px solid #ffffff12;padding:25px 15px;text-align:center;color:
    </div>
   </div>
  </div>
-
  <div class="feature-strip">
   <div class="feature"><div class="feature-icon">◎</div><div><b>Find the unusual</b><span>Original answers can earn more. Think differently.</span></div></div>
   <div class="feature"><div class="feature-icon">✧</div><div><b>Discover more</b><span>A separate daily challenge reveals a hidden story.</span></div></div>
@@ -314,20 +401,43 @@ footer{border-top:1px solid #ffffff12;padding:25px 15px;text-align:center;color:
 <section id="destinationReveal" class="hidden">
  <div class="section-head">
   <div class="eyebrow">YOUR DAILY DESTINATION</div>
-  <h1>Somewhere<br><em>new awaits.</em></h1>
-  <p class="muted">A new day. A new place to explore.</p>
+  <h1>Your next<br><em>adventure.</em></h1>
+  <p class="muted">Plotting your journey. Preparing your arrival.</p>
  </div>
  <div class="panel reveal-card">
-  <div class="reveal-visual">
-   <div class="map-grid"></div>
-   <div class="globe" id="globe"></div>
-   <div class="flight-line"></div>
-   <img id="revealPhoto" alt="Destination">
-   <div class="reveal-shade"></div>
-   <div class="arrival-copy"><span>YOU'RE ARRIVING IN</span><strong id="revealName">TODAY'S DESTINATION</strong></div>
+  <div class="reveal-visual" id="revealVisual">
+   <div class="map-scene">
+    <div class="map-grid"></div>
+    <svg class="map-lines" viewBox="0 0 700 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+     <path class="coast" d="M45 95 L80 65 125 73 145 105 183 110 202 143 185 170 150 178 130 210 96 204 72 173 45 165Z"/>
+     <path class="coast" d="M190 220 L225 205 253 222 268 254 252 295 235 337 212 350 195 315 182 276Z"/>
+     <path class="coast" d="M310 85 L350 64 398 72 425 96 468 88 505 105 552 97 590 120 620 150 605 178 566 174 540 196 505 183 475 210 445 195 414 211 382 185 355 190 335 158 300 145Z"/>
+     <path class="coast" d="M380 220 L410 208 447 226 466 262 452 307 426 344 398 328 382 293 363 263Z"/>
+     <path class="coast" d="M550 260 L580 248 612 265 626 290 608 312 575 305 555 287Z"/>
+     <path class="coast" d="M255 55 L275 45 290 58 280 78 260 76Z"/>
+     <path class="coast" d="M630 75 L650 65 670 80 660 98 640 100Z"/>
+     <path class="coast" d="M100 245 L120 235 135 248 125 266 105 263Z"/>
+     <path class="coast" d="M485 45 L500 35 515 48 505 65 490 62Z"/>
+     <path class="coast" d="M40 350 L80 340 105 358 90 380 55 378Z"/>
+     <path class="route-path" id="routePath" d="M105 295 Q255 35 485 165"/>
+     <circle class="route-dot" cx="485" cy="165" r="5"/>
+    </svg>
+   </div>
+   <img id="revealPhoto" class="reveal-photo" alt="Today's destination">
+   <div class="reveal-vignette"></div>
+   <div class="map-caption" id="mapCaption">GLOBAL POSITIONING · DAILY DISCOVERY</div>
+   <div class="destination-pulse"></div>
+   <div class="arrival-copy">
+    <span>YOU'VE ARRIVED IN</span>
+    <strong id="revealName">TODAY'S DESTINATION</strong>
+    <div class="arrival-rule"></div>
+   </div>
+  </div>
+  <div class="reveal-status-line">
+   <span id="revealStatus">ESTABLISHING YOUR ROUTE…</span>
+   <span id="revealStage">01 / 03</span>
   </div>
   <div class="progress-track"><div id="revealProgress"></div></div>
-  <p class="muted small" id="revealStatus">MAPPING YOUR JOURNEY…</p>
   <button class="btn secondary" id="skipReveal" onclick="finishReveal()">SKIP ANIMATION</button>
   <button class="btn hidden" id="continueReveal" onclick="openDiscovery()">CONTINUE TO DAILY DISCOVERY →</button>
  </div>
@@ -552,7 +662,6 @@ async function loadDestination(date){
  return data;
 }
 
-/* LOAD DESTINATION INFORMATION AND PREPARE FACTS */
 async function loadDestinationPhoto(){
  destinationPhotoUrl=null;
  destinationDescription="A new corner of the world is waiting to be explored.";
@@ -562,6 +671,7 @@ async function loadDestinationPhoto(){
  document.getElementById("destinationFact").textContent="Tap DISCOVER to reveal a fascinating fact about today's destination.";
  document.getElementById("destinationFact").classList.add("fact-placeholder");
  document.getElementById("discoverFactButton").textContent="DISCOVER ✦";
+ document.getElementById("discoverFactButton").disabled=false;
  document.getElementById("factCounter").textContent="YOUR DAILY DISCOVERY";
 
  if(!currentDestination)return;
@@ -570,16 +680,11 @@ async function loadDestinationPhoto(){
   const url="https://en.wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(currentDestination.destination);
   const response=await fetch(url);
   if(!response.ok)throw new Error("Wikipedia summary unavailable");
-
   const data=await response.json();
 
   destinationPhotoUrl=data.thumbnail?.source||data.originalimage?.source||null;
   destinationDescription=data.extract||destinationDescription;
 
-  /*
-    The Wikipedia summary is split into individual sentences.
-    Each sentence can be revealed separately using the fact button.
-  */
   destinationFacts=destinationDescription
    .replace(/\s+/g," ")
    .split(/(?<=[.!?])\s+/)
@@ -593,7 +698,6 @@ async function loadDestinationPhoto(){
   if(!destinationFacts.length){
    document.getElementById("destinationFact").textContent="Explore today's destination and discover something new.";
   }
-
  }catch(e){
   console.warn("Destination information unavailable",e);
   document.getElementById("destinationFact").textContent="Discover today's destination and uncover something new.";
@@ -601,7 +705,6 @@ async function loadDestinationPhoto(){
  }
 }
 
-/* REVEAL THE NEXT FACT */
 function revealAnotherFact(){
  const fact=document.getElementById("destinationFact");
  const button=document.getElementById("discoverFactButton");
@@ -616,10 +719,7 @@ function revealAnotherFact(){
  }
 
  destinationFactIndex++;
-
- if(destinationFactIndex>=destinationFacts.length){
-  destinationFactIndex=0;
- }
+ if(destinationFactIndex>=destinationFacts.length)destinationFactIndex=0;
 
  fact.style.opacity="0";
  fact.style.transform="translateY(5px)";
@@ -687,42 +787,74 @@ async function startGame(){
  playDestinationReveal();
 }
 
+/* CINEMATIC DESTINATION JOURNEY */
 function playDestinationReveal(){
  show("destinationReveal");
- const globe=document.getElementById("globe");
+
+ const visual=document.getElementById("revealVisual");
  const photo=document.getElementById("revealPhoto");
  const bar=document.getElementById("revealProgress");
- globe.style.animation="none";
- photo.style.animation="none";
+ const path=document.getElementById("routePath");
+
+ clearTimeout(revealTimeout);
+
+ visual.classList.remove("arrived","route-active");
+ photo.style.opacity="0";
+ photo.style.transform="scale(1.13)";
  bar.style.transition="none";
  bar.style.width="0";
- void globe.offsetWidth;
- globe.style.animation="globeAway 4s ease-in forwards";
- bar.style.transition="width 4s linear";
- bar.style.width="100%";
+
+ void visual.offsetWidth;
+
+ document.getElementById("revealStatus").textContent="ESTABLISHING YOUR ROUTE…";
+ document.getElementById("revealStage").textContent="01 / 03";
+ document.getElementById("mapCaption").textContent="GLOBAL POSITIONING · DAILY DISCOVERY";
+
  if(destinationPhotoUrl){
   photo.src=destinationPhotoUrl;
-  photo.style.animation="arrive 1.2s ease 2.8s forwards";
+  photo.onerror=()=>{
+   photo.style.opacity="0";
+   photo.removeAttribute("src");
+  };
  }else{
-  photo.style.opacity="0";
+  photo.removeAttribute("src");
  }
- document.getElementById("revealStatus").textContent="DISCOVERING "+currentDestination.destination.toUpperCase()+"…";
+
+ visual.classList.add("route-active");
+
+ setTimeout(()=>{
+  if(!visual.isConnected||visual.classList.contains("arrived"))return;
+  document.getElementById("revealStatus").textContent="ROUTE CONFIRMED · APPROACHING DESTINATION";
+  document.getElementById("revealStage").textContent="02 / 03";
+ },1900);
+
+ setTimeout(()=>{
+  if(!visual.isConnected||visual.classList.contains("arrived"))return;
+  visual.classList.add("arrived");
+  document.getElementById("revealStatus").textContent="ARRIVING IN "+currentDestination.destination.toUpperCase();
+  document.getElementById("revealStage").textContent="03 / 03";
+ },3100);
+
+ bar.style.transition="width 5.2s linear";
+ requestAnimationFrame(()=>bar.style.width="100%");
+
  document.getElementById("skipReveal").classList.remove("hidden");
  document.getElementById("continueReveal").classList.add("hidden");
- revealTimeout=setTimeout(finishReveal,4000);
+
+ revealTimeout=setTimeout(finishReveal,5400);
 }
 
 function finishReveal(){
  clearTimeout(revealTimeout);
+
+ const visual=document.getElementById("revealVisual");
+ visual.classList.add("route-active","arrived");
+
  document.getElementById("revealStatus").textContent="YOU HAVE ARRIVED · "+currentDestination.destination.toUpperCase();
+ document.getElementById("revealStage").textContent="ARRIVED";
  document.getElementById("skipReveal").classList.add("hidden");
  document.getElementById("continueReveal").classList.remove("hidden");
- document.getElementById("globe").style.opacity="0";
- if(destinationPhotoUrl){
-  const p=document.getElementById("revealPhoto");
-  p.style.animation="none";
-  p.style.opacity=".9";
- }
+ document.getElementById("revealProgress").style.width="100%";
 }
 
 async function loadDailyDiscovery(){
