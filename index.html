@@ -170,12 +170,12 @@ footer{text-align:center;color:#718795;font-size:10px;padding:20px}
 </div>
 
 <div class="destination">
-<div class="destination-art">🌊 🏝️</div>
+<div class="destination-art" id="destinationFlag">🌊 🏝️</div>
 <div class="destination-info">
 <small>TODAY'S DESTINATION</small>
-<h2>Palau</h2>
-<p>The islands of the Pacific Ocean</p>
-<div class="fact">Did you know? Palau's Rock Islands are made up of hundreds of limestone islands surrounded by turquoise water.</div>
+<h2 id="destinationName">Loading...</h2>
+<p id="destinationDescription">Your next adventure awaits.</p>
+<div class="fact">A new destination every day. Five questions stand between you and today's final island.</div>
 </div>
 </div>
 
@@ -190,7 +190,7 @@ footer{text-align:center;color:#718795;font-size:10px;padding:20px}
 </section>
 
 <section id="game" class="hidden">
-<div class="eyebrow">EXPEDITION 001 · PALAU</div>
+<div class="eyebrow" id="gameDestination">DAILY EXPEDITION</div>
 <h1>Your answers.<br><span>Your instinct.</span></h1>
 <div class="progress" id="progress"></div>
 <div class="counter" id="counter">QUESTION 01 OF 05</div>
@@ -252,7 +252,7 @@ footer{text-align:center;color:#718795;font-size:10px;padding:20px}
 
 <div class="result">
 <strong>YOUR NEXT DESTINATION</strong>
-<div class="answer">Tomorrow, the expedition continues.</div>
+<div class="answer" id="nextDestination">Tomorrow, the expedition continues.</div>
 </div>
 
 <button onclick="openLeaderboard()">🏆 VIEW LEADERBOARD →</button>
@@ -292,6 +292,8 @@ const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 let questions=[],current=0,answers=[],answerResults=[],totalScore=0;
 let currentUser=null,secondsLeft=30,timerInterval=null,moving=false,awaitingContinue=false;
 let leaderboardMode="today";
+let currentDestination=null;
+let nextDestination=null;
 
 function message(text){
 document.getElementById("authMessage").textContent=text;
@@ -389,118 +391,93 @@ show("welcome");
 window.scrollTo({top:0,behavior:"smooth"});
 }
 
+/* DUBLIN DATE */
+
 function getDublinGameDate(){
-return new Intl.DateTimeFormat("en-CA",{
+const parts=new Intl.DateTimeFormat("en-GB",{
 timeZone:"Europe/Dublin",
 year:"numeric",
 month:"2-digit",
 day:"2-digit"
-}).format(new Date());
+}).formatToParts(new Date());
+
+const year=parts.find(p=>p.type==="year").value;
+const month=parts.find(p=>p.type==="month").value;
+const day=parts.find(p=>p.type==="day").value;
+
+return year+"-"+month+"-"+day;
 }
 
 function dateOffset(offset){
-  const parts = getDublinGameDate().split("-").map(Number);
-  const date = new Date(Date.UTC(
-    parts[0], parts[1]-1, parts[2]+offset
-  ));
-  return date.toISOString().slice(0,10);
+const parts=getDublinGameDate().split("-").map(Number);
+const date=new Date(Date.UTC(parts[0],parts[1]-1,parts[2]+offset));
+return date.toISOString().slice(0,10);
 }
 
-async function loadDestination(gameDate){let currentDestination = null;
-
-let currentDestination = null;
-let nextDestination = null;
+/* DAILY DESTINATIONS */
 
 async function loadDestination(gameDate){
-  const {data,error} = await supabaseClient
-    .from("daily_destinations")
-    .select("destination,flag")
-    .eq("game_date",gameDate)
-    .maybeSingle();
+const {data,error}=await supabaseClient
+.from("daily_destinations")
+.select("destination,flag")
+.eq("game_date",gameDate)
+.maybeSingle();
 
-  if(error) throw new Error(error.message);
-  if(!data) throw new Error("No destination scheduled for "+gameDate);
+if(error)throw new Error("Couldn't load destination: "+error.message);
+if(!data)throw new Error("No destination scheduled for "+gameDate);
 
-  return data;
+return data;
 }
 
 function displayDestination(){
-  if(!currentDestination) return;
+if(!currentDestination)return;
 
-  const name = currentDestination.destination;
-  const flag = currentDestination.flag || "🏝️";
+const name=currentDestination.destination;
+const flag=currentDestination.flag||"🏝️";
 
-  document.getElementById("headerDestination").textContent =
-    "DAILY EXPEDITION · " + flag + " " + name.toUpperCase();
+document.getElementById("headerDestination").textContent=
+"DAILY EXPEDITION · "+flag+" "+name.toUpperCase();
 
-  document.getElementById("routeDestination").textContent =
-    name.toUpperCase() + " · TODAY";
+document.getElementById("routeDestination").textContent=
+name.toUpperCase()+" · TODAY";
 
-  document.getElementById("destinationFlag").textContent =
-    flag + " 🏝️";
+document.getElementById("destinationFlag").textContent=
+flag+" 🏝️";
 
-  document.getElementById("destinationName").textContent = name;
+document.getElementById("destinationName").textContent=name;
 
-  document.getElementById("destinationDescription").textContent =
-    "Today's Great Voyage expedition destination.";
+document.getElementById("destinationDescription").textContent=
+"Today's Great Voyage expedition destination.";
 
-  document.getElementById("gameDestination").textContent =
-    "EXPEDITION · " + flag + " " + name.toUpperCase();
+document.getElementById("gameDestination").textContent=
+"EXPEDITION · "+flag+" "+name.toUpperCase();
 }
 
 async function loadDailyDestination(){
-  currentDestination = await loadDestination(getDublinGameDate());
-  displayDestination();
+currentDestination=await loadDestination(getDublinGameDate());
+displayDestination();
 }
 
 async function loadNextDestination(){
-  try {
-    nextDestination = await loadDestination(dateOffset(1));
+try{
+nextDestination=await loadDestination(dateOffset(1));
 
-    document.getElementById("nextDestination").textContent =
-      (nextDestination.flag || "🏝️") + " " + nextDestination.destination;
-  } catch(error) {
-    nextDestination = null;
-
-    document.getElementById("nextDestination").textContent =
-      "Tomorrow's destination is being prepared.";
-  }
-}                              
-
-async function loadDailyDestination(){
-  currentDestination = await loadDestination(getDublinGameDate());
-  displayDestination();
+document.getElementById("nextDestination").textContent=
+(nextDestination.flag||"🏝️")+" "+nextDestination.destination;
+}catch(error){
+nextDestination=null;
+document.getElementById("nextDestination").textContent=
+"Tomorrow's destination is being prepared.";
+}
 }
 
-async function loadNextDestination(){
-  try {
-    nextDestination = await loadDestination(dateOffset(1));
+/* DAILY QUESTIONS */
 
-    document.getElementById("nextDestination").textContent =
-      (nextDestination.flag || "🏝️") + " " + nextDestination.destination;
-  } catch(error) {
-    nextDestination = null;
-
-    document.getElementById("nextDestination").textContent =
-      "Tomorrow's destination is being prepared.";
-  }
-}
-  const {data,error} = await supabaseClient
-    .from("daily_destinations")
-    .select("destination,flag")
-    .eq("game_date",gameDate)
-    .maybeSingle();
-
-  if(error) throw new Error(error.message);
-  if(!data) throw new Error("No destination scheduled for "+gameDate);
-
-  return data;
-}
-  
 async function loadDailyQuestions(){
 const gameDate=getDublinGameDate();
 
-const {data,error}=await supabaseClient.from("daily_questions")
+const {data,error}=await supabaseClient
+.from("daily_questions")
 .select("question_number,question_text")
 .eq("game_date",gameDate)
 .order("question_number",{ascending:true});
@@ -510,6 +487,8 @@ if(!data||data.length!==5)throw new Error("Today's five questions haven't been s
 
 questions=data.map(item=>item.question_text);
 }
+
+/* START GAME */
 
 async function startGame(){
 if(!currentUser){
@@ -539,6 +518,8 @@ document.getElementById("liveScore").textContent="0";
 show("game");
 renderQuestion();
 }
+
+/* TIMER */
 
 function startTimer(){
 stopTimer();
@@ -571,8 +552,12 @@ fill.style.width=(secondsLeft/30*100)+"%";
 fill.classList.toggle("low",secondsLeft<=10);
 }
 
+/* QUESTIONS */
+
 function renderQuestion(){
-document.getElementById("counter").textContent="QUESTION 0"+(current+1)+" OF 05";
+document.getElementById("counter").textContent=
+"QUESTION 0"+(current+1)+" OF 05";
+
 document.getElementById("question").textContent=questions[current];
 document.getElementById("question").classList.remove("hidden");
 document.getElementById("answer").value="";
@@ -581,7 +566,8 @@ document.getElementById("progress").innerHTML=questions.map((q,i)=>
 '<div class="dot '+(i<=current?"done":"")+'"></div>'
 ).join("");
 
-document.getElementById("next").textContent=current===4?"SUBMIT ANSWER →":"REVEAL MY ANSWER →";
+document.getElementById("next").textContent=
+current===4?"SUBMIT ANSWER →":"REVEAL MY ANSWER →";
 
 document.getElementById("rarityReveal").classList.add("hidden");
 document.getElementById("next").classList.remove("hidden");
@@ -634,11 +620,9 @@ const {data,error}=await supabaseClient
 .eq("question_number",current+1);
 
 if(error)throw new Error("Couldn't check answer rarity: "+error.message);
-
 if(!data||!data.length)return null;
 
 const submitted=normaliseAnswer(value);
-
 if(!submitted)return null;
 
 const matches=data.map(item=>{
@@ -651,7 +635,6 @@ distance:editDistance(submitted,accepted)
 };
 }).filter(item=>{
 if(!item.accepted)return false;
-
 if(item.accepted===submitted)return true;
 
 const maxDistance=submitted.length<=5?1:2;
@@ -672,6 +655,8 @@ return null;
 
 return matches[0];
 }
+
+/* SUBMIT ANSWER */
 
 async function nextQuestion(){
 if(moving||awaitingContinue)return;
@@ -758,6 +743,8 @@ startTimer();
 moving=false;
 }
 }
+
+/* SAIL BETWEEN QUESTIONS */
 
 async function continueAfterReveal(){
 if(moving||!awaitingContinue)return;
@@ -846,7 +833,7 @@ alert("Your answers were saved, but your leaderboard score could not be saved: "
 return;
 }
 
-showResults();
+await showResults();
 
 }catch(error){
 alert("Something went wrong: "+error.message);
@@ -856,7 +843,9 @@ moving=false;
 }
 }
 
-function showResults(){
+/* RESULTS */
+
+async function showResults(){
 stopTimer();
 show("results");
 
@@ -874,6 +863,8 @@ el.querySelector(".answer-rarity").textContent=
 answerResults[i].rarity+" · "+
 answerResults[i].points.toLocaleString("en-IE")+" points";
 });
+
+await loadNextDestination();
 }
 
 /* LEADERBOARD */
@@ -892,8 +883,6 @@ window.scrollTo({top:0,behavior:"smooth"});
 
 function changeLeaderboard(mode){
 leaderboardMode=mode;
-let currentDestination=null;
-let nextDestination=null;
 
 document.getElementById("tabToday").classList.toggle("active",mode==="today");
 document.getElementById("tabMonthly").classList.toggle("active",mode==="monthly");
@@ -997,6 +986,8 @@ return String(value).replace(/[&<>"']/g,char=>({
 })[char]);
 }
 
+/* KEYBOARD AND AUTH */
+
 document.getElementById("answer").addEventListener("keydown",e=>{
 if(e.key==="Enter")nextQuestion();
 });
@@ -1005,7 +996,17 @@ supabaseClient.auth.onAuthStateChange(()=>{
 setTimeout(refreshAccount,0);
 });
 
+/* INITIAL LOAD */
+
 refreshAccount();
+
+loadDailyDestination().catch(error=>{
+console.error(error);
+document.getElementById("destinationName").textContent=
+"Destination unavailable";
+document.getElementById("headerDestination").textContent=
+"DESTINATION UNAVAILABLE";
+});
 </script>
 
 </body>
