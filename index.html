@@ -111,8 +111,8 @@ footer{text-align:center;color:#718795;font-size:10px;padding:20px}
 <body>
 
 <header>
-<div class="logo">THE GREAT VOYAGE</div>
-<div class="day">DAILY EXPEDITION · 001</div>
+<div class="logo">VOYAGE</div>
+<div class="day" id="headerDestination">LOADING DESTINATION...</div>
 <button id="headerHome" class="header-home hidden" onclick="goHome()">⌂ HOME</button>
 </header>
 
@@ -165,7 +165,7 @@ footer{text-align:center;color:#718795;font-size:10px;padding:20px}
 <div class="route-stop">🏝️<span>DEPARTURE</span></div>
 <div class="route-stop">🌴<span>ISLAND 02</span></div>
 <div class="route-stop">🏝️<span>ISLAND 03</span></div>
-<div class="route-stop final">🌺<span>PALAU · TODAY</span></div>
+<div class="route-stop final">🌺<span id="routeDestination">TODAY'S DESTINATION</span></div>
 </div>
 </div>
 
@@ -407,7 +407,22 @@ function dateOffset(offset){
 }
 
 async function loadDestination(gameDate){let currentDestination = null;
+
+let currentDestination = null;
 let nextDestination = null;
+
+async function loadDestination(gameDate){
+  const {data,error} = await supabaseClient
+    .from("daily_destinations")
+    .select("destination,flag")
+    .eq("game_date",gameDate)
+    .maybeSingle();
+
+  if(error) throw new Error(error.message);
+  if(!data) throw new Error("No destination scheduled for "+gameDate);
+
+  return data;
+}
 
 function displayDestination(){
   if(!currentDestination) return;
@@ -432,6 +447,25 @@ function displayDestination(){
   document.getElementById("gameDestination").textContent =
     "EXPEDITION · " + flag + " " + name.toUpperCase();
 }
+
+async function loadDailyDestination(){
+  currentDestination = await loadDestination(getDublinGameDate());
+  displayDestination();
+}
+
+async function loadNextDestination(){
+  try {
+    nextDestination = await loadDestination(dateOffset(1));
+
+    document.getElementById("nextDestination").textContent =
+      (nextDestination.flag || "🏝️") + " " + nextDestination.destination;
+  } catch(error) {
+    nextDestination = null;
+
+    document.getElementById("nextDestination").textContent =
+      "Tomorrow's destination is being prepared.";
+  }
+}                              
 
 async function loadDailyDestination(){
   currentDestination = await loadDestination(getDublinGameDate());
@@ -485,6 +519,7 @@ return;
 }
 
 try{
+await loadDailyDestination();
 await loadDailyQuestions();
 }catch(error){
 alert(error.message);
