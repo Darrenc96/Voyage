@@ -615,9 +615,12 @@ async function checkAnswerRarity(value){
 if(value==="No answer")return null;
 
 const {data,error}=await supabaseClient
+
 .from("answer_bank")
 .select("accepted_answer,rarity,points")
-.eq("question_number",current+1);
+.eq("question_number",current+1)
+.eq("game_date",getDublinGameDate());
+
 
 if(error)throw new Error("Couldn't check answer rarity: "+error.message);
 if(!data||!data.length)return null;
