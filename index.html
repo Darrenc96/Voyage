@@ -12,86 +12,39 @@
 body{margin:0;background:#071b2b;color:#f5f2e9;font-family:Arial,sans-serif}
 header{padding:16px 20px;border-bottom:1px solid #294052;display:flex;justify-content:space-between;align-items:center;gap:12px}
 .logo{font-size:13px;font-weight:bold;letter-spacing:3px}
-.day{font-size:9px;color:#d4ad6b;letter-spacing:1px}
-.header-home{width:auto;padding:11px 16px;font-size:10px;margin:0}
-main{max-width:680px;margin:auto;padding:30px 22px 60px}
+.day{font-size:9px;color:#d4ad6b;letter-spacing:1px;text-align:right}
+main{max-width:680px;margin:auto;padding:28px 20px 60px}
 .eyebrow{color:#d4ad6b;font-size:10px;letter-spacing:2px}
-h1{font-size:clamp(42px,10vw,65px);line-height:1.02;letter-spacing:-3px;margin:20px 0}
+h1{font-size:clamp(39px,10vw,62px);line-height:1.04;letter-spacing:-2px;margin:18px 0}
 h1 span{color:#d4ad6b}
+h2{line-height:1.2}
 p{color:#b6c4ce;line-height:1.7}
-button{border:0;background:#d4ad6b;color:#071b2b;padding:17px;width:100%;border-radius:6px;font-weight:bold;letter-spacing:1.5px;font-size:12px;cursor:pointer}
-button:disabled{opacity:.35}
+button{border:0;background:#d4ad6b;color:#071b2b;padding:17px;width:100%;border-radius:7px;font-weight:bold;letter-spacing:1.2px;font-size:12px;cursor:pointer}
+button:disabled{opacity:.35;cursor:not-allowed}
 .secondary{background:transparent;color:#d4ad6b;border:1px solid #486174;margin-top:12px}
-.note{text-align:center;font-size:9px;letter-spacing:1.5px;color:#8da2af;margin-top:17px}
 .hidden{display:none!important}
-.destination{margin:28px 0;background:#102e42;border:1px solid #315065;border-radius:12px;overflow:hidden}
-.destination-art{height:170px;background:linear-gradient(145deg,#12617a,#0c344c 55%,#071b2b);display:flex;align-items:center;justify-content:center;font-size:65px}
-.destination-info{padding:19px}
-.destination-info small{color:#d4ad6b;letter-spacing:2px}
-.destination-info h2{margin:8px 0;font-size:27px}
-.fact{border-left:2px solid #d4ad6b;padding-left:13px;margin-top:15px;font-size:13px;color:#c3d0d7}
-.auth-card{background:#102e42;border:1px solid #315065;border-radius:10px;padding:20px;margin-bottom:30px}
-.auth-card h2{font-size:20px;margin-top:0}
+.note{text-align:center;font-size:9px;letter-spacing:1.3px;color:#8da2af;margin-top:17px}
+input{width:100%;background:#102e42;border:1px solid #486174;border-radius:6px;padding:16px;color:white;font-size:16px;margin:10px 0 18px;outline:none}
+input:focus{border-color:#d4ad6b}
+label{font-size:11px;color:#b6c4ce;letter-spacing:1px}
+.auth-card,.destination,.route-card,.result,.timer-area,.discovery-card,.discovery-result,.reveal-panel{
+background:#102e42;border:1px solid #315065;border-radius:12px;overflow:hidden
+}
+.auth-card{padding:20px;margin-bottom:28px}
+.auth-card h2{margin-top:0}
 .auth-message{font-size:13px;overflow-wrap:anywhere}
 .account-name{color:#d4ad6b;font-weight:bold}
 .auth-switch{font-size:12px;color:#d4ad6b;text-decoration:underline;cursor:pointer;margin-top:15px;display:inline-block}
-input{width:100%;background:#102e42;border:1px solid #486174;border-radius:6px;padding:17px;color:white;font-size:16px;margin:10px 0 18px;outline:none}
-input:focus{border-color:#d4ad6b}
-label{font-size:11px;color:#b6c4ce;letter-spacing:1px}
 .progress{display:flex;gap:7px;margin:25px 0}
 .dot{height:4px;flex:1;background:#294052;border-radius:5px}
 .dot.done{background:#d4ad6b}
 .question{font-size:25px;line-height:1.3;margin:25px 0}
 .counter{color:#d4ad6b;font-size:10px;letter-spacing:2px}
-.result{padding:20px;background:#102e42;border:1px solid #315065;border-radius:9px;margin:15px 0}
+.result{padding:19px;margin:14px 0}
 .result strong{color:#d4ad6b}
 .answer{color:#fff;font-size:17px;margin-top:7px;overflow-wrap:anywhere}
 footer{text-align:center;color:#718795;font-size:10px;padding:20px}
-.route-card{background:#102e42;border:1px solid #315065;border-radius:12px;padding:20px;margin:25px 0}
-.route-heading{font-size:10px;color:#d4ad6b;letter-spacing:2px}
-.route{height:125px;position:relative;margin-top:15px;display:flex;justify-content:space-between;align-items:center}
-.route-line{position:absolute;left:8%;right:8%;top:52px;border-top:2px dashed #6a9aa5}
-.route-stop{position:relative;z-index:1;text-align:center;width:20%;font-size:27px}
-.route-stop span{display:block;font-size:9px;color:#b6c4ce;margin-top:12px;letter-spacing:.5px}
-.route-stop.final span{color:#d4ad6b;font-weight:bold}
-.route-boat{position:absolute;z-index:3;top:17px;left:0;font-size:28px;animation:routeSail 5s ease-in-out infinite alternate}
-@keyframes routeSail{from{left:2%}to{left:83%}}
-.sailing-scene{display:none;position:relative;height:220px;background:linear-gradient(#16465d 0%,#12617a 45%,#073047 100%);border-radius:12px;overflow:hidden;margin:25px 0;box-shadow:inset 0 -15px 25px #041e30}
-.sailing-scene.active{display:block}
-.sailing-label{position:absolute;top:17px;width:100%;text-align:center;font-size:10px;letter-spacing:2px;color:#f1d49a;z-index:8}
-.sailing-island{position:absolute;bottom:43px;font-size:38px;z-index:1}
-.island-one{left:2%}.island-two{left:29%}.island-three{left:57%}.island-four{right:2%}
-.sailing-boat{position:absolute;z-index:5;left:4%;top:78px;width:125px;height:105px;animation:boatTrip 2.8s cubic-bezier(.35,.05,.65,.95) forwards}
-.ship{position:relative;width:125px;height:105px;animation:shipRock 1.8s ease-in-out infinite;transform-origin:50% 75%}
-.mast{position:absolute;left:65px;top:0;width:4px;height:85px;background:linear-gradient(90deg,#4c2918,#b17b42,#4c2918);border-radius:3px;z-index:4}
-.sail{position:absolute;background:linear-gradient(120deg,#fffdf0,#e7dfc8 70%,#c9bda4);border:1px solid #b7a98f;box-shadow:2px 3px 5px #071b2b66}
-.sail-main{left:69px;top:9px;width:43px;height:62px;clip-path:polygon(0 0,100% 12%,0 100%)}
-.sail-front{left:27px;top:26px;width:36px;height:43px;clip-path:polygon(100% 0,100% 100%,0 75%)}
-.sail-back{left:68px;top:3px;width:22px;height:38px;clip-path:polygon(0 0,100% 15%,0 100%);opacity:.9}
-.ship-hull{position:absolute;left:5px;top:78px;width:117px;height:24px;background:linear-gradient(#9b6338,#56301c 60%,#29180f);clip-path:polygon(0 0,100% 0,83% 75%,65% 100%,18% 82%);border-bottom:3px solid #d3a36a;z-index:5}
-.ship-deck{position:absolute;left:23px;top:73px;width:85px;height:9px;background:#c08a51;border-radius:3px;z-index:3}
-.ship-detail{position:absolute;left:78px;top:72px;width:19px;height:9px;background:#704323;border-radius:3px;z-index:4}
-@keyframes shipRock{0%,100%{transform:rotate(-2deg) translateY(0)}25%{transform:rotate(1deg) translateY(-4px)}50%{transform:rotate(2deg) translateY(2px)}75%{transform:rotate(-1deg) translateY(-3px)}}
-@keyframes boatTrip{0%{left:4%;top:82px}50%{top:68px}100%{left:79%;top:82px}}
-.sailing-waves{position:absolute;bottom:0;left:0;width:200%;height:48px;background:repeating-linear-gradient(-5deg,transparent 0 12px,#b5dce344 13px 15px,transparent 16px 27px);animation:waveMove 2s linear infinite}
-.sailing-waves:after{content:"";position:absolute;top:14px;left:0;width:100%;height:35px;background:repeating-linear-gradient(5deg,transparent 0 10px,#d7f0f044 11px 13px,transparent 14px 26px)}
-@keyframes waveMove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-.wake{position:absolute;z-index:3;left:0;top:172px;width:95px;height:12px;border-top:2px solid #d7f0f088;border-radius:50%;animation:wakeMove .7s ease-in-out infinite alternate}
-@keyframes wakeMove{from{transform:scaleX(.7);opacity:.4}to{transform:scaleX(1.3);opacity:1}}
-.timer-area{background:#102e42;border:1px solid #315065;border-radius:8px;padding:15px;margin:20px 0}
-.timer-top{display:flex;justify-content:space-between;align-items:center}
-.timer-label{font-size:10px;letter-spacing:2px;color:#b6c4ce}
-.timer-number{font-size:25px;font-weight:bold;color:#d4ad6b}
-.timer-track{height:6px;background:#294052;border-radius:5px;margin-top:12px;overflow:hidden}
-.timer-fill{height:100%;width:100%;background:#d4ad6b;border-radius:5px;transition:width 1s linear}
-.timer-fill.low{background:#e46d58}
-#rarityReveal{margin:22px auto;padding:24px;max-width:440px;text-align:center;background:linear-gradient(145deg,#153b50,#10283a);border:2px solid #c58b36;border-radius:16px;animation:rarityPop .5s ease}
-#rarityName{font-size:30px;margin:0 0 10px;color:#f5c66b;text-transform:uppercase;letter-spacing:2px}
-#rarityPoints{font-size:27px;font-weight:bold;color:#fff;margin:8px 0}
-#rarityMessage{color:#cbd5df}
-#rarityReveal button{margin-top:12px}
 .score-display{color:#d4ad6b;font-weight:bold}
-@keyframes rarityPop{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:scale(1)}}
 .home-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
 .home-actions button{margin:0}
 .leader-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:25px 0}
@@ -105,178 +58,311 @@ footer{text-align:center;color:#718795;font-size:10px;padding:20px}
 .leader-score{font-weight:bold;color:#d4ad6b;white-space:nowrap}
 .leader-empty{text-align:center;padding:35px 15px;background:#102e42;border-radius:10px;color:#b6c4ce}
 .leader-note{font-size:11px;text-align:center;color:#8da2af}
+.destination{margin:25px 0}
+.destination-art{height:190px;background:linear-gradient(145deg,#16465d,#0c344c 55%,#071b2b);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.destination-art img{width:100%;height:100%;object-fit:cover}
+.destination-info{padding:19px}
+.destination-info small{color:#d4ad6b;letter-spacing:2px}
+.destination-info h2{margin:8px 0;font-size:28px}
+.fact{border-left:2px solid #d4ad6b;padding-left:13px;margin-top:15px;font-size:13px;color:#c3d0d7}
+.route-card{padding:18px;margin:22px 0}
+.route-heading{font-size:10px;color:#d4ad6b;letter-spacing:2px}
+.route-visual{height:110px;position:relative;overflow:hidden;margin-top:12px;background:linear-gradient(120deg,#102e42,#163b50);border-radius:8px}
+.route-visual:before{content:"";position:absolute;inset:0;background-image:linear-gradient(35deg,transparent 48%,#7596a222 49%,transparent 50%),linear-gradient(125deg,transparent 48%,#7596a222 49%,transparent 50%);background-size:45px 45px}
+.route-path{position:absolute;left:13%;top:58%;width:73%;height:2px;background:repeating-linear-gradient(90deg,#d4ad6b 0 6px,transparent 6px 12px);transform:rotate(-12deg);transform-origin:left}
+.route-pin{position:absolute;top:24%;left:82%;font-size:25px;color:#e6bc6d;animation:pinPulse 2s infinite}
+.route-origin{position:absolute;left:12%;top:49%;font-size:10px;color:#a9bfcc}
+@keyframes pinPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.2);opacity:.7}}
+.reveal-panel{padding:20px;margin:20px 0}
+.reveal-screen{height:230px;position:relative;border-radius:10px;overflow:hidden;background:radial-gradient(circle at 50% 45%,#285d76,#102d44 55%,#071b2b);display:flex;align-items:center;justify-content:center;margin:15px 0}
+.earth{width:150px;height:150px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#74b9c9,#24617c 48%,#102d44 75%);box-shadow:0 0 35px #58a7c855, inset -18px -10px 25px #061521;position:relative;animation:earthMove 5.5s ease-in-out forwards}
+.earth:before{content:"";position:absolute;inset:15px 25px 20px 15px;border-radius:48% 35% 55% 40%;background:#7b9b76;clip-path:polygon(15% 5%,65% 0,85% 22%,70% 38%,100% 58%,65% 72%,48% 100%,30% 73%,0 60%,20% 35%)}
+.earth:after{content:"";position:absolute;inset:-10px;border:1px solid #b2d8e555;border-radius:50%;box-shadow:0 0 24px #75c4d533}
+.reveal-grid{position:absolute;inset:0;background-image:linear-gradient(#8eb9c21a 1px,transparent 1px),linear-gradient(90deg,#8eb9c21a 1px,transparent 1px);background-size:35px 35px;opacity:.5}
+.reveal-route{position:absolute;width:60%;height:2px;background:#d4ad6b;left:20%;top:55%;transform:rotate(-25deg);box-shadow:0 0 12px #d4ad6b;animation:routeDraw 2s ease forwards}
+.reveal-marker{position:absolute;top:42%;right:19%;font-size:22px;color:#f5c66b;animation:markerPulse 1s infinite}
+.reveal-destination-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:photoReveal 1.4s ease 3.8s forwards}
+.reveal-caption{position:absolute;bottom:15px;left:15px;right:15px;z-index:3;text-align:center;text-shadow:0 2px 8px #000}
+.reveal-caption strong{display:block;font-size:24px;color:white}
+.reveal-caption span{font-size:10px;letter-spacing:2px;color:#f4d59c}
+@keyframes earthMove{0%{transform:scale(1)}45%{transform:scale(1.25) translateY(-4px)}100%{transform:scale(2.2) translateY(12px);opacity:.25}}
+@keyframes routeDraw{from{transform:scaleX(0) rotate(-25deg);transform-origin:left}to{transform:scaleX(1) rotate(-25deg);transform-origin:left}}
+@keyframes markerPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.3)}}
+@keyframes photoReveal{to{opacity:1}}
+.reveal-progress{height:3px;background:#294052;border-radius:5px;overflow:hidden;margin:12px 0}
+.reveal-progress div{height:100%;width:0;background:#d4ad6b}
+.discovery-card{padding:19px;margin:20px 0}
+.discovery-badge{display:inline-block;background:#59452a;color:#f3c878;padding:7px 10px;border-radius:20px;font-size:9px;letter-spacing:1px;font-weight:bold}
+.discovery-image{width:100%;max-height:250px;object-fit:cover;border-radius:9px;margin:15px 0;background:#071b2b}
+.discovery-prompt{font-size:20px;line-height:1.4;color:#fff;margin:17px 0}
+.hint-box{border:1px solid #486174;border-radius:8px;padding:13px;margin:10px 0;color:#e7d4ae;font-size:13px;line-height:1.5}
+.hint-buttons{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.hint-buttons button{padding:13px 7px;font-size:10px;background:#193b50;color:#d4ad6b;border:1px solid #486174}
+.discovery-points{display:flex;justify-content:space-between;align-items:center;margin:12px 0;color:#b6c4ce;font-size:12px}
+.discovery-points strong{font-size:21px;color:#d4ad6b}
+.discovery-result{padding:20px;margin:20px 0;border-color:#c58b36}
+.discovery-result h2{color:#d4ad6b;margin-top:0}
+.discovery-result .points-earned{font-size:35px;font-weight:bold;color:#f5c66b}
+.streak-card{padding:15px;background:#102e42;border:1px solid #315065;border-radius:9px;margin:15px 0}
+.streak-number{font-size:25px;color:#d4ad6b;font-weight:bold}
+.timer-area{padding:15px;margin:20px 0}
+.timer-top{display:flex;justify-content:space-between;align-items:center}
+.timer-label{font-size:10px;letter-spacing:2px;color:#b6c4ce}
+.timer-number{font-size:25px;font-weight:bold;color:#d4ad6b}
+.timer-track{height:6px;background:#294052;border-radius:5px;margin-top:12px;overflow:hidden}
+.timer-fill{height:100%;width:100%;background:#d4ad6b;border-radius:5px;transition:width 1s linear}
+.timer-fill.low{background:#e46d58}
+#rarityReveal{margin:22px auto;padding:24px;max-width:440px;text-align:center;background:linear-gradient(145deg,#153b50,#10283a);border:2px solid #c58b36;border-radius:16px;animation:rarityPop .5s ease}
+#rarityName{font-size:30px;margin:0 0 10px;color:#f5c66b;text-transform:uppercase;letter-spacing:2px}
+#rarityPoints{font-size:27px;font-weight:bold;color:#fff;margin:8px 0}
+#rarityMessage{color:#cbd5df}
+#rarityReveal button{margin-top:12px}
+@keyframes rarityPop{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:scale(1)}}
+@media(max-width:420px){main{padding:22px 16px 50px}.reveal-screen{height:200px}.discovery-prompt{font-size:18px}}
 </style>
 </head>
 
 <body>
-
 <header>
-<div class="logo">VOYAGE</div>
-<div class="day" id="headerDestination">LOADING DESTINATION...</div>
-<button id="headerHome" class="header-home hidden" onclick="goHome()">⌂ HOME</button>
+  <div class="logo">THE GREAT VOYAGE</div>
+  <div class="day" id="headerDestination">LOADING DESTINATION...</div>
 </header>
 
 <main>
 
 <section class="auth-card" id="account">
-<div id="loggedOut">
-<h2 id="authHeading">Join the voyage</h2>
-<p id="authDescription">Create your player account to begin your expedition.</p>
+  <div id="loggedOut">
+    <h2 id="authHeading">Create your account</h2>
+    <p id="authDescription">Discover somewhere new. Take on the daily challenge.</p>
 
-<div id="registerForm">
-<label>DISPLAY NAME</label>
-<input id="username" placeholder="Choose a username" maxlength="20">
-<label>EMAIL ADDRESS</label>
-<input id="registerEmail" type="email" placeholder="Your email" autocomplete="email">
-<label>PASSWORD</label>
-<input id="registerPassword" type="password" placeholder="At least 8 characters" minlength="8" autocomplete="new-password">
-<button onclick="register()">CREATE ACCOUNT →</button>
-<span class="auth-switch" onclick="switchAuth('login')">Already registered? Log in</span>
-</div>
+    <div id="registerForm">
+      <label>DISPLAY NAME</label>
+      <input id="username" placeholder="Choose a username" maxlength="20">
+      <label>EMAIL ADDRESS</label>
+      <input id="registerEmail" type="email" placeholder="Your email" autocomplete="email">
+      <label>PASSWORD</label>
+      <input id="registerPassword" type="password" placeholder="At least 8 characters" minlength="8" autocomplete="new-password">
+      <button onclick="register()">CREATE FREE ACCOUNT →</button>
+      <span class="auth-switch" onclick="switchAuth('login')">Already registered? Log in</span>
+    </div>
 
-<div id="loginForm" class="hidden">
-<label>EMAIL ADDRESS</label>
-<input id="loginEmail" type="email" placeholder="Your email" autocomplete="email">
-<label>PASSWORD</label>
-<input id="loginPassword" type="password" placeholder="Your password" autocomplete="current-password">
-<button onclick="login()">LOG IN →</button>
-<span class="auth-switch" onclick="switchAuth('register')">New to Voyage? Create an account</span>
-</div>
-<p id="authMessage" class="auth-message"></p>
-</div>
+    <div id="loginForm" class="hidden">
+      <label>EMAIL ADDRESS</label>
+      <input id="loginEmail" type="email" placeholder="Your email" autocomplete="email">
+      <label>PASSWORD</label>
+      <input id="loginPassword" type="password" placeholder="Your password" autocomplete="current-password">
+      <button onclick="login()">LOG IN →</button>
+      <span class="auth-switch" onclick="switchAuth('register')">New here? Create an account</span>
+    </div>
+    <p id="authMessage" class="auth-message"></p>
+  </div>
 
-<div id="loggedIn" class="hidden">
-<h2>Welcome aboard.</h2>
-<p>You are signed in as <span class="account-name" id="playerName"></span></p>
-<button class="secondary" onclick="logout()">LOG OUT</button>
-</div>
+  <div id="loggedIn" class="hidden">
+    <h2>Welcome back.</h2>
+    <p>You are signed in as <span class="account-name" id="playerName"></span></p>
+    <button class="secondary" onclick="logout()">LOG OUT</button>
+  </div>
 </section>
 
 <section id="welcome">
-<div class="eyebrow">A WORLDWIDE DAILY ADVENTURE</div>
-<h1>Five questions.<br>One world.<br><span>How rare are you?</span></h1>
-<p>Explore extraordinary destinations. Give your own answers. Discover how unusual your thinking really is.</p>
+  <div class="eyebrow">A WORLDWIDE DAILY ADVENTURE</div>
+  <h1>Five questions.<br>One world.<br><span>How rare are you?</span></h1>
+  <p>Explore extraordinary destinations. Give your own answers. Discover how unusual your thinking really is.</p>
 
-<div class="route-card">
-<div class="route-heading">THE GREAT VOYAGE · TODAY'S ROUTE</div>
-<div class="route">
-<div class="route-line"></div>
-<div class="route-boat">⛵</div>
-<div class="route-stop">🏝️<span>DEPARTURE</span></div>
-<div class="route-stop">🌴<span>ISLAND 02</span></div>
-<div class="route-stop">🏝️<span>ISLAND 03</span></div>
-<div class="route-stop final">🌺<span id="routeDestination">TODAY'S DESTINATION</span></div>
-</div>
-</div>
+  <div class="route-card">
+    <div class="route-heading">TODAY'S DESTINATION · YOUR NEXT DISCOVERY</div>
+    <div class="route-visual">
+      <div class="route-origin">YOUR JOURNEY</div>
+      <div class="route-path"></div>
+      <div class="route-pin">●</div>
+    </div>
+  </div>
 
-<div class="destination">
-<div class="destination-art" id="destinationFlag">🌊 🏝️</div>
-<div class="destination-info">
-<small>TODAY'S DESTINATION</small>
-<h2 id="destinationName">Loading...</h2>
-<p id="destinationDescription">Your next adventure awaits.</p>
-<div class="fact">A new destination every day. Five questions stand between you and today's final island.</div>
-</div>
-</div>
+  <div class="destination">
+    <div class="destination-art" id="destinationFlag">WORLD DISCOVERY</div>
+    <div class="destination-info">
+      <small>TODAY'S DESTINATION</small>
+      <h2 id="destinationName">Loading...</h2>
+      <p id="destinationDescription">A new place to discover every day.</p>
+      <div class="fact">Explore the destination, uncover a hidden discovery and take on five questions.</div>
+    </div>
+  </div>
 
-<button onclick="startGame()">START EXPEDITION →</button>
+  <button onclick="startGame()">EXPLORE TODAY'S DESTINATION →</button>
 
-<div class="home-actions">
-<button class="secondary" onclick="openLeaderboard()">🏆 LEADERBOARD</button>
-<button class="secondary" onclick="document.getElementById('account').scrollIntoView({behavior:'smooth'})">MY ACCOUNT</button>
-</div>
+  <div class="home-actions">
+    <button class="secondary" onclick="openLeaderboard()">LEADERBOARD</button>
+    <button class="secondary" onclick="document.getElementById('account').scrollIntoView({behavior:'smooth'})">MY ACCOUNT</button>
+  </div>
+  <div class="note">DAILY DESTINATIONS · BONUS DISCOVERIES · FIVE QUESTIONS</div>
+</section>
 
-<div class="note">5 QUESTIONS · OPEN ANSWERS · NO MULTIPLE CHOICE</div>
+<section id="destinationReveal" class="hidden">
+  <div class="eyebrow">YOUR NEXT DESTINATION</div>
+  <h1>The world<br>is waiting<span>.</span></h1>
+  <p>Follow the journey to today's destination.</p>
+
+  <div class="reveal-panel">
+    <div class="reveal-screen" id="revealScreen">
+      <div class="reveal-grid"></div>
+      <div class="earth" id="earth"></div>
+      <div class="reveal-route"></div>
+      <div class="reveal-marker">●</div>
+      <img id="revealPhoto" class="reveal-destination-photo hidden" alt="Today's destination">
+      <div class="reveal-caption">
+        <span>ARRIVING AT</span>
+        <strong id="revealDestinationName">YOUR DESTINATION</strong>
+      </div>
+    </div>
+    <div class="reveal-progress"><div id="revealProgress"></div></div>
+    <p id="revealStatus" class="note">DISCOVERING TODAY'S DESTINATION...</p>
+    <button id="skipReveal" class="secondary" onclick="finishDestinationReveal()">SKIP ANIMATION →</button>
+  </div>
+  <button id="continueReveal" class="hidden" onclick="openDiscovery()">CONTINUE TO DISCOVERY →</button>
+</section>
+
+<section id="discovery" class="hidden">
+  <div class="eyebrow">TODAY'S BONUS ROUND</div>
+  <h1>The Daily<br><span>Discovery.</span></h1>
+  <p>Every destination has a story. Can you uncover today's hidden secret?</p>
+
+  <div class="streak-card">
+    <div class="eyebrow">YOUR DISCOVERY STREAK</div>
+    <div class="streak-number"><span id="discoveryStreak">0</span> DAYS</div>
+    <div class="note" style="text-align:left">Discover something new every day.</div>
+  </div>
+
+  <div id="discoveryUnavailable" class="discovery-card hidden">
+    <h2>Today's discovery is being prepared.</h2>
+    <p>You can still play the five main questions.</p>
+    <button onclick="startMainQuiz()">CONTINUE TO FIVE QUESTIONS →</button>
+  </div>
+
+  <div id="discoveryAlreadyDone" class="discovery-result hidden">
+    <div class="discovery-badge">COMPLETED TODAY</div>
+    <h2>Discovery complete!</h2>
+    <p>You have already submitted today's discovery.</p>
+    <div class="points-earned" id="previousDiscoveryPoints">0 POINTS</div>
+    <p>Your scored attempt has been saved.</p>
+    <button onclick="startMainQuiz()">CONTINUE TO FIVE QUESTIONS →</button>
+  </div>
+
+  <div id="discoveryChallenge" class="discovery-card hidden">
+    <div class="discovery-badge">UP TO 100 BONUS POINTS</div>
+    <h2 id="discoveryTitle">Today's hidden discovery</h2>
+    <img id="discoveryImage" class="discovery-image hidden" alt="Discovery challenge image">
+    <div class="discovery-prompt" id="discoveryPrompt"></div>
+
+    <div class="discovery-points">
+      <span>AVAILABLE POINTS</span>
+      <strong id="availableDiscoveryPoints">100</strong>
+    </div>
+
+    <div id="hintsArea" class="hidden">
+      <div class="hint-buttons">
+        <button id="hintOneButton" onclick="revealHint(1)">REVEAL HINT 1 · -25 PTS</button>
+        <button id="hintTwoButton" onclick="revealHint(2)" disabled>REVEAL HINT 2 · -25 PTS</button>
+      </div>
+      <div id="hintOne" class="hint-box hidden"></div>
+      <div id="hintTwo" class="hint-box hidden"></div>
+    </div>
+
+    <label for="discoveryAnswer">YOUR ANSWER</label>
+    <input id="discoveryAnswer" placeholder="What do you think?" autocomplete="off">
+    <button id="submitDiscoveryButton" onclick="submitDiscovery()">SUBMIT DISCOVERY →</button>
+    <button class="secondary" onclick="startMainQuiz()">SKIP TO FIVE QUESTIONS</button>
+    <p class="note">ONE SCORED ATTEMPT · HINTS REDUCE YOUR BONUS</p>
+  </div>
+
+  <div id="discoveryOutcome" class="discovery-result hidden">
+    <div class="discovery-badge">DISCOVERY COMPLETE</div>
+    <h2 id="discoveryOutcomeTitle">Well done!</h2>
+    <div class="points-earned" id="discoveryEarnedPoints">+100</div>
+    <p id="discoveryOutcomeText"></p>
+    <div class="result">
+      <strong>THE ANSWER</strong>
+      <div class="answer" id="discoveryCorrectAnswer"></div>
+    </div>
+    <p id="discoveryExplanation"></p>
+    <button onclick="startMainQuiz()">CONTINUE TO FIVE QUESTIONS →</button>
+  </div>
 </section>
 
 <section id="game" class="hidden">
-<div class="eyebrow" id="gameDestination">DAILY EXPEDITION</div>
-<h1>Your answers.<br><span>Your instinct.</span></h1>
-<div class="progress" id="progress"></div>
-<div class="counter" id="counter">QUESTION 01 OF 05</div>
-<p class="score-display">YOUR SCORE: <span id="liveScore">0</span></p>
+  <div class="eyebrow" id="gameDestination">DAILY CHALLENGE</div>
+  <h1>Your answers.<br><span>Your instinct.</span></h1>
+  <div class="progress" id="progress"></div>
+  <div class="counter" id="counter">QUESTION 01 OF 05</div>
+  <p class="score-display">YOUR SCORE: <span id="liveScore">0</span></p>
 
-<div class="timer-area" id="timerArea">
-<div class="timer-top">
-<span class="timer-label">TIME REMAINING</span>
-<span class="timer-number" id="timerNumber">30</span>
-</div>
-<div class="timer-track"><div class="timer-fill" id="timerFill"></div></div>
-</div>
+  <div class="timer-area" id="timerArea">
+    <div class="timer-top">
+      <span class="timer-label">TIME REMAINING</span>
+      <span class="timer-number" id="timerNumber">30</span>
+    </div>
+    <div class="timer-track"><div class="timer-fill" id="timerFill"></div></div>
+  </div>
 
-<div class="question" id="question"></div>
-<p id="questionInstruction">Type the first answer that comes to mind. You have 30 seconds.</p>
-<input id="answer" placeholder="Your answer..." autocomplete="off">
-<button onclick="nextQuestion()" id="next">NEXT QUESTION →</button>
+  <div class="question" id="question"></div>
+  <p id="questionInstruction">Type the first answer that comes to mind. You have 30 seconds.</p>
+  <input id="answer" placeholder="Your answer..." autocomplete="off">
+  <button onclick="nextQuestion()" id="next">NEXT QUESTION →</button>
 
-<div id="rarityReveal" class="hidden">
-<h2 id="rarityName"></h2>
-<p id="rarityPoints"></p>
-<p id="rarityMessage"></p>
-<button id="continueVoyage" onclick="continueAfterReveal()">CONTINUE VOYAGE →</button>
-</div>
-
-<div class="sailing-scene" id="sailingScene">
-<div class="sailing-label">SAILING TO THE NEXT ISLAND</div>
-<div class="sailing-island island-one">🏝️</div>
-<div class="sailing-island island-two">🌴</div>
-<div class="sailing-island island-three">🏝️</div>
-<div class="sailing-island island-four">🌋</div>
-<div class="sailing-boat">
-<div class="ship">
-<div class="mast"></div>
-<div class="sail sail-main"></div>
-<div class="sail sail-front"></div>
-<div class="sail sail-back"></div>
-<div class="ship-deck"></div>
-<div class="ship-detail"></div>
-<div class="ship-hull"></div>
-</div>
-</div>
-<div class="wake"></div>
-<div class="sailing-waves"></div>
-</div>
+  <div id="rarityReveal" class="hidden">
+    <h2 id="rarityName"></h2>
+    <p id="rarityPoints"></p>
+    <p id="rarityMessage"></p>
+    <button id="continueVoyage" onclick="continueAfterReveal()">CONTINUE →</button>
+  </div>
 </section>
 
 <section id="results" class="hidden">
-<div class="eyebrow">EXPEDITION COMPLETE</div>
-<h1>Your voyage<br><span>begins.</span></h1>
-<p>Your five answers have been saved to your player account.</p>
+  <div class="eyebrow">DAILY CHALLENGE COMPLETE</div>
+  <h1>Your result<span>.</span></h1>
+  <p>Your answers and score have been saved.</p>
 
-<div class="result">
-<strong>YOUR TOTAL SCORE</strong>
-<div class="answer" id="finalScore"></div>
-</div>
+  <div class="result">
+    <strong>MAIN QUIZ SCORE</strong>
+    <div class="answer" id="mainQuizScore"></div>
+  </div>
 
-<div id="answers"></div>
+  <div class="result">
+    <strong>DAILY DISCOVERY BONUS</strong>
+    <div class="answer" id="finalDiscoveryScore"></div>
+  </div>
 
-<div class="result">
-<strong>YOUR NEXT DESTINATION</strong>
-<div class="answer" id="nextDestination">Tomorrow, the expedition continues.</div>
-</div>
+  <div class="result">
+    <strong>COMBINED DAILY SCORE</strong>
+    <div class="answer" id="finalScore"></div>
+  </div>
 
-<button onclick="openLeaderboard()">🏆 VIEW LEADERBOARD →</button>
-<button class="secondary" onclick="goHome()">⌂ RETURN HOME</button>
+  <div id="answers"></div>
+
+  <div class="result">
+    <strong>YOUR NEXT DESTINATION</strong>
+    <div class="answer" id="nextDestination">Tomorrow, a new destination awaits.</div>
+  </div>
+
+  <button onclick="openLeaderboard()">VIEW LEADERBOARD →</button>
+  <button class="secondary" onclick="goHome()">RETURN HOME</button>
 </section>
 
 <section id="leaderboard" class="hidden">
-<div class="eyebrow">THE GREAT VOYAGE · GLOBAL RANKINGS</div>
-<h1>The <span>Leaders.</span></h1>
-<p>Every expedition counts. See how you compare with players around the world.</p>
+  <div class="eyebrow">GLOBAL RANKINGS</div>
+  <h1>The <span>Leaders.</span></h1>
+  <p>Every daily challenge counts. See how you compare with players around the world.</p>
 
-<div class="leader-tabs">
-<button id="tabToday" class="active" onclick="changeLeaderboard('today')">TODAY</button>
-<button id="tabMonthly" onclick="changeLeaderboard('monthly')">MONTHLY</button>
-<button id="tabAll" onclick="changeLeaderboard('all')">ALL TIME</button>
-</div>
+  <div class="leader-tabs">
+    <button id="tabToday" class="active" onclick="changeLeaderboard('today')">TODAY</button>
+    <button id="tabMonthly" onclick="changeLeaderboard('monthly')">MONTHLY</button>
+    <button id="tabAll" onclick="changeLeaderboard('all')">ALL TIME</button>
+  </div>
 
-<div id="leaderboardPeriod" class="eyebrow">TODAY'S RANKINGS</div>
-<div id="leaderboardList">
-<div class="leader-empty">Loading rankings...</div>
-</div>
+  <div id="leaderboardPeriod" class="eyebrow">TODAY'S RANKINGS</div>
+  <div id="leaderboardList"><div class="leader-empty">Loading rankings...</div></div>
 
-<p class="leader-note">Rankings are based on points earned in completed expeditions.</p>
-<button class="secondary" onclick="goHome()">⌂ BACK HOME</button>
+  <p class="leader-note">Rankings include main quiz points and Daily Discovery bonuses.</p>
+  <button class="secondary" onclick="goHome()">BACK HOME</button>
 </section>
 
 </main>
@@ -292,8 +378,18 @@ const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 let questions=[],current=0,answers=[],answerResults=[],totalScore=0;
 let currentUser=null,secondsLeft=30,timerInterval=null,moving=false,awaitingContinue=false;
 let leaderboardMode="today";
-let currentDestination=null;
-let nextDestination=null;
+let currentDestination=null,nextDestination=null,destinationPhotoUrl=null;
+
+let dailyDiscovery=null;
+let discoveryHints=[];
+let discoveryHintsUsed=0;
+let discoveryPoints=0;
+let discoveryCompleted=false;
+let discoveryStreak=0;
+let revealTimeout=null;
+let discoveryResult=null;
+
+/* GENERAL */
 
 function message(text){
 document.getElementById("authMessage").textContent=text;
@@ -303,8 +399,8 @@ function switchAuth(mode){
 const registerMode=mode==="register";
 document.getElementById("registerForm").classList.toggle("hidden",!registerMode);
 document.getElementById("loginForm").classList.toggle("hidden",registerMode);
-document.getElementById("authHeading").textContent=registerMode?"Join the voyage":"Welcome back";
-document.getElementById("authDescription").textContent=registerMode?"Create your player account.":"Log in to continue your expedition.";
+document.getElementById("authHeading").textContent=registerMode?"Create your account":"Welcome back";
+document.getElementById("authDescription").textContent=registerMode?"Discover somewhere new. Take on the daily challenge.":"Log in to continue your daily challenge.";
 message("");
 }
 
@@ -348,7 +444,7 @@ if(error){message(error.message);return}
 
 if(data.session){
 await refreshAccount();
-message("Your account is ready. Welcome aboard!");
+message("Your account is ready. Welcome!");
 }else{
 message("Account created. Please check your email to confirm your account, then log in.");
 }
@@ -375,20 +471,19 @@ goHome();
 }
 
 function show(id){
-["welcome","game","results","leaderboard"].forEach(x=>{
+["welcome","destinationReveal","discovery","game","results","leaderboard"].forEach(x=>{
 document.getElementById(x).classList.add("hidden");
 });
-
 document.getElementById(id).classList.remove("hidden");
-document.getElementById("headerHome").classList.toggle("hidden",id==="welcome");
+window.scrollTo({top:0,behavior:"smooth"});
 }
 
 function goHome(){
 stopTimer();
+clearTimeout(revealTimeout);
 moving=false;
 awaitingContinue=false;
 show("welcome");
-window.scrollTo({top:0,behavior:"smooth"});
 }
 
 /* DUBLIN DATE */
@@ -414,7 +509,7 @@ const date=new Date(Date.UTC(parts[0],parts[1]-1,parts[2]+offset));
 return date.toISOString().slice(0,10);
 }
 
-/* DAILY DESTINATIONS */
+/* DESTINATIONS */
 
 async function loadDestination(gameDate){
 const {data,error}=await supabaseClient
@@ -429,45 +524,168 @@ if(!data)throw new Error("No destination scheduled for "+gameDate);
 return data;
 }
 
+async function loadDestinationPhoto(){
+destinationPhotoUrl=null;
+
+if(!currentDestination)return;
+
+try{
+const url="https://en.wikipedia.org/api/rest_v1/page/summary/"+
+encodeURIComponent(currentDestination.destination);
+
+const response=await fetch(url);
+if(!response.ok)throw new Error("Destination image unavailable");
+
+const data=await response.json();
+
+destinationPhotoUrl=
+data.thumbnail?.source||
+data.originalimage?.source||
+null;
+
+if(destinationPhotoUrl){
+const img=document.createElement("img");
+img.src=destinationPhotoUrl;
+img.alt=currentDestination.destination;
+img.onerror=()=>{
+destinationPhotoUrl=null;
+document.getElementById("destinationFlag").textContent="DESTINATION";
+document.getElementById("revealPhoto").classList.add("hidden");
+};
+document.getElementById("destinationFlag").innerHTML="";
+document.getElementById("destinationFlag").appendChild(img);
+}
+}catch(error){
+console.warn("Could not load destination photograph:",error);
+}
+}
+
 function displayDestination(){
 if(!currentDestination)return;
 
 const name=currentDestination.destination;
-const flag=currentDestination.flag||"🏝️";
+const flag=currentDestination.flag||"";
 
 document.getElementById("headerDestination").textContent=
-"DAILY EXPEDITION · "+flag+" "+name.toUpperCase();
-
-document.getElementById("routeDestination").textContent=
-name.toUpperCase()+" · TODAY";
-
-document.getElementById("destinationFlag").textContent=
-flag+" 🏝️";
+"DESTINATION · "+name.toUpperCase();
 
 document.getElementById("destinationName").textContent=name;
-
 document.getElementById("destinationDescription").textContent=
-"Today's Great Voyage expedition destination.";
+"Your next daily discovery awaits.";
 
 document.getElementById("gameDestination").textContent=
-"EXPEDITION · "+flag+" "+name.toUpperCase();
+"DAILY CHALLENGE · "+name.toUpperCase();
+
+document.getElementById("revealDestinationName").textContent=
+name.toUpperCase();
+
+document.getElementById("revealPhoto").classList.add("hidden");
 }
 
 async function loadDailyDestination(){
 currentDestination=await loadDestination(getDublinGameDate());
 displayDestination();
+await loadDestinationPhoto();
 }
 
 async function loadNextDestination(){
 try{
 nextDestination=await loadDestination(dateOffset(1));
-
 document.getElementById("nextDestination").textContent=
-(nextDestination.flag||"🏝️")+" "+nextDestination.destination;
+(nextDestination.flag||"")+" "+nextDestination.destination;
 }catch(error){
 nextDestination=null;
 document.getElementById("nextDestination").textContent=
 "Tomorrow's destination is being prepared.";
+}
+}
+
+/* DESTINATION REVEAL */
+
+async function startGame(){
+if(!currentUser){
+message("Please create an account or log in before starting.");
+document.getElementById("account").scrollIntoView({behavior:"smooth"});
+return;
+}
+
+try{
+await loadDailyDestination();
+await loadDailyQuestions();
+}catch(error){
+alert(error.message);
+return;
+}
+
+stopTimer();
+clearTimeout(revealTimeout);
+
+current=0;
+answers=[];
+answerResults=[];
+totalScore=0;
+discoveryPoints=0;
+discoveryCompleted=false;
+discoveryHintsUsed=0;
+discoveryResult=null;
+moving=false;
+awaitingContinue=false;
+
+document.getElementById("liveScore").textContent="0";
+
+playDestinationReveal();
+}
+
+function playDestinationReveal(){
+show("destinationReveal");
+
+const earth=document.getElementById("earth");
+const photo=document.getElementById("revealPhoto");
+const progress=document.getElementById("revealProgress");
+
+earth.style.animation="none";
+photo.style.animation="none";
+progress.style.transition="none";
+progress.style.width="0%";
+
+void earth.offsetWidth;
+
+earth.style.animation="earthMove 5.5s ease-in-out forwards";
+progress.style.transition="width 5.5s linear";
+progress.style.width="100%";
+
+if(destinationPhotoUrl){
+photo.src=destinationPhotoUrl;
+photo.classList.remove("hidden");
+photo.style.animation="photoReveal 1.4s ease 3.8s forwards";
+}else{
+photo.classList.add("hidden");
+}
+
+document.getElementById("revealStatus").textContent=
+"DISCOVERING "+currentDestination.destination.toUpperCase()+"...";
+
+document.getElementById("skipReveal").classList.remove("hidden");
+document.getElementById("continueReveal").classList.add("hidden");
+
+revealTimeout=setTimeout(finishDestinationReveal,5500);
+}
+
+function finishDestinationReveal(){
+clearTimeout(revealTimeout);
+
+document.getElementById("revealStatus").textContent=
+"YOU HAVE ARRIVED · "+currentDestination.destination.toUpperCase();
+
+document.getElementById("skipReveal").classList.add("hidden");
+document.getElementById("continueReveal").classList.remove("hidden");
+
+document.getElementById("earth").style.opacity="0";
+if(destinationPhotoUrl){
+const photo=document.getElementById("revealPhoto");
+photo.classList.remove("hidden");
+photo.style.animation="none";
+photo.style.opacity="1";
 }
 }
 
@@ -488,23 +706,238 @@ if(!data||data.length!==5)throw new Error("Today's five questions haven't been s
 questions=data.map(item=>item.question_text);
 }
 
-/* START GAME */
+/* DAILY DISCOVERY */
 
-async function startGame(){
-if(!currentUser){
-message("Please create an account or log in before starting.");
-document.getElementById("account").scrollIntoView({behavior:"smooth"});
-return;
+async function loadDailyDiscovery(){
+const gameDate=getDublinGameDate();
+
+const {data,error}=await supabaseClient
+.from("daily_discoveries")
+.select("game_date,destination,challenge_type,title,prompt,content,hints,image_url")
+.eq("game_date",gameDate)
+.eq("published",true)
+.maybeSingle();
+
+if(error)throw new Error("Couldn't load today's discovery: "+error.message);
+
+dailyDiscovery=data||null;
+
+if(dailyDiscovery){
+discoveryHints=Array.isArray(dailyDiscovery.hints)?dailyDiscovery.hints:[];
+}else{
+discoveryHints=[];
 }
 
+const {data:previous,error:previousError}=await supabaseClient
+.from("daily_discovery_results")
+.select("points,is_correct,hints_used,submitted_answer")
+.eq("user_id",currentUser.id)
+.eq("game_date",gameDate)
+.maybeSingle();
+
+if(previousError)throw new Error("Couldn't check discovery history: "+previousError.message);
+
+discoveryResult=previous||null;
+discoveryCompleted=!!previous;
+
+if(previous){
+discoveryPoints=Number(previous.points)||0;
+}else{
+discoveryPoints=0;
+}
+
+await loadDiscoveryStreak();
+}
+
+async function loadDiscoveryStreak(){
 try{
-await loadDailyDestination();
-await loadDailyQuestions();
+const {data,error}=await supabaseClient
+.from("daily_discovery_results")
+.select("game_date")
+.eq("user_id",currentUser.id)
+.order("game_date",{ascending:false})
+.limit(60);
+
+if(error)throw error;
+
+const dates=new Set((data||[]).map(row=>row.game_date));
+let cursor=dates.has(getDublinGameDate())?
+getDublinGameDate():dateOffset(-1);
+
+let streak=0;
+
+while(dates.has(cursor)){
+streak++;
+const parts=cursor.split("-").map(Number);
+const d=new Date(Date.UTC(parts[0],parts[1]-1,parts[2]-1));
+cursor=d.toISOString().slice(0,10);
+}
+
+discoveryStreak=streak;
+document.getElementById("discoveryStreak").textContent=streak;
+}catch(error){
+console.warn("Discovery streak unavailable:",error);
+document.getElementById("discoveryStreak").textContent="0";
+}
+}
+
+async function openDiscovery(){
+try{
+await loadDailyDiscovery();
 }catch(error){
 alert(error.message);
+startMainQuiz();
 return;
 }
 
+show("discovery");
+
+document.getElementById("discoveryUnavailable").classList.add("hidden");
+document.getElementById("discoveryAlreadyDone").classList.add("hidden");
+document.getElementById("discoveryChallenge").classList.add("hidden");
+document.getElementById("discoveryOutcome").classList.add("hidden");
+
+if(!dailyDiscovery){
+document.getElementById("discoveryUnavailable").classList.remove("hidden");
+return;
+}
+
+if(discoveryCompleted){
+document.getElementById("previousDiscoveryPoints").textContent=
+discoveryPoints+" POINTS";
+document.getElementById("discoveryAlreadyDone").classList.remove("hidden");
+return;
+}
+
+renderDiscovery();
+}
+
+function renderDiscovery(){
+const challenge=document.getElementById("discoveryChallenge");
+
+document.getElementById("discoveryTitle").textContent=
+dailyDiscovery.title||"Today's hidden discovery";
+
+document.getElementById("discoveryPrompt").textContent=
+dailyDiscovery.prompt||"Can you solve today's discovery?";
+
+const image=document.getElementById("discoveryImage");
+
+if(dailyDiscovery.image_url){
+image.src=dailyDiscovery.image_url;
+image.classList.remove("hidden");
+image.onerror=()=>image.classList.add("hidden");
+}else{
+image.classList.add("hidden");
+}
+
+discoveryHintsUsed=0;
+
+document.getElementById("hintOne").classList.add("hidden");
+document.getElementById("hintTwo").classList.add("hidden");
+document.getElementById("hintOneButton").disabled=false;
+document.getElementById("hintTwoButton").disabled=true;
+document.getElementById("availableDiscoveryPoints").textContent="100";
+document.getElementById("discoveryAnswer").value="";
+
+document.getElementById("hintsArea").classList.toggle("hidden",discoveryHints.length===0);
+
+challenge.classList.remove("hidden");
+}
+
+function revealHint(number){
+if(number===1&&discoveryHintsUsed===0){
+discoveryHintsUsed=1;
+document.getElementById("hintOne").textContent=
+"HINT 1 · "+(discoveryHints[0]||"Think carefully about the destination.");
+document.getElementById("hintOne").classList.remove("hidden");
+document.getElementById("hintOneButton").disabled=true;
+document.getElementById("hintTwoButton").disabled=false;
+document.getElementById("availableDiscoveryPoints").textContent="75";
+return;
+}
+
+if(number===2&&discoveryHintsUsed===1){
+discoveryHintsUsed=2;
+document.getElementById("hintTwo").textContent=
+"HINT 2 · "+(discoveryHints[1]||"You are getting closer.");
+document.getElementById("hintTwo").classList.remove("hidden");
+document.getElementById("hintTwoButton").disabled=true;
+document.getElementById("availableDiscoveryPoints").textContent="50";
+}
+}
+
+async function submitDiscovery(){
+if(!dailyDiscovery||discoveryCompleted)return;
+
+const answer=document.getElementById("discoveryAnswer").value.trim();
+
+if(!answer){
+alert("Enter your answer first.");
+return;
+}
+
+const button=document.getElementById("submitDiscoveryButton");
+button.disabled=true;
+button.textContent="CHECKING YOUR ANSWER...";
+
+try{
+const {data,error}=await supabaseClient.rpc("submit_daily_discovery",{
+p_game_date:getDublinGameDate(),
+p_answer:answer,
+p_hints_used:discoveryHintsUsed
+});
+
+if(error)throw error;
+
+const result=Array.isArray(data)?data[0]:data;
+
+if(!result)throw new Error("The discovery result could not be returned.");
+
+discoveryCompleted=true;
+discoveryPoints=Number(result.points)||0;
+discoveryResult=result;
+
+showDiscoveryOutcome(result);
+
+}catch(error){
+alert("Couldn't submit your discovery: "+error.message);
+button.disabled=false;
+button.textContent="SUBMIT DISCOVERY →";
+}
+}
+
+function showDiscoveryOutcome(result){
+document.getElementById("discoveryChallenge").classList.add("hidden");
+document.getElementById("discoveryAlreadyDone").classList.add("hidden");
+
+const outcome=document.getElementById("discoveryOutcome");
+
+document.getElementById("discoveryOutcomeTitle").textContent=
+result.is_correct?"You uncovered the discovery!":"Discovery revealed!";
+
+document.getElementById("discoveryEarnedPoints").textContent=
+(result.points>0?"+":"")+Number(result.points)+" POINTS";
+
+document.getElementById("discoveryOutcomeText").textContent=
+result.is_correct?
+"Correct! Your bonus points have been earned.":
+"Not quite this time. The answer has been revealed.";
+
+document.getElementById("discoveryCorrectAnswer").textContent=
+result.correct_answer||"Answer unavailable";
+
+document.getElementById("discoveryExplanation").textContent=
+result.explanation||"";
+
+outcome.classList.remove("hidden");
+
+loadDiscoveryStreak();
+}
+
+/* START MAIN QUIZ */
+
+function startMainQuiz(){
 stopTimer();
 current=0;
 answers=[];
@@ -513,7 +946,8 @@ totalScore=0;
 moving=false;
 awaitingContinue=false;
 
-document.getElementById("liveScore").textContent="0";
+document.getElementById("liveScore").textContent=
+discoveryPoints.toLocaleString("en-IE");
 
 show("game");
 renderQuestion();
@@ -615,12 +1049,10 @@ async function checkAnswerRarity(value){
 if(value==="No answer")return null;
 
 const {data,error}=await supabaseClient
-
 .from("answer_bank")
 .select("accepted_answer,rarity,points")
 .eq("question_number",current+1)
 .eq("game_date",getDublinGameDate());
-
 
 if(error)throw new Error("Couldn't check answer rarity: "+error.message);
 if(!data||!data.length)return null;
@@ -659,7 +1091,7 @@ return null;
 return matches[0];
 }
 
-/* SUBMIT ANSWER */
+/* SUBMIT MAIN ANSWER */
 
 async function nextQuestion(){
 if(moving||awaitingContinue)return;
@@ -692,12 +1124,7 @@ answerResults[current]={rarity,points};
 totalScore+=points;
 
 document.getElementById("liveScore").textContent=
-totalScore.toLocaleString("en-IE");
-
-document.getElementById("answer").classList.add("hidden");
-document.getElementById("next").classList.add("hidden");
-document.getElementById("questionInstruction").classList.add("hidden");
-document.getElementById("timerArea").classList.add("hidden");
+(totalScore+discoveryPoints).toLocaleString("en-IE");
 
 const reveal=document.getElementById("rarityReveal");
 const name=document.getElementById("rarityName");
@@ -708,7 +1135,7 @@ document.getElementById("rarityPoints").textContent=
 "+"+points.toLocaleString("en-IE")+" POINTS";
 
 const messages={
-Common:"A familiar answer. Your voyage has begun.",
+Common:"A familiar answer. Keep going.",
 Uncommon:"Not everyone thought of that!",
 Rare:"An unusual discovery!",
 Epic:"A seriously unusual answer!",
@@ -734,7 +1161,7 @@ name.style.color=colors[rarity];
 reveal.style.borderColor=colors[rarity];
 
 document.getElementById("continueVoyage").textContent=
-current===4?"FINISH EXPEDITION →":"SAIL TO NEXT ISLAND →";
+current===4?"FINISH DAILY CHALLENGE →":"CONTINUE →";
 
 reveal.classList.remove("hidden");
 awaitingContinue=true;
@@ -746,8 +1173,6 @@ startTimer();
 moving=false;
 }
 }
-
-/* SAIL BETWEEN QUESTIONS */
 
 async function continueAfterReveal(){
 if(moving||!awaitingContinue)return;
@@ -762,28 +1187,12 @@ await saveAnswers();
 return;
 }
 
-const scene=document.getElementById("sailingScene");
-const boat=scene.querySelector(".sailing-boat");
-
-document.getElementById("counter").classList.add("hidden");
-document.getElementById("question").classList.add("hidden");
-document.getElementById("answer").classList.add("hidden");
-
-scene.classList.add("active");
-
-boat.style.animation="none";
-void boat.offsetWidth;
-boat.style.animation="";
-
-setTimeout(()=>{
-scene.classList.remove("active");
 current++;
 moving=false;
 renderQuestion();
-},2800);
 }
 
-/* SAVE ANSWERS AND SCORE */
+/* SAVE ANSWERS AND COMBINED SCORE */
 
 async function saveAnswers(){
 const button=document.getElementById("continueVoyage");
@@ -822,13 +1231,15 @@ profile?.username||
 currentUser.user_metadata?.username||
 currentUser.email;
 
+const combinedScore=totalScore+discoveryPoints;
+
 const {error:scoreError}=await supabaseClient
 .from("leaderboard_scores")
 .upsert({
 user_id:currentUser.id,
 username:username,
 game_date:gameDate,
-score:totalScore
+score:combinedScore
 },{onConflict:"user_id,game_date"});
 
 if(scoreError){
@@ -852,8 +1263,16 @@ async function showResults(){
 stopTimer();
 show("results");
 
-document.getElementById("finalScore").textContent=
+const combinedScore=totalScore+discoveryPoints;
+
+document.getElementById("mainQuizScore").textContent=
 totalScore.toLocaleString("en-IE")+" points";
+
+document.getElementById("finalDiscoveryScore").textContent=
+discoveryPoints.toLocaleString("en-IE")+" bonus points";
+
+document.getElementById("finalScore").textContent=
+combinedScore.toLocaleString("en-IE")+" points";
 
 document.getElementById("answers").innerHTML=answers.map((a,i)=>
 '<div class="result"><strong>QUESTION 0'+(i+1)+'</strong><div class="answer"></div><p class="answer-rarity"></p></div>'
@@ -881,7 +1300,6 @@ return;
 
 show("leaderboard");
 changeLeaderboard("today");
-window.scrollTo({top:0,behavior:"smooth"});
 }
 
 function changeLeaderboard(mode){
@@ -950,7 +1368,7 @@ data.sort((a,b)=>b.score-a.score);
 
 if(!data.length){
 list.innerHTML=
-'<div class="leader-empty">🏝️<br><br>No completed expeditions yet.<br><br>Be the first to claim the top spot!</div>';
+'<div class="leader-empty">No completed challenges yet.<br><br>Be the first to claim the top spot!</div>';
 return;
 }
 
@@ -964,14 +1382,14 @@ if(rank===2)medal="🥈";
 if(rank===3)medal="🥉";
 
 const games=mode==="today"?
-"Today's expedition":
-player.games+" completed expeditions";
+"Today's challenge":
+player.games+" completed challenges";
 
 return `
 <div class="leader-row">
 <div class="leader-rank">${medal}</div>
 <div class="leader-details">
-<div class="leader-name">${escapeHTML(player.username||"Voyager")}</div>
+<div class="leader-name">${escapeHTML(player.username||"Player")}</div>
 <div class="leader-sub">${games}</div>
 </div>
 <div class="leader-score">${Number(player.score).toLocaleString("en-IE")} pts</div>
@@ -993,6 +1411,10 @@ return String(value).replace(/[&<>"']/g,char=>({
 
 document.getElementById("answer").addEventListener("keydown",e=>{
 if(e.key==="Enter")nextQuestion();
+});
+
+document.getElementById("discoveryAnswer").addEventListener("keydown",e=>{
+if(e.key==="Enter")submitDiscovery();
 });
 
 supabaseClient.auth.onAuthStateChange(()=>{
