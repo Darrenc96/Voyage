@@ -406,7 +406,51 @@ function dateOffset(offset){
   return date.toISOString().slice(0,10);
 }
 
-async function loadDestination(gameDate){
+async function loadDestination(gameDate){let currentDestination = null;
+let nextDestination = null;
+
+function displayDestination(){
+  if(!currentDestination) return;
+
+  const name = currentDestination.destination;
+  const flag = currentDestination.flag || "🏝️";
+
+  document.getElementById("headerDestination").textContent =
+    "DAILY EXPEDITION · " + flag + " " + name.toUpperCase();
+
+  document.getElementById("routeDestination").textContent =
+    name.toUpperCase() + " · TODAY";
+
+  document.getElementById("destinationFlag").textContent =
+    flag + " 🏝️";
+
+  document.getElementById("destinationName").textContent = name;
+
+  document.getElementById("destinationDescription").textContent =
+    "Today's Great Voyage expedition destination.";
+
+  document.getElementById("gameDestination").textContent =
+    "EXPEDITION · " + flag + " " + name.toUpperCase();
+}
+
+async function loadDailyDestination(){
+  currentDestination = await loadDestination(getDublinGameDate());
+  displayDestination();
+}
+
+async function loadNextDestination(){
+  try {
+    nextDestination = await loadDestination(dateOffset(1));
+
+    document.getElementById("nextDestination").textContent =
+      (nextDestination.flag || "🏝️") + " " + nextDestination.destination;
+  } catch(error) {
+    nextDestination = null;
+
+    document.getElementById("nextDestination").textContent =
+      "Tomorrow's destination is being prepared.";
+  }
+}
   const {data,error} = await supabaseClient
     .from("daily_destinations")
     .select("destination,flag")
